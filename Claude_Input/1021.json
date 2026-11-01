@@ -1,0 +1,86 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/politica/2026/10/20/oggi-il-cdm-sulla-sicurezza-domani-la-cgil-in-piazza-a-milano-contro-le-diseguaglianze_b5702cd2-a73e-4734-8495-07184704c255.html",
+    "title": "Oggi il Cdm sulla sicurezza, domani la Cgil in piazza. Crosetto: 'Colpa della guerra ibrida'",
+    "published_at": "2026-10-20T12:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-21",
+    "time": "18",
+    "city": "Milano",
+    "address": "piazza della Scala"
+  },
+  {
+    "source": "ARCI",
+    "article_url": "https://www.arci.it/no-cpr-castel-volturno/",
+    "title": "Il 24 ottobre la manifestazione nazionale \"No CPR né a Castel Volturno né altrove\"",
+    "published_at": "2026-10-19T10:30:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-24",
+    "time": "13",
+    "city": "Castel Volturno",
+    "address": null
+  },
+  {
+    "source": "Sbircia la Notizia",
+    "article_url": "https://www.sbircialanotizia.it/articoli/2026/10/19/scuola-scioperi-m7q2x/",
+    "title": "Scuola e proteste: assemblea il 23, corteo il 24, sciopero il 30 e mobilitazione il 20 novembre",
+    "published_at": "2026-10-19T08:45:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-10-24",
+    "time": "10",
+    "city": "Roma",
+    "address": "piazza della Libertà"
+  },
+  {
+    "source": "Baritalia News",
+    "article_url": "https://www.baritalianews.it/151374/2026/10/21/bari-il-movimento-17-ottobre-annuncia-una-manifestazione-sabato-timori-dopo-gli-scontri-di-milano/",
+    "title": "Bari, il Movimento 17 ottobre annuncia una manifestazione sabato: timori dopo gli scontri di Milano",
+    "published_at": "2026-10-21T09:15:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Bari",
+    "address": "piazza Umberto I"
+  },
+  {
+    "source": "GreenMe",
+    "article_url": "https://www.greenme.it/lifestyle/il-30-ottobre-sciopero-generale/",
+    "title": "L'Italia si ferma e scende in piazza: il 30 ottobre lo sciopero generale coinvolgerà trasporti e scuole, chi aderisce e perché",
+    "published_at": "2026-10-19T14:20:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "CGIL",
+    "article_url": "https://www.cgil.it/campagne-e-iniziative/automotive-il-25-ottobre-sciopero-nella-filiera-della-componentistica-non-metalmeccanica-e-manifestazione-a-roma-kbpc7129",
+    "title": "Automotive, il 25 ottobre sciopero nella filiera della componentistica non metalmeccanica e manifestazione a Roma",
+    "published_at": "2026-10-20T10:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "sciopero"],
+    "date": "2026-10-25",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  },
+  {
+    "source": "Il Manifesto",
+    "article_url": "https://ilmanifesto.it/no-alla-manovra-del-riarmo-la-cgil-in-corteo-il-25-ottobre",
+    "title": "«No alla Manovra del riarmo»: la Cgil in corteo il 25 ottobre",
+    "published_at": "2026-10-20T11:30:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-25",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  }
+]

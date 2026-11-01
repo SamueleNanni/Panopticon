@@ -1,0 +1,110 @@
+[
+{
+"source": "studenti.it",
+"article_url": "https://www.studenti.it/scioperi-scuola-studenti-date-calde-ottobre-novembre-2026.html",
+"title": "Scioperi scuola, studenti di nuovo in piazza: le prossime date calde di ottobre e novembre 2026",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["sciopero", "manifestazione"],
+"date": "2026-10-30",
+"time": null,
+"city": null,
+"address": null
+},
+{
+"source": "studenti.it",
+"article_url": "https://www.studenti.it/scioperi-scuola-studenti-date-calde-ottobre-novembre-2026.html",
+"title": "Scioperi scuola, studenti di nuovo in piazza: le prossime date calde di ottobre e novembre 2026",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["sciopero", "corteo", "manifestazione"],
+"date": "2026-11-20",
+"time": null,
+"city": null,
+"address": null
+},
+{
+"source": "ilpost.it",
+"article_url": "https://www.ilpost.it/2026/10/23/cosa-aspettarsi-proteste-24-ottobre/",
+"title": "Cosa aspettarsi dalle proteste di questo fine settimana",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-10-24",
+"time": "10:30",
+"city": "Roma",
+"address": "piazza della Libertà"
+},
+{
+"source": "ilpost.it",
+"article_url": "https://www.ilpost.it/2026/10/23/cosa-aspettarsi-proteste-24-ottobre/",
+"title": "Cosa aspettarsi dalle proteste di questo fine settimana",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-10-24",
+"time": "15:00",
+"city": "Roma",
+"address": "piazza della Repubblica"
+},
+{
+"source": "ilpost.it",
+"article_url": "https://www.ilpost.it/2026/10/23/cosa-aspettarsi-proteste-24-ottobre/",
+"title": "Cosa aspettarsi dalle proteste di questo fine settimana",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-10-24",
+"time": "15:00",
+"city": "Torino",
+"address": "piazza Castello"
+},
+{
+"source": "ilpost.it",
+"article_url": "https://www.ilpost.it/2026/10/23/cosa-aspettarsi-proteste-24-ottobre/",
+"title": "Cosa aspettarsi dalle proteste di questo fine settimana",
+"published_at": "2026-10-23",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-10-24",
+"time": "14:30",
+"city": "Milano",
+"address": null
+},
+{
+"source": "lentepubblica.it",
+"article_url": "https://lentepubblica.it/?p=439184",
+"title": "Sciopero generale del 30 ottobre 2026",
+"published_at": "2026-10-24",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-10-30",
+"time": null,
+"city": null,
+"address": null
+},
+{
+"source": "tecnicadellascuola.it",
+"article_url": "https://www.tecnicadellascuola.it/legge-di-bilancio-sindacati-pronti-ascioperare-per-il-momento-ci-sono-lannuncio-di-landini-cgil-e-usb-per-il-20-novembre-il-4-dicembre-sciopero-di-cub-unicobas-e-sindacalismo-di-base",
+"title": "Legge di bilancio, sindacati pronti a scioperare: per il momento ci sono l'annuncio di Landini (Cgil) e Usb per il 20 novembre, il 4 dicembre sciopero di Cub, Unicobas e sindacalismo di base",
+"published_at": "2026-10-17",
+"is_relevant": true,
+"event_types": ["sciopero", "manifestazione"],
+"date": "2026-11-20",
+"time": null,
+"city": null,
+"address": null
+},
+{
+"source": "unionesarda.it",
+"article_url": "https://www.unionesarda.it/lunione-in-edicola/siamo-in-100mila-il-20-novembre-sciopero-generale-xs6kjiqn",
+"title": "Siamo in 100mila il 20 novembre, sciopero generale",
+"published_at": "2026-10-17",
+"is_relevant": true,
+"event_types": ["sciopero", "manifestazione", "corteo"],
+"date": "2026-11-20",
+"time": null,
+"city": "Roma",
+"address": "piazza della Repubblica"
+}
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/09/28/in-sicilia-e-calabria-la-protesta-degli-agricoltori-contro-il-caro-carburante_9ed2a515-249d-4ded-9649-f4e23765fa9c.html",
+    "title": "In Sicilia e Calabria la protesta degli agricoltori contro il caro-carburante",
+    "published_at": "2026-09-28T10:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-09-28",
+    "time": null,
+    "city": "Palermo, Agrigento, Gela, Catania, Crotone",
+    "address": "Palermo-Agrigento State Road, Gela-Catania State Road 117 bis, Crotone area"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/calabria/notizie/2026/09/29/protesta-agricoltori-contro-caro-carburante-presidio-a-svincolo-a2-a-pizzo_2452aacc-6e6a-477d-8d43-1a8deafa553b.html",
+    "title": "Protesta agricoltori contro caro-carburante, presidio a svincolo A2 a Pizzo",
+    "published_at": "2026-09-29T20:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "sit-in"],
+    "date": "2026-09-29",
+    "time": "19",
+    "city": "Vibo Valentia",
+    "address": "Pizzo highway junction (A2), State Road 18"
+  },
+  {
+    "source": "Roma Mobilità",
+    "article_url": "https://romamobilita.it/infomobilita/mercoledi-30-settembre-sit-in-in-via-molise/",
+    "title": "Mercoledì 30 settembre sit-in in via Molise",
+    "published_at": "2026-09-29T15:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in"],
+    "date": "2026-09-30",
+    "time": "10",
+    "city": "Roma",
+    "address": "Via Molise"
+  },
+  {
+    "source": "Rete dei Comunisti",
+    "article_url": "https://www.retedeicomunisti.net/2026/09/28/3-ottobre-genova-e-roma-chiamano-alla-lotta/",
+    "title": "3 ottobre, Genova e Roma chiamano alla lotta!",
+    "published_at": "2026-09-28T18:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-03",
+    "time": null,
+    "city": "Roma",
+    "address": "Piazza Bocca della Verità"
+  },
+  {
+    "source": "CGIL Toscana",
+    "article_url": "https://cgiltoscana.it/2026/09/25/la-protesta-non-e-reato-il-14-ottobre-sciopero-generale-regionale-e-manifestazione-a-massa/",
+    "title": "La protesta non è reato: il 14 ottobre sciopero generale regionale e manifestazione a Massa",
+    "published_at": "2026-09-25T10:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo", "sciopero"],
+    "date": "2026-10-14",
+    "time": "9",
+    "city": "Massa",
+    "address": "Piazza Garibaldi"
+  },
+  {
+    "source": "il manifesto",
+    "article_url": "https://ilmanifesto.it/fridays-for-future-torna-in-piazza-il-16-ottobre",
+    "title": "Fridays for Future torna in piazza il 16 ottobre",
+    "published_at": "2026-09-20T12:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/topnews/2026/09/12/via-maestra-manifestazione-nazionale-il-17-ottobre-a-roma_97ec457d-6396-4e96-a19e-e5c93e642c20.html",
+    "title": "Via Maestra, manifestazione nazionale il 17 ottobre a Roma",
+    "published_at": "2026-09-12T10:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-10-17",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  }
+]

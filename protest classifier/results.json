@@ -1,0 +1,2569 @@
+{
+ "F4 · Label spreading on real headlines": {
+  "name": "F4 · Label spreading on real headlines",
+  "macro_f1": 0.5032,
+  "ci": [
+   0.4489,
+   0.5492
+  ],
+  "dev_macro_f1": 0.5165,
+  "ms_per_headline": 7.921,
+  "f1": {
+   "none": 0.846,
+   "manifestazione_corteo": 0.5725,
+   "sciopero": 0.4,
+   "sitin_presidio_occupazione": 0.1943
+  },
+  "recall": {
+   "none": 0.8236,
+   "manifestazione_corteo": 0.5683,
+   "sciopero": 0.2766,
+   "sitin_presidio_occupazione": 0.3269
+  },
+  "precision": {
+   "none": 0.8697,
+   "manifestazione_corteo": 0.5766,
+   "sciopero": 0.7222,
+   "sitin_presidio_occupazione": 0.1382
+  },
+  "confusion": [
+   [
+    621,
+    40,
+    3,
+    90
+   ],
+   [
+    45,
+    79,
+    2,
+    13
+   ],
+   [
+    27,
+    4,
+    13,
+    3
+   ],
+   [
+    21,
+    14,
+    0,
+    17
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    1.628,
+    0.814,
+    0.814
+   ]
+  },
+  "saved": "2026-10-28T23:02:57"
+ },
+ "B1a · Char 5-gram LM per class": {
+  "name": "B1a · Char 5-gram LM per class",
+  "macro_f1": 0.5329,
+  "ci": [
+   0.4841,
+   0.5781
+  ],
+  "dev_macro_f1": 0.8476,
+  "ms_per_headline": 0.551,
+  "f1": {
+   "none": 0.8839,
+   "manifestazione_corteo": 0.5778,
+   "sciopero": 0.3429,
+   "sitin_presidio_occupazione": 0.3269
+  },
+  "recall": {
+   "none": 0.9085,
+   "manifestazione_corteo": 0.4676,
+   "sciopero": 0.383,
+   "sitin_presidio_occupazione": 0.3269
+  },
+  "precision": {
+   "none": 0.8606,
+   "manifestazione_corteo": 0.7558,
+   "sciopero": 0.3103,
+   "sitin_presidio_occupazione": 0.3269
+  },
+  "confusion": [
+   [
+    685,
+    15,
+    27,
+    27
+   ],
+   [
+    56,
+    65,
+    10,
+    8
+   ],
+   [
+    29,
+    0,
+    18,
+    0
+   ],
+   [
+    26,
+    6,
+    3,
+    17
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:56:23"
+ },
+ "B1b · zlib dictionary per class": {
+  "name": "B1b · zlib dictionary per class",
+  "macro_f1": 0.4215,
+  "ci": [
+   0.3776,
+   0.4629
+  ],
+  "dev_macro_f1": 0.7799,
+  "ms_per_headline": 0.151,
+  "f1": {
+   "none": 0.5461,
+   "manifestazione_corteo": 0.3239,
+   "sciopero": 0.6292,
+   "sitin_presidio_occupazione": 0.1869
+  },
+  "recall": {
+   "none": 0.3926,
+   "manifestazione_corteo": 0.8201,
+   "sciopero": 0.5957,
+   "sitin_presidio_occupazione": 0.1923
+  },
+  "precision": {
+   "none": 0.897,
+   "manifestazione_corteo": 0.2018,
+   "sciopero": 0.6667,
+   "sitin_presidio_occupazione": 0.1818
+  },
+  "confusion": [
+   [
+    296,
+    413,
+    6,
+    39
+   ],
+   [
+    13,
+    114,
+    6,
+    6
+   ],
+   [
+    12,
+    7,
+    28,
+    0
+   ],
+   [
+    9,
+    31,
+    2,
+    10
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    29.1224,
+    -14.5612,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:56:23"
+ },
+ "A1 · Trigger + veto rules": {
+  "name": "A1 · Trigger + veto rules",
+  "macro_f1": 0.8191,
+  "ci": [
+   0.7744,
+   0.8577
+  ],
+  "dev_macro_f1": 0.8583,
+  "ms_per_headline": 1.164,
+  "f1": {
+   "none": 0.9596,
+   "manifestazione_corteo": 0.8253,
+   "sciopero": 0.7414,
+   "sitin_presidio_occupazione": 0.75
+  },
+  "recall": {
+   "none": 0.9615,
+   "manifestazione_corteo": 0.7986,
+   "sciopero": 0.9149,
+   "sitin_presidio_occupazione": 0.6346
+  },
+  "precision": {
+   "none": 0.9577,
+   "manifestazione_corteo": 0.8538,
+   "sciopero": 0.6232,
+   "sitin_presidio_occupazione": 0.9167
+  },
+  "confusion": [
+   [
+    725,
+    13,
+    13,
+    3
+   ],
+   [
+    20,
+    111,
+    8,
+    0
+   ],
+   [
+    2,
+    2,
+    43,
+    0
+   ],
+   [
+    10,
+    4,
+    5,
+    33
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:54:33"
+ },
+ "D2 · Class prototypes (embeddings)": {
+  "name": "D2 · Class prototypes (embeddings)",
+  "macro_f1": 0.5643,
+  "ci": [
+   0.5074,
+   0.6177
+  ],
+  "dev_macro_f1": 0.6384,
+  "ms_per_headline": 7.798,
+  "f1": {
+   "none": 0.9133,
+   "manifestazione_corteo": 0.569,
+   "sciopero": 0.5316,
+   "sitin_presidio_occupazione": 0.2432
+  },
+  "recall": {
+   "none": 0.9642,
+   "manifestazione_corteo": 0.4892,
+   "sciopero": 0.4468,
+   "sitin_presidio_occupazione": 0.1731
+  },
+  "precision": {
+   "none": 0.8675,
+   "manifestazione_corteo": 0.68,
+   "sciopero": 0.6562,
+   "sitin_presidio_occupazione": 0.4091
+  },
+  "confusion": [
+   [
+    727,
+    16,
+    3,
+    8
+   ],
+   [
+    61,
+    68,
+    7,
+    3
+   ],
+   [
+    22,
+    2,
+    21,
+    2
+   ],
+   [
+    28,
+    14,
+    1,
+    9
+   ]
+  ],
+  "notes": "none prototypes include 1,637 real headlines",
+  "extra": {
+   "bias": [
+    0.0,
+    0.6861,
+    0.0,
+    0.3431
+   ]
+  },
+  "saved": "2026-10-28T22:59:54"
+ },
+ "C1a · Verb morphology + subject table": {
+  "name": "C1a · Verb morphology + subject table",
+  "macro_f1": 0.8401,
+  "ci": [
+   0.8007,
+   0.8767
+  ],
+  "dev_macro_f1": 0.8215,
+  "ms_per_headline": 1.182,
+  "f1": {
+   "none": 0.9613,
+   "manifestazione_corteo": 0.7841,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.764
+  },
+  "recall": {
+   "none": 0.9562,
+   "manifestazione_corteo": 0.8489,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.6538
+  },
+  "precision": {
+   "none": 0.9665,
+   "manifestazione_corteo": 0.7284,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.9189
+  },
+  "confusion": [
+   [
+    721,
+    31,
+    0,
+    2
+   ],
+   [
+    14,
+    118,
+    6,
+    1
+   ],
+   [
+    7,
+    0,
+    40,
+    0
+   ],
+   [
+    4,
+    13,
+    1,
+    34
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:58:06"
+ },
+ "C1b · ... + conditional/question → none": {
+  "name": "C1b · ... + conditional/question → none",
+  "macro_f1": 0.8401,
+  "ci": [
+   0.8007,
+   0.8767
+  ],
+  "dev_macro_f1": 0.8221,
+  "ms_per_headline": 1.134,
+  "f1": {
+   "none": 0.9613,
+   "manifestazione_corteo": 0.7841,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.764
+  },
+  "recall": {
+   "none": 0.9562,
+   "manifestazione_corteo": 0.8489,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.6538
+  },
+  "precision": {
+   "none": 0.9665,
+   "manifestazione_corteo": 0.7284,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.9189
+  },
+  "confusion": [
+   [
+    721,
+    31,
+    0,
+    2
+   ],
+   [
+    14,
+    118,
+    6,
+    1
+   ],
+   [
+    7,
+    0,
+    40,
+    0
+   ],
+   [
+    4,
+    13,
+    1,
+    34
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:58:06"
+ },
+ "C4 · Slot-factored NB with back-off": {
+  "name": "C4 · Slot-factored NB with back-off",
+  "macro_f1": 0.4213,
+  "ci": [
+   0.38,
+   0.458
+  ],
+  "dev_macro_f1": 0.5401,
+  "ms_per_headline": 1.16,
+  "f1": {
+   "none": 0.5645,
+   "manifestazione_corteo": 0.1922,
+   "sciopero": 0.7416,
+   "sitin_presidio_occupazione": 0.1871
+  },
+  "recall": {
+   "none": 0.4469,
+   "manifestazione_corteo": 0.3885,
+   "sciopero": 0.7021,
+   "sitin_presidio_occupazione": 0.25
+  },
+  "precision": {
+   "none": 0.7659,
+   "manifestazione_corteo": 0.1277,
+   "sciopero": 0.7857,
+   "sitin_presidio_occupazione": 0.1494
+  },
+  "confusion": [
+   [
+    337,
+    346,
+    5,
+    66
+   ],
+   [
+    75,
+    54,
+    4,
+    6
+   ],
+   [
+    8,
+    4,
+    33,
+    2
+   ],
+   [
+    20,
+    19,
+    0,
+    13
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.9006,
+    -0.4503,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:58:51"
+ },
+ "D3 · Sense-aware trigger retrieval (BERT)": {
+  "name": "D3 · Sense-aware trigger retrieval (BERT)",
+  "macro_f1": 0.7174,
+  "ci": [
+   0.6741,
+   0.7561
+  ],
+  "dev_macro_f1": 0.9119,
+  "ms_per_headline": 26.775,
+  "f1": {
+   "none": 0.8614,
+   "manifestazione_corteo": 0.6131,
+   "sciopero": 0.7966,
+   "sitin_presidio_occupazione": 0.5984
+  },
+  "recall": {
+   "none": 0.7586,
+   "manifestazione_corteo": 0.9065,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7308
+  },
+  "precision": {
+   "none": 0.9965,
+   "manifestazione_corteo": 0.4632,
+   "sciopero": 0.662,
+   "sitin_presidio_occupazione": 0.5067
+  },
+  "confusion": [
+   [
+    572,
+    137,
+    10,
+    35
+   ],
+   [
+    1,
+    126,
+    10,
+    2
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    1,
+    9,
+    4,
+    38
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -1.6258,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:00:33"
+ },
+ "F2 · control: cleaned embeddings + LR": {
+  "name": "F2 · control: cleaned embeddings + LR",
+  "macro_f1": 0.5931,
+  "ci": [
+   0.5383,
+   0.6435
+  ],
+  "dev_macro_f1": 0.7854,
+  "ms_per_headline": 7.702,
+  "f1": {
+   "none": 0.8926,
+   "manifestazione_corteo": 0.6053,
+   "sciopero": 0.4819,
+   "sitin_presidio_occupazione": 0.3925
+  },
+  "recall": {
+   "none": 0.882,
+   "manifestazione_corteo": 0.6619,
+   "sciopero": 0.4255,
+   "sitin_presidio_occupazione": 0.4038
+  },
+  "precision": {
+   "none": 0.9035,
+   "manifestazione_corteo": 0.5576,
+   "sciopero": 0.5556,
+   "sitin_presidio_occupazione": 0.3818
+  },
+  "confusion": [
+   [
+    665,
+    55,
+    8,
+    26
+   ],
+   [
+    33,
+    92,
+    7,
+    7
+   ],
+   [
+    24,
+    2,
+    20,
+    1
+   ],
+   [
+    14,
+    16,
+    1,
+    21
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.3157
+   ]
+  },
+  "saved": "2026-10-28T23:02:42"
+ },
+ "F2 · Edge cleanup + CORAL": {
+  "name": "F2 · Edge cleanup + CORAL",
+  "macro_f1": 0.4184,
+  "ci": [
+   0.3823,
+   0.4516
+  ],
+  "dev_macro_f1": 0.7863,
+  "ms_per_headline": 7.85,
+  "f1": {
+   "none": 0.5118,
+   "manifestazione_corteo": 0.3854,
+   "sciopero": 0.5734,
+   "sitin_presidio_occupazione": 0.203
+  },
+  "recall": {
+   "none": 0.3448,
+   "manifestazione_corteo": 0.8705,
+   "sciopero": 0.8723,
+   "sitin_presidio_occupazione": 0.3846
+  },
+  "precision": {
+   "none": 0.9924,
+   "manifestazione_corteo": 0.2474,
+   "sciopero": 0.4271,
+   "sitin_presidio_occupazione": 0.1379
+  },
+  "confusion": [
+   [
+    260,
+    336,
+    43,
+    115
+   ],
+   [
+    0,
+    121,
+    8,
+    10
+   ],
+   [
+    1,
+    5,
+    41,
+    0
+   ],
+   [
+    1,
+    27,
+    4,
+    20
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T23:02:43"
+ },
+ "B2 · Zone-aware tokens + negation": {
+  "name": "B2 · Zone-aware tokens + negation",
+  "macro_f1": 0.8129,
+  "ci": [
+   0.7627,
+   0.8528
+  ],
+  "dev_macro_f1": 0.9215,
+  "ms_per_headline": 0.028,
+  "f1": {
+   "none": 0.9597,
+   "manifestazione_corteo": 0.7846,
+   "sciopero": 0.8485,
+   "sitin_presidio_occupazione": 0.6588
+  },
+  "recall": {
+   "none": 0.9801,
+   "manifestazione_corteo": 0.7338,
+   "sciopero": 0.8936,
+   "sitin_presidio_occupazione": 0.5385
+  },
+  "precision": {
+   "none": 0.9402,
+   "manifestazione_corteo": 0.843,
+   "sciopero": 0.8077,
+   "sitin_presidio_occupazione": 0.8485
+  },
+  "confusion": [
+   [
+    739,
+    11,
+    0,
+    4
+   ],
+   [
+    27,
+    102,
+    9,
+    1
+   ],
+   [
+    5,
+    0,
+    42,
+    0
+   ],
+   [
+    15,
+    8,
+    1,
+    28
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:56:51"
+ },
+ "C5 · Dependency graph kernel (WL)": {
+  "name": "C5 · Dependency graph kernel (WL)",
+  "macro_f1": 0.8397,
+  "ci": [
+   0.796,
+   0.8769
+  ],
+  "dev_macro_f1": 0.9323,
+  "ms_per_headline": 1.088,
+  "f1": {
+   "none": 0.9666,
+   "manifestazione_corteo": 0.8134,
+   "sciopero": 0.82,
+   "sitin_presidio_occupazione": 0.7586
+  },
+  "recall": {
+   "none": 0.9801,
+   "manifestazione_corteo": 0.7842,
+   "sciopero": 0.8723,
+   "sitin_presidio_occupazione": 0.6346
+  },
+  "precision": {
+   "none": 0.9535,
+   "manifestazione_corteo": 0.845,
+   "sciopero": 0.7736,
+   "sitin_presidio_occupazione": 0.9429
+  },
+  "confusion": [
+   [
+    739,
+    13,
+    1,
+    1
+   ],
+   [
+    19,
+    109,
+    10,
+    1
+   ],
+   [
+    6,
+    0,
+    41,
+    0
+   ],
+   [
+    11,
+    7,
+    1,
+    33
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.5229,
+    1.0458,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:59:04"
+ },
+ "F1 · control: TF-IDF LR, synthetic only": {
+  "name": "F1 · control: TF-IDF LR, synthetic only",
+  "macro_f1": 0.8672,
+  "ci": [
+   0.827,
+   0.9007
+  ],
+  "dev_macro_f1": 0.9445,
+  "ms_per_headline": 0.104,
+  "f1": {
+   "none": 0.9757,
+   "manifestazione_corteo": 0.8453,
+   "sciopero": 0.8785,
+   "sitin_presidio_occupazione": 0.7692
+  },
+  "recall": {
+   "none": 0.9841,
+   "manifestazione_corteo": 0.8058,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.6731
+  },
+  "precision": {
+   "none": 0.9674,
+   "manifestazione_corteo": 0.8889,
+   "sciopero": 0.7833,
+   "sitin_presidio_occupazione": 0.8974
+  },
+  "confusion": [
+   [
+    742,
+    8,
+    2,
+    2
+   ],
+   [
+    15,
+    112,
+    10,
+    2
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    10,
+    6,
+    1,
+    35
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.3687,
+    0.7373,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:02:27"
+ },
+ "F1 · Synthetic made to look real": {
+  "name": "F1 · Synthetic made to look real",
+  "macro_f1": 0.8773,
+  "ci": [
+   0.8408,
+   0.9109
+  ],
+  "dev_macro_f1": 0.9433,
+  "ms_per_headline": 0.131,
+  "f1": {
+   "none": 0.9763,
+   "manifestazione_corteo": 0.8425,
+   "sciopero": 0.9038,
+   "sitin_presidio_occupazione": 0.7865
+  },
+  "recall": {
+   "none": 0.9828,
+   "manifestazione_corteo": 0.8273,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.6731
+  },
+  "precision": {
+   "none": 0.9699,
+   "manifestazione_corteo": 0.8582,
+   "sciopero": 0.8246,
+   "sitin_presidio_occupazione": 0.9459
+  },
+  "confusion": [
+   [
+    741,
+    12,
+    0,
+    1
+   ],
+   [
+    14,
+    115,
+    9,
+    1
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    9,
+    7,
+    1,
+    35
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    -0.4216
+   ]
+  },
+  "saved": "2026-10-28T23:02:28"
+ },
+ "D1 · Masked templates + BM25": {
+  "name": "D1 · Masked templates + BM25",
+  "macro_f1": 0.6899,
+  "ci": [
+   0.6424,
+   0.7331
+  ],
+  "dev_macro_f1": 0.8016,
+  "ms_per_headline": 1.31,
+  "f1": {
+   "none": 0.9204,
+   "manifestazione_corteo": 0.7405,
+   "sciopero": 0.5902,
+   "sitin_presidio_occupazione": 0.5085
+  },
+  "recall": {
+   "none": 0.9045,
+   "manifestazione_corteo": 0.6978,
+   "sciopero": 0.766,
+   "sitin_presidio_occupazione": 0.5769
+  },
+  "precision": {
+   "none": 0.9368,
+   "manifestazione_corteo": 0.7886,
+   "sciopero": 0.48,
+   "sitin_presidio_occupazione": 0.4545
+  },
+  "confusion": [
+   [
+    682,
+    20,
+    23,
+    29
+   ],
+   [
+    24,
+    97,
+    11,
+    7
+   ],
+   [
+    10,
+    1,
+    36,
+    0
+   ],
+   [
+    12,
+    5,
+    5,
+    30
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -42.8564,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:59:30"
+ },
+ "C2 · Event skeleton 15-NN": {
+  "name": "C2 · Event skeleton 15-NN",
+  "macro_f1": 0.5488,
+  "ci": [
+   0.5044,
+   0.5859
+  ],
+  "dev_macro_f1": 0.7915,
+  "ms_per_headline": 1.46,
+  "f1": {
+   "none": 0.7807,
+   "manifestazione_corteo": 0.5357,
+   "sciopero": 0.4651,
+   "sitin_presidio_occupazione": 0.4138
+  },
+  "recall": {
+   "none": 0.6751,
+   "manifestazione_corteo": 0.7554,
+   "sciopero": 0.8511,
+   "sitin_presidio_occupazione": 0.4615
+  },
+  "precision": {
+   "none": 0.9255,
+   "manifestazione_corteo": 0.415,
+   "sciopero": 0.32,
+   "sitin_presidio_occupazione": 0.375
+  },
+  "confusion": [
+   [
+    509,
+    135,
+    74,
+    36
+   ],
+   [
+    23,
+    105,
+    8,
+    3
+   ],
+   [
+    6,
+    0,
+    40,
+    1
+   ],
+   [
+    12,
+    13,
+    3,
+    24
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.8692,
+    0.0,
+    -0.2897
+   ]
+  },
+  "saved": "2026-10-28T22:58:31"
+ },
+ "REF · TF-IDF + logistic regression": {
+  "name": "REF · TF-IDF + logistic regression",
+  "macro_f1": 0.8672,
+  "ci": [
+   0.827,
+   0.9007
+  ],
+  "dev_macro_f1": 0.9445,
+  "ms_per_headline": 0.101,
+  "f1": {
+   "none": 0.9757,
+   "manifestazione_corteo": 0.8453,
+   "sciopero": 0.8785,
+   "sitin_presidio_occupazione": 0.7692
+  },
+  "recall": {
+   "none": 0.9841,
+   "manifestazione_corteo": 0.8058,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.6731
+  },
+  "precision": {
+   "none": 0.9674,
+   "manifestazione_corteo": 0.8889,
+   "sciopero": 0.7833,
+   "sitin_presidio_occupazione": 0.8974
+  },
+  "confusion": [
+   [
+    742,
+    8,
+    2,
+    2
+   ],
+   [
+    15,
+    112,
+    10,
+    2
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    10,
+    6,
+    1,
+    35
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.3687,
+    0.7373,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T22:53:21"
+ },
+ "C3 · Event shape features + GBM": {
+  "name": "C3 · Event shape features + GBM",
+  "macro_f1": 0.8897,
+  "ci": [
+   0.8531,
+   0.9198
+  ],
+  "dev_macro_f1": 0.854,
+  "ms_per_headline": 0.138,
+  "f1": {
+   "none": 0.9829,
+   "manifestazione_corteo": 0.8636,
+   "sciopero": 0.9038,
+   "sitin_presidio_occupazione": 0.8085
+  },
+  "recall": {
+   "none": 0.992,
+   "manifestazione_corteo": 0.8201,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7308
+  },
+  "precision": {
+   "none": 0.974,
+   "manifestazione_corteo": 0.912,
+   "sciopero": 0.8246,
+   "sitin_presidio_occupazione": 0.9048
+  },
+  "confusion": [
+   [
+    748,
+    3,
+    0,
+    3
+   ],
+   [
+    15,
+    114,
+    9,
+    1
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    5,
+    8,
+    1,
+    38
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.4229,
+    0.0,
+    -1.2686
+   ]
+  },
+  "saved": "2026-10-28T22:58:40"
+ },
+ "A3 · Phrase groups bitmask": {
+  "name": "A3 · Phrase groups bitmask",
+  "macro_f1": 0.6393,
+  "ci": [
+   0.5992,
+   0.6749
+  ],
+  "dev_macro_f1": 0.8907,
+  "ms_per_headline": 1.118,
+  "f1": {
+   "none": 0.6317,
+   "manifestazione_corteo": 0.3463,
+   "sciopero": 0.7928,
+   "sitin_presidio_occupazione": 0.7865
+  },
+  "recall": {
+   "none": 0.4788,
+   "manifestazione_corteo": 0.7986,
+   "sciopero": 0.9362,
+   "sitin_presidio_occupazione": 0.6731
+  },
+  "precision": {
+   "none": 0.928,
+   "manifestazione_corteo": 0.2211,
+   "sciopero": 0.6875,
+   "sitin_presidio_occupazione": 0.9459
+  },
+  "confusion": [
+   [
+    361,
+    384,
+    8,
+    1
+   ],
+   [
+    16,
+    111,
+    11,
+    1
+   ],
+   [
+    1,
+    2,
+    44,
+    0
+   ],
+   [
+    11,
+    5,
+    1,
+    35
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:55:44"
+ },
+ "B3 · Head/tail channels + gate": {
+  "name": "B3 · Head/tail channels + gate",
+  "macro_f1": 0.7268,
+  "ci": [
+   0.6777,
+   0.7741
+  ],
+  "dev_macro_f1": 0.9103,
+  "ms_per_headline": 2.605,
+  "f1": {
+   "none": 0.933,
+   "manifestazione_corteo": 0.7086,
+   "sciopero": 0.7379,
+   "sitin_presidio_occupazione": 0.5278
+  },
+  "recall": {
+   "none": 0.9324,
+   "manifestazione_corteo": 0.7698,
+   "sciopero": 0.8085,
+   "sitin_presidio_occupazione": 0.3654
+  },
+  "precision": {
+   "none": 0.9336,
+   "manifestazione_corteo": 0.6564,
+   "sciopero": 0.6786,
+   "sitin_presidio_occupazione": 0.95
+  },
+  "confusion": [
+   [
+    703,
+    45,
+    6,
+    0
+   ],
+   [
+    22,
+    107,
+    9,
+    1
+   ],
+   [
+    8,
+    1,
+    38,
+    0
+   ],
+   [
+    20,
+    10,
+    3,
+    19
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    -0.7399
+   ]
+  },
+  "saved": "2026-10-28T22:57:17"
+ },
+ "B4 · Morphology signals + GBM": {
+  "name": "B4 · Morphology signals + GBM",
+  "macro_f1": 0.772,
+  "ci": [
+   0.735,
+   0.8034
+  ],
+  "dev_macro_f1": 0.8937,
+  "ms_per_headline": 3.711,
+  "f1": {
+   "none": 0.8609,
+   "manifestazione_corteo": 0.5273,
+   "sciopero": 0.9126,
+   "sitin_presidio_occupazione": 0.7872
+  },
+  "recall": {
+   "none": 0.7798,
+   "manifestazione_corteo": 0.7986,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7115
+  },
+  "precision": {
+   "none": 0.9608,
+   "manifestazione_corteo": 0.3936,
+   "sciopero": 0.8393,
+   "sitin_presidio_occupazione": 0.881
+  },
+  "confusion": [
+   [
+    588,
+    160,
+    2,
+    4
+   ],
+   [
+    20,
+    111,
+    7,
+    1
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    4,
+    11,
+    0,
+    37
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.4841,
+    0.0,
+    -0.4841
+   ]
+  },
+  "saved": "2026-10-28T22:57:53"
+ },
+ "BASE · always none": {
+  "name": "BASE · always none",
+  "macro_f1": 0.2159,
+  "ci": [
+   0.2118,
+   0.2199
+  ],
+  "dev_macro_f1": 0.0978,
+  "ms_per_headline": 0.0,
+  "f1": {
+   "none": 0.8637,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "recall": {
+   "none": 1.0,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "precision": {
+   "none": 0.7601,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "confusion": [
+   [
+    754,
+    0,
+    0,
+    0
+   ],
+   [
+    139,
+    0,
+    0,
+    0
+   ],
+   [
+    47,
+    0,
+    0,
+    0
+   ],
+   [
+    52,
+    0,
+    0,
+    0
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:52:25"
+ },
+ "BASE · always biggest train class": {
+  "name": "BASE · always biggest train class",
+  "macro_f1": 0.0615,
+  "ci": [
+   0.0532,
+   0.0702
+  ],
+  "dev_macro_f1": 0.1544,
+  "ms_per_headline": 0.007,
+  "f1": {
+   "none": 0.0,
+   "manifestazione_corteo": 0.2458,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "recall": {
+   "none": 0.0,
+   "manifestazione_corteo": 1.0,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "precision": {
+   "none": 0.0,
+   "manifestazione_corteo": 0.1401,
+   "sciopero": 0.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "confusion": [
+   [
+    0,
+    754,
+    0,
+    0
+   ],
+   [
+    0,
+    139,
+    0,
+    0
+   ],
+   [
+    0,
+    47,
+    0,
+    0
+   ],
+   [
+    0,
+    52,
+    0,
+    0
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:52:25"
+ },
+ "BASE · keyword rules": {
+  "name": "BASE · keyword rules",
+  "macro_f1": 0.7952,
+  "ci": [
+   0.7455,
+   0.8366
+  ],
+  "dev_macro_f1": 0.7598,
+  "ms_per_headline": 0.001,
+  "f1": {
+   "none": 0.9574,
+   "manifestazione_corteo": 0.8148,
+   "sciopero": 0.75,
+   "sitin_presidio_occupazione": 0.6585
+  },
+  "recall": {
+   "none": 0.9973,
+   "manifestazione_corteo": 0.7122,
+   "sciopero": 0.7021,
+   "sitin_presidio_occupazione": 0.5192
+  },
+  "precision": {
+   "none": 0.9204,
+   "manifestazione_corteo": 0.9519,
+   "sciopero": 0.8049,
+   "sitin_presidio_occupazione": 0.9
+  },
+  "confusion": [
+   [
+    752,
+    0,
+    0,
+    2
+   ],
+   [
+    31,
+    99,
+    8,
+    1
+   ],
+   [
+    14,
+    0,
+    33,
+    0
+   ],
+   [
+    20,
+    5,
+    0,
+    27
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:52:25"
+ },
+ "A2 · Target, cause, consequence lookup": {
+  "name": "A2 · Target, cause, consequence lookup",
+  "macro_f1": 0.4629,
+  "ci": [
+   0.4267,
+   0.5006
+  ],
+  "dev_macro_f1": 0.3765,
+  "ms_per_headline": 0.016,
+  "f1": {
+   "none": 0.9881,
+   "manifestazione_corteo": 0.7065,
+   "sciopero": 0.1569,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "recall": {
+   "none": 0.9907,
+   "manifestazione_corteo": 0.9353,
+   "sciopero": 0.0851,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "precision": {
+   "none": 0.9855,
+   "manifestazione_corteo": 0.5677,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "confusion": [
+   [
+    747,
+    6,
+    0,
+    1
+   ],
+   [
+    9,
+    130,
+    0,
+    0
+   ],
+   [
+    0,
+    43,
+    4,
+    0
+   ],
+   [
+    2,
+    50,
+    0,
+    0
+   ]
+  ],
+  "notes": "",
+  "extra": {},
+  "saved": "2026-10-28T22:55:02"
+ },
+ "F3 · control: TF-IDF LR, no tuning": {
+  "name": "F3 · control: TF-IDF LR, no tuning",
+  "macro_f1": 0.8653,
+  "ci": [
+   0.8266,
+   0.8991
+  ],
+  "dev_macro_f1": 0.9425,
+  "ms_per_headline": 0.104,
+  "f1": {
+   "none": 0.9743,
+   "manifestazione_corteo": 0.8382,
+   "sciopero": 0.8932,
+   "sitin_presidio_occupazione": 0.7556
+  },
+  "recall": {
+   "none": 0.9814,
+   "manifestazione_corteo": 0.8201,
+   "sciopero": 0.9787,
+   "sitin_presidio_occupazione": 0.6538
+  },
+  "precision": {
+   "none": 0.9673,
+   "manifestazione_corteo": 0.8571,
+   "sciopero": 0.8214,
+   "sitin_presidio_occupazione": 0.8947
+  },
+  "confusion": [
+   [
+    740,
+    12,
+    0,
+    2
+   ],
+   [
+    14,
+    114,
+    9,
+    2
+   ],
+   [
+    1,
+    0,
+    46,
+    0
+   ],
+   [
+    10,
+    7,
+    1,
+    34
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:02:51"
+ },
+ "F3 · EM prior correction": {
+  "name": "F3 · EM prior correction",
+  "macro_f1": 0.3649,
+  "ci": [
+   0.3254,
+   0.3985
+  ],
+  "dev_macro_f1": 0.2738,
+  "ms_per_headline": 0.107,
+  "f1": {
+   "none": 0.8762,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.5833,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "recall": {
+   "none": 1.0,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.4468,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "precision": {
+   "none": 0.7797,
+   "manifestazione_corteo": 0.0,
+   "sciopero": 0.84,
+   "sitin_presidio_occupazione": 0.0
+  },
+  "confusion": [
+   [
+    754,
+    0,
+    0,
+    0
+   ],
+   [
+    135,
+    0,
+    4,
+    0
+   ],
+   [
+    26,
+    0,
+    21,
+    0
+   ],
+   [
+    52,
+    0,
+    0,
+    0
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:02:51"
+ },
+ "G1 · Soft vote, weights tuned on DEV": {
+  "name": "G1 · Soft vote, weights tuned on DEV",
+  "macro_f1": 0.8692,
+  "ci": [
+   0.8298,
+   0.902
+  ],
+  "dev_macro_f1": 0.945,
+  "ms_per_headline": 8.226,
+  "f1": {
+   "none": 0.9739,
+   "manifestazione_corteo": 0.8333,
+   "sciopero": 0.8868,
+   "sitin_presidio_occupazione": 0.7826
+  },
+  "recall": {
+   "none": 0.9907,
+   "manifestazione_corteo": 0.7554,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.6923
+  },
+  "precision": {
+   "none": 0.9577,
+   "manifestazione_corteo": 0.9292,
+   "sciopero": 0.7966,
+   "sitin_presidio_occupazione": 0.9
+  },
+  "confusion": [
+   [
+    747,
+    4,
+    1,
+    2
+   ],
+   [
+    22,
+    105,
+    10,
+    2
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    11,
+    4,
+    1,
+    36
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.71,
+    0.71,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:03:05"
+ },
+ "G1b · Soft vote TF-IDF + shape, equal weights": {
+  "name": "G1b · Soft vote TF-IDF + shape, equal weights",
+  "macro_f1": 0.9014,
+  "ci": [
+   0.868,
+   0.9318
+  ],
+  "dev_macro_f1": 0.9141,
+  "ms_per_headline": 0.317,
+  "f1": {
+   "none": 0.9827,
+   "manifestazione_corteo": 0.8736,
+   "sciopero": 0.9038,
+   "sitin_presidio_occupazione": 0.8454
+  },
+  "recall": {
+   "none": 0.9814,
+   "manifestazione_corteo": 0.8705,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7885
+  },
+  "precision": {
+   "none": 0.984,
+   "manifestazione_corteo": 0.8768,
+   "sciopero": 0.8246,
+   "sitin_presidio_occupazione": 0.9111
+  },
+  "confusion": [
+   [
+    740,
+    11,
+    0,
+    3
+   ],
+   [
+    8,
+    121,
+    9,
+    1
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    4,
+    6,
+    1,
+    41
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.7341,
+    1.4682,
+    0.7341
+   ]
+  },
+  "saved": "2026-10-28T23:03:06"
+ },
+ "G3 · Shape + TF-IDF scores in one GBM": {
+  "name": "G3 · Shape + TF-IDF scores in one GBM",
+  "macro_f1": 0.8456,
+  "ci": [
+   0.8009,
+   0.8821
+  ],
+  "dev_macro_f1": 0.9407,
+  "ms_per_headline": 0.369,
+  "f1": {
+   "none": 0.964,
+   "manifestazione_corteo": 0.7958,
+   "sciopero": 0.8785,
+   "sitin_presidio_occupazione": 0.7442
+  },
+  "recall": {
+   "none": 0.9602,
+   "manifestazione_corteo": 0.8273,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.6154
+  },
+  "precision": {
+   "none": 0.9679,
+   "manifestazione_corteo": 0.7667,
+   "sciopero": 0.7833,
+   "sitin_presidio_occupazione": 0.9412
+  },
+  "confusion": [
+   [
+    724,
+    28,
+    2,
+    0
+   ],
+   [
+    12,
+    115,
+    10,
+    2
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    12,
+    7,
+    1,
+    32
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.762,
+    -0.762,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:03:46"
+ },
+ "N1 · MLP on embeddings + shape": {
+  "name": "N1 · MLP on embeddings + shape",
+  "macro_f1": 0.7896,
+  "ci": [
+   0.7439,
+   0.8272
+  ],
+  "dev_macro_f1": 0.9092,
+  "ms_per_headline": 8.944,
+  "f1": {
+   "none": 0.9495,
+   "manifestazione_corteo": 0.7388,
+   "sciopero": 0.7778,
+   "sitin_presidio_occupazione": 0.6923
+  },
+  "recall": {
+   "none": 0.9469,
+   "manifestazione_corteo": 0.7122,
+   "sciopero": 0.8936,
+   "sitin_presidio_occupazione": 0.6923
+  },
+  "precision": {
+   "none": 0.952,
+   "manifestazione_corteo": 0.7674,
+   "sciopero": 0.6885,
+   "sitin_presidio_occupazione": 0.6923
+  },
+  "confusion": [
+   [
+    714,
+    21,
+    6,
+    13
+   ],
+   [
+    25,
+    99,
+    12,
+    3
+   ],
+   [
+    5,
+    0,
+    42,
+    0
+   ],
+   [
+    6,
+    9,
+    1,
+    36
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    1.4474,
+    0.7237
+   ]
+  },
+  "saved": "2026-10-28T23:04:05"
+ },
+ "N2 · fastText-style n-gram network": {
+  "name": "N2 · fastText-style n-gram network",
+  "macro_f1": 0.7878,
+  "ci": [
+   0.7434,
+   0.8245
+  ],
+  "dev_macro_f1": 0.9343,
+  "ms_per_headline": 0.142,
+  "f1": {
+   "none": 0.9472,
+   "manifestazione_corteo": 0.7509,
+   "sciopero": 0.8393,
+   "sitin_presidio_occupazione": 0.6139
+  },
+  "recall": {
+   "none": 0.9284,
+   "manifestazione_corteo": 0.7914,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.5962
+  },
+  "precision": {
+   "none": 0.9669,
+   "manifestazione_corteo": 0.7143,
+   "sciopero": 0.7231,
+   "sitin_presidio_occupazione": 0.6327
+  },
+  "confusion": [
+   [
+    700,
+    34,
+    5,
+    15
+   ],
+   [
+    14,
+    110,
+    12,
+    3
+   ],
+   [
+    0,
+    0,
+    47,
+    0
+   ],
+   [
+    10,
+    10,
+    1,
+    31
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    0.7159,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:04:55"
+ },
+ "G4 · Two stages: gate, then type": {
+  "name": "G4 · Two stages: gate, then type",
+  "macro_f1": 0.8649,
+  "ci": [
+   0.8253,
+   0.9003
+  ],
+  "dev_macro_f1": 0.9408,
+  "ms_per_headline": 0.431,
+  "f1": {
+   "none": 0.9699,
+   "manifestazione_corteo": 0.824,
+   "sciopero": 0.8932,
+   "sitin_presidio_occupazione": 0.7727
+  },
+  "recall": {
+   "none": 0.9814,
+   "manifestazione_corteo": 0.7914,
+   "sciopero": 0.9787,
+   "sitin_presidio_occupazione": 0.6538
+  },
+  "precision": {
+   "none": 0.9585,
+   "manifestazione_corteo": 0.8594,
+   "sciopero": 0.8214,
+   "sitin_presidio_occupazione": 0.9444
+  },
+  "confusion": [
+   [
+    740,
+    13,
+    0,
+    1
+   ],
+   [
+    19,
+    110,
+    9,
+    1
+   ],
+   [
+    1,
+    0,
+    46,
+    0
+   ],
+   [
+    12,
+    5,
+    1,
+    34
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.6535,
+    0.0,
+    -0.6535
+   ]
+  },
+  "saved": "2026-10-28T23:03:54"
+ },
+ "G2 · Stacking (LR on out-of-fold scores)": {
+  "name": "G2 · Stacking (LR on out-of-fold scores)",
+  "macro_f1": 0.8624,
+  "ci": [
+   0.8216,
+   0.8969
+  ],
+  "dev_macro_f1": 0.9495,
+  "ms_per_headline": 8.19,
+  "f1": {
+   "none": 0.973,
+   "manifestazione_corteo": 0.8303,
+   "sciopero": 0.8932,
+   "sitin_presidio_occupazione": 0.7529
+  },
+  "recall": {
+   "none": 0.9801,
+   "manifestazione_corteo": 0.8273,
+   "sciopero": 0.9787,
+   "sitin_presidio_occupazione": 0.6154
+  },
+  "precision": {
+   "none": 0.966,
+   "manifestazione_corteo": 0.8333,
+   "sciopero": 0.8214,
+   "sitin_presidio_occupazione": 0.9697
+  },
+  "confusion": [
+   [
+    739,
+    15,
+    0,
+    0
+   ],
+   [
+    14,
+    115,
+    9,
+    1
+   ],
+   [
+    1,
+    0,
+    46,
+    0
+   ],
+   [
+    11,
+    8,
+    1,
+    32
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.7086,
+    0.0,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:03:33"
+ },
+ "H2 · control: G1b, biases from DEV": {
+  "name": "H2 · control: G1b, biases from DEV",
+  "on": "rtest",
+  "macro_f1": 0.9086,
+  "ci": [
+   0.8678,
+   0.9441
+  ],
+  "dev_macro_f1": 0.9141,
+  "ms_per_headline": 0.287,
+  "f1": {
+   "none": 0.9848,
+   "manifestazione_corteo": 0.8923,
+   "sciopero": 0.9167,
+   "sitin_presidio_occupazione": 0.8406
+  },
+  "recall": {
+   "none": 0.983,
+   "manifestazione_corteo": 0.8969,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7838
+  },
+  "precision": {
+   "none": 0.9867,
+   "manifestazione_corteo": 0.8878,
+   "sciopero": 0.8462,
+   "sitin_presidio_occupazione": 0.9062
+  },
+  "confusion": [
+   [
+    519,
+    7,
+    0,
+    2
+   ],
+   [
+    4,
+    87,
+    5,
+    1
+   ],
+   [
+    0,
+    0,
+    33,
+    0
+   ],
+   [
+    3,
+    4,
+    1,
+    29
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.7341,
+    1.4682,
+    0.7341
+   ]
+  },
+  "saved": "2026-10-28T23:08:45"
+ },
+ "H2 · control: G1b, biases from RVAL": {
+  "name": "H2 · control: G1b, biases from RVAL",
+  "on": "rtest",
+  "macro_f1": 0.884,
+  "ci": [
+   0.8382,
+   0.9232
+  ],
+  "dev_macro_f1": 0.8773,
+  "ms_per_headline": 0.257,
+  "f1": {
+   "none": 0.9802,
+   "manifestazione_corteo": 0.8969,
+   "sciopero": 0.8182,
+   "sitin_presidio_occupazione": 0.8406
+  },
+  "recall": {
+   "none": 0.9848,
+   "manifestazione_corteo": 0.8969,
+   "sciopero": 0.8182,
+   "sitin_presidio_occupazione": 0.7838
+  },
+  "precision": {
+   "none": 0.9756,
+   "manifestazione_corteo": 0.8969,
+   "sciopero": 0.8182,
+   "sitin_presidio_occupazione": 0.9062
+  },
+  "confusion": [
+   [
+    520,
+    6,
+    0,
+    2
+   ],
+   [
+    4,
+    87,
+    5,
+    1
+   ],
+   [
+    6,
+    0,
+    27,
+    0
+   ],
+   [
+    3,
+    4,
+    1,
+    29
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.0,
+    -5.6154,
+    0.5615
+   ]
+  },
+  "saved": "2026-10-28T23:08:46"
+ },
+ "H2 · G1b tuned on RVAL": {
+  "name": "H2 · G1b tuned on RVAL",
+  "on": "rtest",
+  "macro_f1": 0.8785,
+  "ci": [
+   0.8299,
+   0.9176
+  ],
+  "dev_macro_f1": 0.898,
+  "ms_per_headline": 0.245,
+  "f1": {
+   "none": 0.9745,
+   "manifestazione_corteo": 0.8788,
+   "sciopero": 0.8438,
+   "sitin_presidio_occupazione": 0.8169
+  },
+  "recall": {
+   "none": 0.9754,
+   "manifestazione_corteo": 0.8969,
+   "sciopero": 0.8182,
+   "sitin_presidio_occupazione": 0.7838
+  },
+  "precision": {
+   "none": 0.9735,
+   "manifestazione_corteo": 0.8614,
+   "sciopero": 0.871,
+   "sitin_presidio_occupazione": 0.8529
+  },
+  "confusion": [
+   [
+    515,
+    10,
+    0,
+    3
+   ],
+   [
+    5,
+    87,
+    3,
+    2
+   ],
+   [
+    6,
+    0,
+    27,
+    0
+   ],
+   [
+    3,
+    4,
+    1,
+    29
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    0.2802,
+    -2.2416,
+    1.1208
+   ]
+  },
+  "saved": "2026-10-28T23:08:46"
+ },
+ "H1 · control: C3 default, biases from DEV": {
+  "name": "H1 · control: C3 default, biases from DEV",
+  "on": "rtest",
+  "macro_f1": 0.8897,
+  "ci": [
+   0.847,
+   0.929
+  ],
+  "dev_macro_f1": 0.854,
+  "ms_per_headline": 0.134,
+  "f1": {
+   "none": 0.9831,
+   "manifestazione_corteo": 0.871,
+   "sciopero": 0.9167,
+   "sitin_presidio_occupazione": 0.7879
+  },
+  "recall": {
+   "none": 0.9924,
+   "manifestazione_corteo": 0.8351,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.7027
+  },
+  "precision": {
+   "none": 0.974,
+   "manifestazione_corteo": 0.9101,
+   "sciopero": 0.8462,
+   "sitin_presidio_occupazione": 0.8966
+  },
+  "confusion": [
+   [
+    524,
+    2,
+    0,
+    2
+   ],
+   [
+    10,
+    81,
+    5,
+    1
+   ],
+   [
+    0,
+    0,
+    33,
+    0
+   ],
+   [
+    4,
+    6,
+    1,
+    26
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.4229,
+    0.0,
+    -1.2686
+   ]
+  },
+  "saved": "2026-10-28T23:09:23"
+ },
+ "H1 · control: C3 default, biases from RVAL": {
+  "name": "H1 · control: C3 default, biases from RVAL",
+  "on": "rtest",
+  "macro_f1": 0.8785,
+  "ci": [
+   0.8329,
+   0.9199
+  ],
+  "dev_macro_f1": 0.7404,
+  "ms_per_headline": 0.112,
+  "f1": {
+   "none": 0.9777,
+   "manifestazione_corteo": 0.8889,
+   "sciopero": 0.8254,
+   "sitin_presidio_occupazione": 0.8219
+  },
+  "recall": {
+   "none": 0.9943,
+   "manifestazione_corteo": 0.8247,
+   "sciopero": 0.7879,
+   "sitin_presidio_occupazione": 0.8108
+  },
+  "precision": {
+   "none": 0.9615,
+   "manifestazione_corteo": 0.9639,
+   "sciopero": 0.8667,
+   "sitin_presidio_occupazione": 0.8333
+  },
+  "confusion": [
+   [
+    525,
+    0,
+    0,
+    3
+   ],
+   [
+    11,
+    80,
+    4,
+    2
+   ],
+   [
+    6,
+    0,
+    26,
+    1
+   ],
+   [
+    4,
+    3,
+    0,
+    30
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -1.5287,
+    -3.9746,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:09:24"
+ },
+ "H1 · C3 tuned on RVAL": {
+  "name": "H1 · C3 tuned on RVAL",
+  "on": "rtest",
+  "macro_f1": 0.9037,
+  "ci": [
+   0.8638,
+   0.9346
+  ],
+  "dev_macro_f1": 0.8446,
+  "ms_per_headline": 0.139,
+  "f1": {
+   "none": 0.9781,
+   "manifestazione_corteo": 0.85,
+   "sciopero": 0.9296,
+   "sitin_presidio_occupazione": 0.8571
+  },
+  "recall": {
+   "none": 0.9716,
+   "manifestazione_corteo": 0.8763,
+   "sciopero": 1.0,
+   "sitin_presidio_occupazione": 0.8108
+  },
+  "precision": {
+   "none": 0.9846,
+   "manifestazione_corteo": 0.8252,
+   "sciopero": 0.8684,
+   "sitin_presidio_occupazione": 0.9091
+  },
+  "confusion": [
+   [
+    513,
+    13,
+    0,
+    2
+   ],
+   [
+    6,
+    85,
+    5,
+    1
+   ],
+   [
+    0,
+    0,
+    33,
+    0
+   ],
+   [
+    2,
+    5,
+    0,
+    30
+   ]
+  ],
+  "notes": "",
+  "extra": {
+   "bias": [
+    0.0,
+    -0.2208,
+    -2.6492,
+    0.0
+   ]
+  },
+  "saved": "2026-10-28T23:09:24"
+ }
+}

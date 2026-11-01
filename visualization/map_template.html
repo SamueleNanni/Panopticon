@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSINT V3 · Protest map</title>
+<style>
+  :root { --bg:#07090c; --panel:#0e1319; --border:#2a3644; --text:#e6edf3; --muted:#8b98a5; --dim:#5c6b7a;
+          --amber:#ffb020; --corteo:#ffb020; --sciopero:#ff6b6b; --presidio:#4fd1c5; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+               font:13px/1.35 Consolas, "Cascadia Mono", Menlo, monospace; overflow:hidden; }
+  #bar { position:fixed; top:0; left:0; right:0; height:42px; display:flex; align-items:center; gap:14px;
+         padding:0 14px; background:rgba(7,9,12,.92); border-bottom:1px solid var(--border); z-index:20;
+         white-space:nowrap; overflow-x:auto; }
+  #bar .brand { color:var(--amber); font-weight:bold; }
+  #bar .brand span { color:var(--muted); font-weight:normal; }
+  .grp { display:flex; gap:4px; align-items:center; }
+  .grp .lbl { color:var(--dim); margin-right:2px; }
+  button, select { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border);
+                   padding:3px 8px; cursor:pointer; }
+  button.on { border-color:var(--amber); color:var(--amber); }
+  button.type.off { opacity:.35; }
+  #count { color:var(--muted); margin-left:auto; }
+  #stage { position:fixed; top:42px; left:0; right:0; bottom:0; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; }
+  #pops { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .pop { position:absolute; pointer-events:auto; background:rgba(5,7,9,.88); border:1.5px dashed #d8dee4;
+         border-radius:9px; padding:6px 10px 6px 8px; white-space:nowrap; font-size:13px; cursor:default; }
+  .pop .ttl { text-align:center; font-weight:bold; letter-spacing:.5px; margin-bottom:5px; }
+  .pop .k { color:var(--text); }
+  .pop .fonti { color:#5fd3c6; }
+  .pop a { color:var(--amber); text-decoration:underline; margin-right:6px; }
+  .pop a:nth-of-type(2n) { color:#ff6b6b; }
+  .pop .city { color:var(--muted); }
+  .pop.cluster { border:1.5px solid #e6edf3; box-shadow:0 0 0 3px rgba(255,255,255,.08); max-height:60vh; overflow-y:auto; }
+  .pop .sep { border-top:1px dashed var(--border); margin:4px 0; }
+  .pop .crow { padding:1px 0; }
+  .pop .go { color:var(--muted); cursor:pointer; }
+  .pop .go:hover { color:var(--amber); }
+  #list { position:fixed; top:52px; right:10px; width:340px; max-height:calc(100% - 72px); overflow-y:auto;
+          background:rgba(14,19,25,.94); border:1px solid var(--border); z-index:15; display:none; }
+  #list.open { display:block; }
+  #list .row { padding:6px 10px; border-bottom:1px solid #18212b; cursor:pointer; }
+  #list .row:hover { background:#16202b; }
+  #list .row .d { color:var(--muted); }
+  #list .row .t { font-weight:bold; }
+  #list .empty { padding:10px; color:var(--muted); }
+  #foot { position:fixed; left:10px; bottom:6px; color:var(--dim); font-size:11px; z-index:10;
+          background:rgba(7,9,12,.7); padding:1px 5px; }
+  #info { position:fixed; right:10px; bottom:6px; color:var(--dim); font-size:11px; z-index:10;
+          background:rgba(7,9,12,.7); padding:1px 5px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="brand">OSINT//V3 <span>:: PROTEST MAP</span></div>
+  <div class="grp"><span class="lbl">WHEN</span>
+    <button data-when="past">PAST 7D</button><button data-when="today">TODAY</button>
+    <button data-when="next">NEXT 7D</button><button data-when="all" class="on">ALL</button></div>
+  <div class="grp"><span class="lbl">TYPE</span>
+    <button class="type" data-type="manifestazione_corteo" style="color:var(--corteo)">◉ CORTEO</button>
+    <button class="type" data-type="sciopero" style="color:var(--sciopero)">◉ SCIOPERO</button>
+    <button class="type" data-type="sitin_presidio_occupazione" style="color:var(--presidio)">◉ PRESIDIO</button></div>
+  <div class="grp"><select id="jump"></select><button id="zin">+</button><button id="zout">&minus;</button></div>
+  <div class="grp"><span class="lbl">ASCII</span><button id="fdown">a</button><button id="fup">A</button>
+    <button id="ov" class="on">STREETS</button></div>
+  <button id="listbtn">LIST</button>
+  <span id="count"></span>
+</div>
+<div id="stage"><canvas id="cvs"></canvas><div id="pops"></div></div>
+<div id="list"></div>
+<div id="foot">imagery &copy; Esri World Imagery · streets/labels &copy; Esri · data: OSINT V3 pipeline, built __BUILT__</div>
+<div id="info"></div>
+<script>
+(() => {
+const EVENTS = __EVENTS__;
+const TODAY = "__TODAY__";
+const TYPES = {
+  manifestazione_corteo:      { label: "CORTEO",   color: "#ffb020" },
+  sciopero:                   { label: "SCIOPERO", color: "#ff6b6b" },
+  sitin_presidio_occupazione: { label: "PRESIDIO", color: "#4fd1c5" },
+};
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+const LAYERS = {
+  imagery: ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  streets: ESRI + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+  places:  ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+};
+const RAMP = " .:-=+*#%@", T = 256;
+const POPUP_ZOOM = 14;        // from this zoom popups are open for every visible event
+
+const $ = s => document.querySelector(s);
+const cvs = $("#cvs"), ctx = cvs.getContext("2d");
+const off = document.createElement("canvas"), octx = off.getContext("2d", { willReadFrequently: true });
+let z = 6, cx = 0, cy = 0, fpx = 9, overlays = true;
+let when = "all", hidden = new Set(), opened = new Set();
+
+// ---------------------------------------------------------------- projection
+const ll2px = (lat, lon, z) => { const n = T * 2 ** z, s = Math.sin(lat * Math.PI / 180);
+  return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+const px2ll = (x, y, z) => { const n = T * 2 ** z;
+  return [Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI, x / n * 360 - 180]; };
+const view = () => [cvs.clientWidth, cvs.clientHeight];          // source window = screen pixels
+const goto = (lat, lon, zoom) => { if (zoom) z = zoom; [cx, cy] = ll2px(lat, lon, z); schedule(); };
+
+// ---------------------------------------------------------------- tiles
+const cache = new Map();
+function tile(layer, z, x, y, load = true) {
+  const n = 2 ** z; if (y < 0 || y >= n) return null;
+  x = ((x % n) + n) % n;
+  const k = layer + "/" + z + "/" + x + "/" + y; let im = cache.get(k);
+  if (!im) { if (!load) return null;
+    im = new Image(); im.crossOrigin = "anonymous"; im.onload = schedule;
+    im.src = LAYERS[layer].replace("{z}", z).replace("{x}", x).replace("{y}", y); cache.set(k, im); }
+  return im.complete && im.naturalWidth ? im : null;
+}
+function drawLayer(g, layer, sx, sy, W, H) {
+  const x0 = cx - W / 2, y0 = cy - H / 2;
+  for (let tx = Math.floor(x0 / T); tx <= Math.floor((x0 + W) / T); tx++)
+    for (let ty = Math.floor(y0 / T); ty <= Math.floor((y0 + H) / T); ty++) {
+      const dx = (tx * T - x0) * sx, dy = (ty * T - y0) * sy, dw = T * sx + 1, dh = T * sy + 1;
+      const im = tile(layer, z, tx, ty);
+      if (im) { g.drawImage(im, dx, dy, dw, dh); continue; }
+      const p = tile(layer, z - 1, Math.floor(tx / 2), Math.floor(ty / 2), false);
+      if (p) g.drawImage(p, (((tx % 2) + 2) % 2) * 128, (((ty % 2) + 2) % 2) * 128, 128, 128, dx, dy, dw, dh);
+    }
+}
+
+// ---------------------------------------------------------------- events
+const addDays = (iso, d) => { const t = new Date(iso + "T12:00:00"); t.setDate(t.getDate() + d);
+  return t.toISOString().slice(0, 10); };
+function visibleEvents() {
+  return EVENTS.filter(e => {
+    if (hidden.has(e.type)) return false;
+    if (when === "all") return true;
+    if (!e.date) return false;
+    if (when === "today") return e.date === TODAY;
+    if (when === "past") return e.date < TODAY && e.date >= addDays(TODAY, -7);
+    return e.date > TODAY && e.date <= addDays(TODAY, 7);
+  });
+}
+const DOW = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const MON = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+function niceDate(iso) { if (!iso) return "data ?"; const d = new Date(iso + "T12:00:00");
+  return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; }
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+// a cluster (events close together at this zoom): one popup listing them all
+const MAX_ROWS = 10;
+function clusterHTML(evs) {
+  const comuni = [...new Set(evs.map(e => e.comune))];
+  const mixed = comuni.length > 1;
+  const rows = evs.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")).slice(0, MAX_ROWS).map(e => {
+    const t = TYPES[e.type] || { label: "PROTESTA", color: "#ffb020" };
+    const links = e.sources.slice(0, 2).map((s, i) =>
+      `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.source + ' · ' + s.title)}">[${"AB"[i]}]</a>`).join("");
+    const place = mixed ? esc(e.comune) + " · " : (e.precision === "address" ? esc(cap(e.address)) + " · " : "");
+    return `<div class="crow"><span class="go" data-go="${e.id}" title="zoom here">⌖</span> ` +
+           `<span style="color:${t.color}">${t.label.padEnd(8, " ")}</span> ${niceDate(e.date)}` +
+           `${e.hour ? " " + e.hour + ":00" : ""} · ${place}${esc(e.title.slice(0, 34))}${e.title.length > 34 ? "…" : ""} ${links}</div>`;
+  }).join("");
+  const more = evs.length > MAX_ROWS ? `<div class="city">+ ${evs.length - MAX_ROWS} more · zoom in or use LIST</div>` : "";
+  const where = mixed ? esc(comuni.slice(0, 3).join(", ")) + (comuni.length > 3 ? ` +${comuni.length - 3}` : "")
+                      : `~ ${esc(comuni[0])}`;
+  const byType = Object.entries(TYPES).map(([k, t]) => [t, evs.filter(e => e.type === k).length])
+    .filter(([, n]) => n).map(([t, n]) => `<span style="color:${t.color}">${n} ${t.label}</span>`).join(" · ");
+  return `<div class="ttl" style="color:#fff">▣ ${evs.length} EVENTI</div>` +
+         `<div><span class="k">[AREA:</span> ${where}<span class="k">]</span></div>` +
+         `<div><span class="k">[TYPES:</span> ${byType}<span class="k">]</span></div>` +
+         `<div class="sep"></div>${rows}${more}`;
+}
+
+function popupHTML(e) {
+  const t = TYPES[e.type] || { label: "PROTESTA", color: "#ffb020" };
+  const where = e.precision === "address" ? esc(cap(e.address)) : `<span class="city">~ ${esc(e.comune)}, centro</span>`;
+  const time = e.hour ? ` (${e.hour}:00)` : "";
+  const links = e.sources.slice(0, 4).map((s, i) =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.source + ' · ' + s.title)}">[${"ABCD"[i]}]</a>`).join("");
+  return `<div class="ttl" style="color:${t.color}">${t.label}</div>` +
+         `<div><span class="k">[SUBTITLE:</span> ${where}${time}<span class="k">]</span></div>` +
+         `<div><span class="k">[DATE:</span> ${niceDate(e.date)} · ${esc(e.comune)}<span class="k">]</span></div>` +
+         `<div><span class="k">[SOURCES:</span> <span class="fonti">Fonti:</span> ${links}<span class="k">]</span></div>`;
+}
+
+// screen clusters: events closer than CLUSTER_PX at the current zoom become one bigger marker.
+// Zooming in splits them; events on exactly one spot (city-level pins) stay together.
+const CLUSTER_PX = 30;
+function clusters(evs, W, H) {
+  const x0 = cx - W / 2, y0 = cy - H / 2, out = [];
+  for (const e of evs) {
+    const [px, py] = ll2px(e.lat, e.lon, z);
+    const x = px - x0, y = py - y0;
+    let best = null, bd = CLUSTER_PX;
+    for (const c of out) { const d = Math.hypot(c.x - x, c.y - y); if (d < bd) { best = c; bd = d; } }
+    if (best) { best.evs.push(e); const n = best.evs.length;
+      best.x += (x - best.x) / n; best.y += (y - best.y) / n; }        // centre = mean of members
+    else out.push({ evs: [e], x, y });
+  }
+  for (const c of out) c.r = c.evs.length > 1 ? 11 + 4 * Math.log2(c.evs.length) : 6;
+  return out;
+}
+const isOpen = c => c.evs.some(e => opened.has(e.id));
+
+function drawMarker(c) {
+  if (c.evs.length === 1) {                                         // single event: small dot / dashed ring
+    const e = c.evs[0], t = TYPES[e.type] || { color: "#ffb020" }, city = e.precision !== "address";
+    ctx.beginPath(); ctx.arc(c.x, c.y, city ? 6 : 5, 0, 2 * Math.PI);
+    ctx.fillStyle = city ? "rgba(7,9,12,.75)" : t.color; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = t.color; ctx.setLineDash(city ? [2, 2] : []); ctx.stroke(); ctx.setLineDash([]);
+    return;
+  }
+  // cluster: dark disc, outer ring split by type share, white inner ring, count in the middle
+  const r = c.r, n = c.evs.length;
+  ctx.beginPath(); ctx.arc(c.x, c.y, r + 3, 0, 2 * Math.PI); ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 2 * Math.PI); ctx.fillStyle = "rgba(7,9,12,.9)"; ctx.fill();
+  let a0 = -Math.PI / 2;
+  ctx.lineWidth = 4;
+  for (const [k, t] of Object.entries(TYPES)) {
+    const m = c.evs.filter(e => e.type === k).length; if (!m) continue;
+    const a1 = a0 + 2 * Math.PI * m / n;
+    ctx.beginPath(); ctx.arc(c.x, c.y, r, a0, a1); ctx.strokeStyle = t.color; ctx.stroke(); a0 = a1;
+  }
+  ctx.beginPath(); ctx.arc(c.x, c.y, r - 5, 0, 2 * Math.PI); ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(230,237,243,.7)"; ctx.setLineDash([2, 2]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#fff"; ctx.font = `bold ${n > 99 ? 11 : 13}px Consolas, monospace`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(n), c.x, c.y + 1);
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+}
+
+// ---------------------------------------------------------------- render
+let pending = false;
+function schedule() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } }
+
+function render() {
+  const dpr = window.devicePixelRatio || 1, [W, H] = view();
+  const w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; }
+  const f = fpx * dpr;
+  ctx.font = f + "px Consolas, monospace";
+  const cw = ctx.measureText("M").width, ch = f;
+  const cols = Math.max(20, Math.floor(w / cw)), rows = Math.max(10, Math.floor(h / ch));
+  off.width = cols; off.height = rows;
+  octx.fillStyle = "#000"; octx.fillRect(0, 0, cols, rows);
+  drawLayer(octx, "imagery", cols / W, rows / H, W, H);
+  const d = octx.getImageData(0, 0, cols, rows).data, N = cols * rows;
+  const lum = new Float32Array(N), hist = new Uint32Array(256);
+  for (let i = 0; i < N; i++) { const l = 0.299 * d[4*i] + 0.587 * d[4*i+1] + 0.114 * d[4*i+2]; lum[i] = l; hist[l | 0]++; }
+  let lo = 0, hi = 255, acc = 0;
+  for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= N * .02) { lo = v; break; } }
+  acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= N * .02) { hi = v; break; } }
+
+  ctx.fillStyle = "#07090c"; ctx.fillRect(0, 0, w, h);
+  ctx.textBaseline = "top";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = r * cols + c;
+    const t = Math.min(1, Math.max(0, (lum[i] - lo) / (hi - lo + 1e-6)));
+    const chr = RAMP[Math.round(t * (RAMP.length - 1))]; if (chr === " ") continue;
+    // muted, slightly warm palette like a night console
+    const k = 0.55 + 0.75 * t;
+    ctx.fillStyle = `rgb(${Math.min(255, d[4*i] * k + 25)},${Math.min(255, d[4*i+1] * k + 20)},${Math.min(255, d[4*i+2] * k * .8 + 5)})`;
+    ctx.fillText(chr, c * cw, r * ch);
+  }
+  if (overlays) {
+    ctx.globalAlpha = 0.85;
+    drawLayer(ctx, "streets", w / W, h / H, W, H);
+    drawLayer(ctx, "places", w / W, h / H, W, H);
+    ctx.globalAlpha = 1;
+  }
+
+  // markers (canvas) + popups (HTML, clickable)
+  const evs = visibleEvents(), cls = clusters(evs, W, H);
+  const pops = $("#pops"); pops.innerHTML = "";
+  const boxes = [];
+  ctx.save(); ctx.scale(dpr, dpr);
+  // small markers first, clusters on top
+  for (const c of cls.slice().sort((a, b) => a.evs.length - b.evs.length))
+    if (c.x > -40 && c.y > -40 && c.x < W + 40 && c.y < H + 40) drawMarker(c);
+  ctx.restore();
+  // popups: single events open automatically from POPUP_ZOOM; clusters only when clicked (their list
+  // would cover the map). Clicked first, so an opened popup is never hidden by an automatic one.
+  const auto = z >= POPUP_ZOOM;
+  const order = cls.slice().sort((a, b) => isOpen(b) - isOpen(a) || a.evs.length - b.evs.length);
+  for (const c of order) {
+    const open = isOpen(c), single = c.evs.length === 1;
+    if (!(open || (auto && single))) continue;
+    if (c.x < 0 || c.y < 0 || c.x > W || c.y > H) continue;
+    const el = document.createElement("div"); el.className = "pop" + (single ? "" : " cluster");
+    el.innerHTML = single ? popupHTML(c.evs[0]) : clusterHTML(c.evs);
+    pops.appendChild(el);
+    const bw = el.offsetWidth, bh = el.offsetHeight, pad = c.r + 8;
+    let left = c.x + pad, top = c.y - bh - pad + 4;                // up-right of the marker
+    if (left + bw > W - 4) left = c.x - bw - pad;
+    if (top < 4) top = Math.min(c.y + pad, H - bh - 4);
+    left = Math.max(4, Math.min(left, W - bw - 4)); top = Math.max(4, Math.min(top, H - bh - 4));   // stay on screen
+    // skip an automatic popup that would cover another; its marker still shows and can be clicked
+    if (!open && boxes.some(b => left < b[2] && left + bw > b[0] && top < b[3] && top + bh > b[1])) {
+      el.remove(); continue; }
+    el.style.left = left + "px"; el.style.top = top + "px";
+    boxes.push([left, top, left + bw, top + bh]);
+  }
+  const [lat, lon] = px2ll(cx, cy, z);
+  $("#info").textContent = `lat ${lat.toFixed(4)} lon ${lon.toFixed(4)} · zoom ${z} · popups from zoom ${POPUP_ZOOM} or click`;
+  $("#count").textContent = `${evs.length} / ${EVENTS.length} events`;
+  lastCls = cls;
+}
+let lastCls = [];
+
+// ---------------------------------------------------------------- list
+function renderList() {
+  const evs = visibleEvents().slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  $("#list").innerHTML = evs.length ? evs.map(e => {
+    const t = TYPES[e.type] || { label: "PROTESTA", color: "#ffb020" };
+    return `<div class="row" data-id="${e.id}"><span class="t" style="color:${t.color}">${t.label}</span> ` +
+           `<span class="d">${niceDate(e.date)}${e.hour ? " " + e.hour + ":00" : ""}</span><br>` +
+           `${esc(e.comune)}${e.precision === "address" ? " · " + esc(cap(e.address)) : ""}<br>` +
+           `<span class="d">${esc(e.title.slice(0, 70))}</span></div>`; }).join("")
+    : `<div class="empty">no events for this filter</div>`;
+  for (const r of document.querySelectorAll("#list .row")) r.onclick = () => {
+    const e = EVENTS.find(x => x.id == r.dataset.id); opened.add(e.id); goto(e.lat, e.lon, Math.max(z, 15)); };
+}
+
+// ---------------------------------------------------------------- interaction
+function zoomAt(dz, mx = 0, my = 0) {
+  const nz = Math.min(19, Math.max(5, z + dz)); if (nz === z) return;
+  const f = 2 ** (nz - z); cx = (cx + mx) * f - mx; cy = (cy + my) * f - my; z = nz; schedule();
+}
+const toSrc = e => { const r = cvs.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+let lastWheel = 0;
+cvs.addEventListener("wheel", e => { e.preventDefault(); const now = Date.now();
+  if (now - lastWheel < 180) return; lastWheel = now; zoomAt(e.deltaY < 0 ? 1 : -1, ...toSrc(e)); }, { passive: false });
+let drag = null, moved = false;
+cvs.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; moved = false; cvs.setPointerCapture(e.pointerId); cvs.style.cursor = "grabbing"; });
+cvs.addEventListener("pointermove", e => { if (!drag) return;
+  const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+  cx -= dx; cy -= dy; drag = [e.clientX, e.clientY]; schedule(); });
+cvs.addEventListener("pointerup", e => { drag = null; cvs.style.cursor = "grab";
+  if (moved) return;
+  const r = cvs.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  // a click on a marker opens its popup (for a cluster: the list of its events) and closes the others;
+  // a click on the same marker again, or anywhere else on the map, closes it
+  const hit = lastCls.find(c => Math.hypot(c.x - x, c.y - y) < Math.max(10, c.r + 3));
+  const wasOpen = hit && isOpen(hit);
+  opened.clear();
+  if (hit && !wasOpen) for (const e of hit.evs) opened.add(e.id);
+  schedule(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && opened.size) { opened.clear(); schedule(); } });
+// "⌖" in a cluster list: fly to that event
+$("#pops").addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return;
+  const ev = EVENTS.find(x => x.id == g.dataset.go); opened.clear(); opened.add(ev.id); goto(ev.lat, ev.lon, Math.max(z + 2, 15)); });
+cvs.addEventListener("dblclick", e => zoomAt(1, ...toSrc(e)));
+$("#zin").onclick = () => zoomAt(1); $("#zout").onclick = () => zoomAt(-1);
+$("#fup").onclick = () => { fpx = Math.min(16, fpx + 1); schedule(); };
+$("#fdown").onclick = () => { fpx = Math.max(5, fpx - 1); schedule(); };
+$("#ov").onclick = e => { overlays = !overlays; e.target.classList.toggle("on", overlays); schedule(); };
+$("#listbtn").onclick = e => { $("#list").classList.toggle("open"); e.target.classList.toggle("on"); renderList(); };
+for (const b of document.querySelectorAll("[data-when]")) b.onclick = () => {
+  when = b.dataset.when; for (const x of document.querySelectorAll("[data-when]")) x.classList.toggle("on", x === b);
+  renderList(); schedule(); };
+for (const b of document.querySelectorAll("button.type")) b.onclick = () => {
+  const t = b.dataset.type; hidden.has(t) ? hidden.delete(t) : hidden.add(t); b.classList.toggle("off", hidden.has(t));
+  renderList(); schedule(); };
+
+// jump menu: Italy + every comune with events (most events first)
+const byCity = {};
+for (const e of EVENTS) (byCity[e.comune] = byCity[e.comune] || []).push(e);
+const jump = $("#jump");
+jump.add(new Option("Italia", "__italy"));
+for (const [c, evs] of Object.entries(byCity).sort((a, b) => b[1].length - a[1].length))
+  jump.add(new Option(`${c} (${evs.length})`, c));
+jump.onchange = () => { const v = jump.value;
+  if (v === "__italy") return goto(42.3, 12.6, 6);
+  const evs = byCity[v]; goto(evs.reduce((s, e) => s + e.lat, 0) / evs.length, evs.reduce((s, e) => s + e.lon, 0) / evs.length, 13); };
+
+window.addEventListener("resize", schedule);
+goto(42.3, 12.6, 6);
+})();
+</script>
+</body>
+</html>

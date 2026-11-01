@@ -1,0 +1,110 @@
+[
+{
+"source": "irpinianews.it",
+"article_url": "https://www.irpinianews.it/basta-bruciare-nostro-futuro-domenica-6settembre-corteo-pacifico-apartitico-airola/",
+"title": "\"Basta bruciare il nostro futuro\": domenica 6 settembre il corteo pacifico e apartitico ad Airola",
+"published_at": "2026-09-03T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-06",
+"time": "09",
+"city": "Airola",
+"address": "Piazza Caduti di Nassiriya (ex Piazza Mercato)"
+},
+{
+"source": "Il Fatto Quotidiano",
+"article_url": "https://www.ilfattoquotidiano.it/2026/09/04/corteo-protesta-bari-meloni-fratelli-italia-notizie/8496934/",
+"title": "Corteo protesta Bari contro Fratelli d'Italia: percorso limitato dalla Questura",
+"published_at": "2026-09-04T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-04",
+"time": "17",
+"city": "Bari",
+"address": "Piazza del Ferrarese"
+},
+{
+"source": "ANSA",
+"article_url": "https://www.ansa.it/puglia/notizie/2026/09/04/corteo-anti-meloni-a-bari-organizzatori-porto-off-limits-gravi-limitazioni_7ce3ab49-d05f-4b16-8a26-28df3782ac9c.html",
+"title": "Corteo anti Meloni a Bari, organizzatori 'porto off-limits, gravi limitazioni'",
+"published_at": "2026-09-04T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-04",
+"time": "17",
+"city": "Bari",
+"address": "Piazza del Ferrarese"
+},
+{
+"source": "Canale Dieci Roma",
+"article_url": "https://canaledieci.it/2026/09/03/renoize-2026-sabato-5-settembre-il-corteo-modifiche-alla-viabilita-e-linee-bus-deviate-a-roma/",
+"title": "Renoize 2026, sabato 5 settembre il corteo: modifiche alla viabilità e linee bus deviate a Roma",
+"published_at": "2026-09-03T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-05",
+"time": "17",
+"city": "Roma",
+"address": "Piazzale Ostiense"
+},
+{
+"source": "Il Tirreno",
+"article_url": "https://www.iltirreno.it/livorno/cronaca/2026/09/04/news/livorno-agli-orti-urbani-arriva-l-onda-da-tutta-italia-tende-presidi-e-la-protesta-del-popolo-green-1.100913909",
+"title": "Livorno, agli Orti urbani arriva l'onda da tutta Italia: tende, presìdi e la protesta del popolo green",
+"published_at": "2026-09-04T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione", "corteo"],
+"date": "2026-09-05",
+"time": "16",
+"city": "Livorno",
+"address": "Via Goito (Orti Urbani)"
+},
+{
+"source": "Sky TG24",
+"article_url": "https://tg24.sky.it/cronaca/2026/09/01/scioperi-settembre-2026",
+"title": "Scioperi a settembre 2026: calendario manifestazioni, date e orari",
+"published_at": "2026-09-01T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-09-04",
+"time": "09",
+"city": "Genova",
+"address": null
+},
+{
+"source": "Sky TG24",
+"article_url": "https://tg24.sky.it/cronaca/2026/09/01/scioperi-settembre-2026",
+"title": "Scioperi a settembre 2026: calendario manifestazioni, date e orari - Venezia",
+"published_at": "2026-09-01T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-09-05",
+"time": "16",
+"city": "Venezia",
+"address": null
+},
+{
+"source": "Trend Online",
+"article_url": "https://www.trend-online.com/2026/09/04/sciopero-settembre-2026/",
+"title": "Scioperi settembre 2026: tutte le date e gli orari - Sciopero ferroviario nazionale",
+"published_at": "2026-09-04T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-09-07",
+"time": "21",
+"city": null,
+"address": null
+},
+{
+"source": "DINAMOpress",
+"article_url": "https://www.dinamopress.it/news/renoize-2026-ricordare-riconoscersi-resistere-ripartire/",
+"title": "Renoize 2026: Ricordare, Riconoscersi, Resistere, Ripartire",
+"published_at": "2026-09-03T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-05",
+"time": "17",
+"city": "Roma",
+"address": "Piazzale Ostiense"
+}
+]

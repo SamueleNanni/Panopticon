@@ -1,0 +1,1142 @@
+[
+ {
+  "persona": "1 - computational linguist",
+  "name": "Slot-factored Naive Bayes with backoff",
+  "idea": "Split each headline into event slots (actor, predicate, target, place) and count class probabilities per slot, not per bag of words. When a slot word is rare, back off from lemma to a coarse word class so that unseen real words still get a probability.",
+  "how_it_works": [
+   "Parse the headline with spaCy it_core_news_md and take the subject, the main verb or main event noun, the object, and the prepositional place phrase.",
+   "Store each slot at three levels: surface lemma, a cluster ID from k-means on fastText vectors (about 200 clusters), and the part-of-speech tag.",
+   "Count P(slot value | class) at each level on the synthetic training set with add-k smoothing.",
+   "Interpolate the three levels with Witten-Bell weights, so that rare lemmas lean on their cluster.",
+   "Multiply the slot probabilities with the class prior and take the highest posterior."
+  ],
+  "input": "title",
+  "why_it_might_work": "Real headlines use new words in the same slots, and cluster backoff transfers the evidence from synthetic words to real words of the same kind.",
+  "risk": "Italian headlines are often verbless, so the parser can return empty or wrong slots.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "1 - computational linguist",
+  "name": "Compression race between class language models",
+  "idea": "Train one character-level PPM language model per class and give a headline the class whose model compresses it best. The none model learns from real unlabeled Italian news, so ordinary news has a real voice in the race.",
+  "how_it_works": [
+   "Collect 50,000 or more real Italian headlines from free RSS archives or open news corpora for the none model.",
+   "Train an order-5 PPM character model for each of the three protest classes on synthetic headlines.",
+   "Train the none model on the real corpus plus the synthetic none headlines.",
+   "For a new headline, compute the cross-entropy in bits per character under each model.",
+   "Subtract a per-class bias, tuned on a small held-out set, and pick the lowest score."
+  ],
+  "input": "title",
+  "why_it_might_work": "Character models catch morphology and style (for example 'sciopera', 'scioperanti') without features, and a real-news none model absorbs the style gap.",
+  "risk": "The protest models learn the synthetic style, so real protest headlines can look more like the real none model and lose the race.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "1 - computational linguist",
+  "name": "Prior-corrected Poisson body evidence",
+  "idea": "Re-estimate the true class frequencies on the unlabeled test stream with EM, because synthetic training has far too many protests. Add evidence from the article body as Poisson rates of event words per 100 words.",
+  "how_it_works": [
+   "Train any base title model on synthetic data and get calibrated class probabilities.",
+   "Run the Saerens EM loop on the unlabeled test headlines to estimate the real class priors and rescale the probabilities.",
+   "In the body, count lemmas from a small per-class lexicon and model each class rate as a Poisson distribution, fitted on synthetic articles or on headline-matched real articles.",
+   "Add the Poisson log-likelihood of the body counts to the corrected title log-probability.",
+   "Take the class with the highest total."
+  ],
+  "input": "both",
+  "why_it_might_work": "Most errors on a mostly-none test set come from a wrong prior, and EM fixes the prior without any real labels.",
+  "risk": "EM can collapse toward none and erase the rare protest classes if the base probabilities are badly calibrated.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "2 - game designer",
+  "name": "Event skeleton nearest neighbor",
+  "idea": "Turn each headline into a short grammatical skeleton (actor type, verb lemma, tense or mood, preposition pattern) and find the nearest training skeletons. Tense is a strong cue: strikes are announced in the future, sit-ins are reported in the present.",
+  "how_it_works": [
+   "Parse with spaCy and build tokens like ACTOR:collettivo, VERB:incrociare, TENSE:fut, PREP:davanti_a, NOUN:prefettura.",
+   "Map verbless headlines to a nominal skeleton that starts with the head noun, for example HEAD:presidio.",
+   "Index all training skeletons and compute a weighted edit distance where the verb, tense, and preposition slots cost more.",
+   "Take the 15 nearest skeletons and vote with weights of 1 divided by distance.",
+   "If no skeleton is closer than a tuned threshold, predict none."
+  ],
+  "input": "title",
+  "why_it_might_work": "Skeletons strip away the synthetic word choice and keep the event structure, which is the part that real and synthetic headlines share.",
+  "risk": "Many real headlines are fragments, and their skeletons will be too short to separate the classes.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": "The skeleton encodes Italian verb tense and mood, word order of the actor and verb, and preposition patterns such as 'davanti a' and 'da ... a'.",
+  "run": 1
+ },
+ {
+  "persona": "2 - game designer",
+  "name": "Boss map of prototypes",
+  "idea": "Treat each class as a map of enemy types: cluster each class into a few prototype vectors and classify by the nearest prototype. The none map uses thousands of real news headlines, so it covers the real world, not only the synthetic one.",
+  "how_it_works": [
+   "Embed headlines with a small multilingual sentence-transformer.",
+   "Cluster each protest class from synthetic data into 8 prototypes with k-means.",
+   "Cluster a large real unlabeled news set into 100 none prototypes, after removing items that keyword rules flag as protest.",
+   "For a new headline, find the nearest prototype and its class, and the margin to the best prototype of another class.",
+   "If the margin is small, look at the article body embedding and repeat the search there."
+  ],
+  "input": "both",
+  "why_it_might_work": "A dense, real none map pushes ordinary news away from protest prototypes, which reduces the false positives that dominate on a mostly-none test set.",
+  "risk": "The keyword filter leaves some real protests in the none map, and those prototypes will capture real protest headlines.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "2 - game designer",
+  "name": "Sense-aware trigger retrieval",
+  "idea": "Run the similarity search on the meaning of the trigger word only, not on the whole headline. The token 'occupazione' can mean an occupied school or the employment rate, and 'sciopero della fame' is a hunger strike, not a labor strike.",
+  "how_it_works": [
+   "List about 30 trigger words (sciopero, occupazione, presidio, corteo, manifestazione, picchetto, blocco).",
+   "For each trigger in a headline, take the contextual token vector from a small Italian BERT.",
+   "Build a token bank of trigger vectors from synthetic headlines with their class, plus real headlines where the trigger appears in a clear non-protest sense.",
+   "Find the nearest token vectors for each trigger and vote.",
+   "If the headline has no trigger, fall back to a whole-headline neighbor search."
+  ],
+  "input": "title",
+  "why_it_might_work": "The hardest errors come from protest words in non-protest senses, and token-level search compares exactly that sense.",
+  "risk": "Protest headlines with no trigger word at all ('Migliaia in piazza a Roma') depend fully on the weaker fallback.",
+  "cost": "medium",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "3 - embedded-systems engineer",
+  "name": "Trigger plus veto rules",
+  "idea": "Each rule is one trigger lemma and a short list of veto words that cancel it, all learned from data. A person can read the full model on one page.",
+  "how_it_works": [
+   "Pick candidate triggers as lemmas with high class precision in the training data.",
+   "For each trigger, find the context words in a window of 4 that most often appear when the trigger is wrong, using real unlabeled headlines as extra negatives.",
+   "Keep at most 5 vetoes per trigger, for example 'occupazione' with veto words tasso, lavoro, crescita, giovanile.",
+   "Order the rules by precision and fire the first rule whose trigger matches and whose vetoes do not.",
+   "If no rule fires, predict none."
+  ],
+  "input": "title",
+  "why_it_might_work": "Vetoes remove the main failure of plain keyword rules, which is a protest word in an ordinary news sense.",
+  "risk": "Real headlines in a sense the synthetic data never showed will pass the vetoes and fire wrongly.",
+  "cost": "fast",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "3 - embedded-systems engineer",
+  "name": "Count-min sketch classifier",
+  "idea": "Hash character 4-grams into a fixed 4 KB count-min sketch (a small table of hashed counters) per class and score by log-odds. Memory stays fixed whatever the vocabulary size.",
+  "how_it_works": [
+   "Lowercase the headline and strip accents.",
+   "Hash each character 4-gram with 3 hash functions into a 3 x 340 table of 8-bit counters per class.",
+   "Read the minimum counter for each 4-gram as its class count.",
+   "Sum smoothed log-odds of each class against none over all 4-grams.",
+   "Predict the class with the highest sum if it is over a tuned threshold, else none."
+  ],
+  "input": "title",
+  "why_it_might_work": "Character 4-grams match Italian word endings and spelling variants, and the tiny table limits overfitting to synthetic phrases.",
+  "risk": "Hash collisions add noise that is worst for the rare classes.",
+  "cost": "fast",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "3 - embedded-systems engineer",
+  "name": "Learned reading automaton",
+  "idea": "Map each word to one of 12 symbols (actor, action, place, time, institution, number, quote, other) and read the headline left to right with a small state machine. The machine is learned by state merging and has at most 20 states, so you can draw it on a whiteboard.",
+  "how_it_works": [
+   "Build the 12 symbol lists from small lexicons plus spaCy named-entity and part-of-speech tags.",
+   "Convert each training headline to a symbol string with its class.",
+   "Learn a probabilistic automaton per class with the ALERGIA state-merging algorithm.",
+   "Score a new symbol string under each automaton and add the class prior from a held-out set.",
+   "Pick the class with the highest likelihood."
+  ],
+  "input": "title",
+  "why_it_might_work": "Symbols hide the synthetic word choice, and the order of symbols (actor then action then place) is the same in real headlines.",
+  "risk": "Twelve symbols can be too coarse to separate a march from a sit-in.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "Newsroom gazetteer label model",
+  "idea": "Write 30 weak labeling functions from newsroom knowledge (union names, transport operators, squares, prefetture, schools, day-of-week phrases) and combine them with a label model on real unlabeled headlines. The real data trains the combiner, not the synthetic data.",
+  "how_it_works": [
+   "Build gazetteers: unions (CGIL, CISL, UIL, USB, Cobas), operators (Trenitalia, ATM, ATAC), places (piazza, prefettura, ateneo, liceo), time words (venerdì, 24 ore, giornata).",
+   "Write labeling functions that vote for a class or abstain, for example union name plus a time span votes sciopero.",
+   "Add one labeling function from a synthetic-trained title classifier with high confidence only.",
+   "Fit the Snorkel label model on the real unlabeled headlines to learn each function's accuracy and correlations.",
+   "Predict with the label model, and use the body gazetteer hits when all title functions abstain."
+  ],
+  "input": "both",
+  "why_it_might_work": "Entity names such as unions and transport operators are the same in real and synthetic news, and the label model learns their reliability on real text.",
+  "risk": "Union names also appear in ordinary labor news, and the label model can over-trust them.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "Five Ws fingerprint",
+  "idea": "A protest story has a typical pattern of who, what, where, when, and against whom. Detect each W with a small detector and classify from the pattern: strikes have a sector and a time span, marches have a route, sit-ins have 'davanti a' a building.",
+  "how_it_works": [
+   "Detect WHO as a collective actor (lavoratori, studenti, comitato, residenti).",
+   "Detect WHERE as a route ('da piazza X a piazza Y'), a fixed spot ('davanti a', 'sotto'), or an occupied building.",
+   "Detect WHEN as a span (24 ore, intera giornata), a single moment, or 'da giorni'.",
+   "Detect AGAINST WHOM as an institution or employer, and WHAT as a sector (trasporti, scuola, sanità).",
+   "Feed the W features from title and body to a small gradient-boosted tree and read the class."
+  ],
+  "input": "both",
+  "why_it_might_work": "The Ws describe the event itself, so they stay stable when the wording changes from synthetic to real.",
+  "risk": "Headlines often omit several Ws, and the body adds noise from unrelated paragraphs.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "Agreement cascade with a referee",
+  "idea": "Run four cheap weak models and accept the answer when they agree. When they disagree, call a zero-shot NLI referee on the body with Italian hypotheses.",
+  "how_it_works": [
+   "Run a title character model, a body keyword density score, a gazetteer score, and an embedding neighbor vote.",
+   "If at least three agree, output that class.",
+   "If not, run a CPU multilingual NLI model on the first 300 words of the body with hypotheses such as 'Il testo parla di uno sciopero.'.",
+   "Combine the NLI scores with the weak votes in a logistic layer fitted on the agreed real headlines as pseudo-labels.",
+   "Track the share of items that reach the referee and keep it under 20 percent to stay under the time limit."
+  ],
+  "input": "both",
+  "why_it_might_work": "Most real headlines are easy none cases where the weak models agree, and the expensive referee only sees the hard minority.",
+  "risk": "When all weak models share the same synthetic bias, they agree on the wrong answer and the referee never sees it.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "5 - high-school student",
+  "name": "Make the fake headlines look real",
+  "idea": "Train a detector that tells synthetic from real headlines, then rewrite the synthetic headlines until the detector cannot tell. Train the classifier on the rewritten set.",
+  "how_it_works": [
+   "Train a logistic detector of synthetic versus real on style features: verb present, colon, quotes, place prefix ('Milano,'), length, capital letters, numbers.",
+   "Read its top features to find what makes synthetic headlines stand out.",
+   "Apply rewrite rules that remove those features, for example drop the verb ('Lavoratori scioperano' to 'Sciopero dei lavoratori'), add a place prefix, add a quote, cut to real length.",
+   "Keep each rewrite only if the detector score drops and an independent check keeps the label.",
+   "Train any classifier on the original plus rewritten headlines, weighting rewrites by how real they look."
+  ],
+  "input": "title",
+  "why_it_might_work": "The classifier learns from training data with the same surface style as the test data, so the style gap stops being a shortcut.",
+  "risk": "Rewrites can change the meaning or the class, for example a march described as only 'in piazza'.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": "The adversarial style detector finds the synthetic-to-real differences and the rewrite rules remove them from the training data.",
+  "run": 1
+ },
+ {
+  "persona": "5 - high-school student",
+  "name": "Read the headline like a person",
+  "idea": "A person reads the part before the colon as the topic and treats words inside quotes as what someone said, not as what happened. Weight each token by its zone in the headline.",
+  "how_it_works": [
+   "Split the headline into zones: before the colon, after the colon, inside quotes, and the place prefix.",
+   "Tag each token with its zone, for example 'sciopero@topic' or 'sciopero@quote'.",
+   "Learn per-zone token weights with a simple linear model, so that a protest word inside quotes counts less.",
+   "Add a negation feature for 'no', 'non', 'niente', 'scongiurato', 'revocato' near a trigger.",
+   "Predict the class from the zone-weighted sum."
+  ],
+  "input": "title",
+  "why_it_might_work": "Real headlines often quote politicians ('Non è uno sciopero politico') or report cancelled strikes, and zones and negation catch these cases.",
+  "risk": "Synthetic headlines can have few colons and quotes, so the model gets little training signal for those zones.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "5 - high-school student",
+  "name": "Picture the scene with three questions",
+  "idea": "A reader imagines the scene: are people walking in the street, are people not going to work, are people staying in one place or building? Ask these three yes-or-no questions with a zero-shot NLI model and decide with a tiny tree.",
+  "how_it_works": [
+   "Write three Italian hypotheses: 'Delle persone sfilano per strada.', 'Dei lavoratori si fermano e non lavorano.', 'Delle persone restano in un luogo per protesta.'.",
+   "Score each hypothesis against the headline, and against the first paragraph if the headline score is unclear.",
+   "Add a fourth hypothesis for protest in general: 'Delle persone protestano.'.",
+   "Fit a depth-3 decision tree on the four scores, trained on a small balanced sample of synthetic headlines.",
+   "Output the leaf class."
+  ],
+  "input": "both",
+  "why_it_might_work": "The questions describe physical actions, which do not depend on synthetic or real wording, and the tree has too few parameters to overfit the synthetic style.",
+  "risk": "Four NLI calls per article on CPU can come close to the 1 second limit without a distilled model.",
+  "cost": "slow",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 1
+ },
+ {
+  "persona": "1 - police data analyst",
+  "name": "One-pass phrase scan with a truth table",
+  "idea": "Scan the headline once with an Aho-Corasick automaton (a structure that finds many phrases in one pass) over about 500 learned phrases grouped into 16 groups. The bitmask of groups that fired is the key into a lookup table that stores the class.",
+  "how_it_works": [
+   "Mine phrases of one to three lemmas with high class precision from the synthetic training set.",
+   "Assign each phrase to one of 16 groups, for example ACTION_STRIKE, PLACE_BUILDING, ACTOR_COLLECTIVE, NEGATION, SPORT.",
+   "Build one Aho-Corasick automaton over all phrases.",
+   "For each training headline, record the 16-bit mask of fired groups and count the classes per mask.",
+   "At test time, read the majority class of the mask, and back off to the nearest seen mask by Hamming distance if the mask is new."
+  ],
+  "input": "title",
+  "why_it_might_work": "The mask captures combinations such as strike word plus negation or strike word plus sport, which single keyword rules miss, and the lookup takes microseconds.",
+  "risk": "Real headlines with no mined phrase all get the empty mask and fall to none.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "1 - police data analyst",
+  "name": "Incident report extraction",
+  "idea": "Read the article the way an officer fills an incident form: count of people, police presence, traffic impact, duration, building involved. Classify from the filled form with a small tree.",
+  "how_it_works": [
+   "Write regular expressions for form fields: crowd size ('migliaia', 'centinaia', numbers before 'persone'), police ('questura', 'Digos', 'agenti', 'cariche'), traffic ('deviato', 'bloccata', 'disagi'), duration ('24 ore', 'dalle 9 alle 17'), building ('rettorato', 'aula', 'stabilimento').",
+   "Run the expressions on the headline and on the first 5 sentences of the body.",
+   "Store each field as present, absent, or value bucket.",
+   "Train a depth-5 decision tree on the form fields from synthetic articles.",
+   "Output the leaf class, and print the fields that led to it."
+  ],
+  "input": "both",
+  "why_it_might_work": "Police and traffic details appear in real protest coverage and rarely in ordinary news, and real reporters write them in fixed formulas.",
+  "risk": "Crime news also mentions police and Digos, so the tree will confuse arrests with protests without a protest action field.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "1 - police data analyst",
+  "name": "Cross-reference with the official strike calendar",
+  "idea": "Match each article against the public calendar of announced strikes from the Italian Commissione di Garanzia Scioperi. A headline that names a sector or city with a strike scheduled within three days of the publication date gets a strong sciopero boost.",
+  "how_it_works": [
+   "Download the public strike calendar and store each entry as (date, sector, region or city, union).",
+   "Extract the publication date, the sector words, the place names, and the union names from the article.",
+   "Find calendar entries within three days of the publication date that share a sector, place, or union.",
+   "Turn the number and quality of matches into a score and add it to the output of a base title model.",
+   "Keep the base model decision for the other three classes."
+  ],
+  "input": "both",
+  "why_it_might_work": "Real strike news follows the official calendar closely, and synthetic data cannot teach this link but the calendar is a real external record.",
+  "risk": "The calendar helps only the sciopero class, and ordinary news about a strike sector on that date will get false boosts.",
+  "cost": "fast",
+  "novelty": 5,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "2 - compression researcher",
+  "name": "Class dictionaries for zstd",
+  "idea": "Train one zstd dictionary (a stored set of frequent byte strings) per class and compress each new headline with every dictionary. The class whose dictionary gives the smallest output wins.",
+  "how_it_works": [
+   "Group the training headlines by class and train a 4 KB zstd dictionary for each class.",
+   "Train the none dictionary on synthetic none headlines plus real unlabeled Italian headlines.",
+   "Compress a new headline with each dictionary at a fixed level and record the compressed size in bytes.",
+   "Subtract a per-class offset tuned on a held-out set.",
+   "Pick the class with the smallest corrected size."
+  ],
+  "input": "title",
+  "why_it_might_work": "Dictionaries store whole recurring fragments such as 'incrociano le braccia' or 'in presidio davanti', which match exact real formulas.",
+  "risk": "Headlines are so short that the size differences can be only one or two bytes and very noisy.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "2 - compression researcher",
+  "name": "Grammar-based description length",
+  "idea": "Induce a small grammar per class with Re-Pair (an algorithm that replaces frequent pairs of symbols with new rules). Classify by the class grammar that describes the new headline in the fewest bits.",
+  "how_it_works": [
+   "Lemmatize the training headlines and replace numbers, places, and person names with placeholder tokens.",
+   "Run Re-Pair separately on each class to get a set of rules, each rule a recurring lemma sequence.",
+   "For a new headline, parse it greedily with the rules of each class and count the bits for rules used plus bits for unmatched lemmas.",
+   "Use a code length per rule from its frequency in that class.",
+   "Pick the class with the shortest total description."
+  ],
+  "input": "title",
+  "why_it_might_work": "The grammar captures multi-word templates with slots, which transfer to real headlines when only the slot fillers change.",
+  "risk": "Grammars learned from synthetic text can store synthetic templates that real headlines never use.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "2 - compression researcher",
+  "name": "Information bottleneck word clusters",
+  "idea": "Cluster words so that the clusters keep as much information about the class as possible, then count classes per cluster. Real unlabeled text places words that the synthetic data never saw into the right cluster.",
+  "how_it_works": [
+   "Compute P(class | word) for each lemma in the synthetic training set.",
+   "Run agglomerative information bottleneck clustering to merge lemmas into 60 clusters with the least loss of class information.",
+   "For lemmas that appear only in real unlabeled text, assign the cluster whose members share the most co-occurring context words.",
+   "Train multinomial Naive Bayes on cluster counts.",
+   "Classify each headline by the cluster posterior."
+  ],
+  "input": "title",
+  "why_it_might_work": "Clusters generalize from synthetic word choice to real word choice, and the class-aware merge keeps protest words apart from look-alike ordinary words.",
+  "risk": "Co-occurrence placement for unseen words is weak on short headlines and can assign protest-neighbor words such as 'sindacato' to the wrong cluster.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "3 - chess-engine programmer",
+  "name": "Opening book plus graph propagation",
+  "idea": "Start from an opening book of only 15 hand-picked labelled headlines per class and propagate labels over a nearest-neighbor graph of real unlabeled headlines. The real data does almost all of the work.",
+  "how_it_works": [
+   "Pick 15 clear examples per class, preferably real headlines labelled by hand, else the most typical synthetic ones.",
+   "Embed the seeds and 20,000 or more real unlabeled headlines with a small sentence-transformer.",
+   "Build a k-nearest-neighbor graph with k = 10 and cosine weights.",
+   "Run label spreading with a strong pull toward none for nodes far from every seed.",
+   "Train a fast linear model on the propagated labels and use it at test time."
+  ],
+  "input": "title",
+  "why_it_might_work": "The graph follows the real distribution, so the classifier never learns the synthetic style.",
+  "risk": "Labels can leak along topic chains, for example from a strike to all labor and union news.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": "Only 15 labelled examples per class are used, and all other supervision comes from the unlabeled real graph.",
+  "run": 2
+ },
+ {
+  "persona": "3 - chess-engine programmer",
+  "name": "Transposition table of stories",
+  "idea": "Many outlets cover the same event with different headlines, which works like the same chess position reached by different move orders. Group test articles into story clusters and give every member the same label by joint vote.",
+  "how_it_works": [
+   "Compute MinHash signatures on lemma sets of the headline plus the first body sentence.",
+   "Group articles with Jaccard similarity over a threshold and publication dates within two days into story clusters.",
+   "Run any base classifier on each member and sum the class log-probabilities in the cluster.",
+   "Assign the cluster winner to all members, except when one member has a very confident other label.",
+   "Leave singleton articles with their base label."
+  ],
+  "input": "both",
+  "why_it_might_work": "One clear headline in a story cluster corrects the vague headlines of the same event from other outlets.",
+  "risk": "A protest and an ordinary follow-up story about the same place can merge into one cluster and share a wrong label.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "3 - chess-engine programmer",
+  "name": "Minimax over paraphrase moves",
+  "idea": "Treat paraphrasing as the opponent's moves and choose the class that stays best under the worst paraphrase. A label that survives synonym swaps and reordering is a label that does not depend on synthetic wording.",
+  "how_it_works": [
+   "Build a move list of small edits: swap a lemma for a synonym from Italian WordNet, drop the verb, move the place to the front, replace a number.",
+   "Generate up to 20 edited versions of the test headline.",
+   "Score every version with a fast base classifier.",
+   "For each class, take the minimum probability over the versions.",
+   "Pick the class with the highest minimum, and predict none if no protest class keeps a minimum over a tuned floor."
+  ],
+  "input": "title",
+  "why_it_might_work": "Protest labels that depend on one fragile synthetic word drop under the worst move, which removes many false positives.",
+  "risk": "Synonym swaps from WordNet can change the sense, for example a strike word into an employment word, and push real protests to none.",
+  "cost": "medium",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "4 - high-school student",
+  "name": "Quick glance, then a careful read",
+  "idea": "A person glances at a headline and only reads the article when the headline is unclear. A cheap character n-gram model glances, and a small cross-encoder reads the headline and the lead only when the cheap model is unsure.",
+  "how_it_works": [
+   "Train a character 3-to-5-gram Naive Bayes model on the headlines as the cheap model.",
+   "Calibrate it with split conformal prediction (a method that outputs a set of plausible classes with a coverage guarantee) on a held-out set.",
+   "If the conformal set has one class, output it.",
+   "If the set has two or more classes, call the expert: a distilled multilingual cross-encoder fine-tuned on headline plus first paragraph.",
+   "Let the expert choose only among the classes in the conformal set."
+  ],
+  "input": "both",
+  "why_it_might_work": "Most real headlines are clear none cases that the cheap model handles alone, so the expert spends its time on the hard protest cases.",
+  "risk": "Calibration on synthetic data can make the cheap model too sure on real headlines, so the expert is not called when it is needed.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": "The character n-gram model is the cheap model, and the cross-encoder expert is called only when the conformal set has more than one class.",
+  "run": 2
+ },
+ {
+  "persona": "4 - high-school student",
+  "name": "Who is doing it",
+  "idea": "A reader first asks whether the subject is a group of people who act together. Check the animacy (living person or thing) and the collectiveness of the subject, then the kind of action.",
+  "how_it_works": [
+   "Find the subject with the spaCy parser, or the first noun phrase if the headline has no verb.",
+   "Tag the subject as collective human (lavoratori, studenti, genitori, comitato), single human, institution, or thing, from a small lexicon plus fastText neighbors.",
+   "Tag the action as stop working, move through streets, stay in a place, speak, or other.",
+   "Map the pair (subject type, action type) to a class with a table learned on the training set.",
+   "If the subject is not a collective human, predict none unless the body has a collective human subject in its first sentence."
+  ],
+  "input": "both",
+  "why_it_might_work": "Almost every protest needs a collective human actor, and this one test removes most ordinary news cheaply.",
+  "risk": "Real headlines often hide the actor ('Bloccata la tangenziale'), so the test fails on passive and nominal headlines.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "4 - high-school student",
+  "name": "Guess the newspaper section first",
+  "idea": "A reader knows from the headline whether it belongs to crime, economy, sport, or politics. Learn the section from real headlines with free labels from URL paths such as /cronaca/ and /economia/, then classify the protest type inside the likely sections.",
+  "how_it_works": [
+   "Collect real Italian articles with section names in their URLs.",
+   "Train a section classifier on real headlines with the URL section as the label.",
+   "Train the protest classifier on synthetic data with the predicted section as an extra feature.",
+   "At test time, predict the section and pass the section probabilities to the protest classifier.",
+   "If the section is sport, culture, or weather with high probability, predict none."
+  ],
+  "input": "title",
+  "why_it_might_work": "The section model learns from real headlines, so it brings real style knowledge into the pipeline.",
+  "risk": "Protests appear in many sections, so a hard section gate removes real protests in sport or culture news.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "5 - cognitive psychologist",
+  "name": "Evidence accumulation reader",
+  "idea": "Model reading as a drift-diffusion process (evidence piles up word by word until it crosses a decision line). If the headline ends before a line is crossed, keep reading the body, and if the budget ends, answer none with an unsure flag.",
+  "how_it_works": [
+   "Learn a log-odds weight per lemma and class from the training set.",
+   "Read the headline left to right and add each lemma weight to four running totals.",
+   "Stop when one class total exceeds the others by a threshold tuned for macro-F1.",
+   "If no threshold is crossed, continue with body sentences until 150 words.",
+   "If still undecided, output none and record the remaining margin as the uncertainty."
+  ],
+  "input": "both",
+  "why_it_might_work": "The reader spends effort only on hard cases and reports uncertainty from a natural measure, the distance to the decision line.",
+  "risk": "Long bodies contain background paragraphs that push the totals in random directions.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "5 - cognitive psychologist",
+  "name": "Familiarity before recollection",
+  "idea": "People first feel whether something is familiar, then try to recall details. Measure how familiar a headline is to the training data, and use the class model only when the headline is familiar enough.",
+  "how_it_works": [
+   "Fit a Gaussian density or a k-nearest-neighbor distance on the sentence embeddings of the synthetic training set.",
+   "Fit the same density on real unlabeled headlines.",
+   "For a test headline, compute the ratio of the two densities as the familiarity score.",
+   "If familiar, use a synthetic-trained classifier.",
+   "If unfamiliar, use a fallback that relies only on robust cues, such as trigger lemmas plus a collective actor, and mark the prediction as low confidence."
+  ],
+  "input": "title",
+  "why_it_might_work": "The model admits when a real headline is far from anything in training, and the fallback avoids the confident errors that a synthetic-trained model makes there.",
+  "risk": "Real protest headlines are exactly the unfamiliar ones, and the simple fallback can be too weak for them.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "5 - cognitive psychologist",
+  "name": "Surprise detector for figurative use",
+  "idea": "A reader notices when a protest word does not fit its context, as in 'sciopero del tifo' or 'occupazione' in an employment report. Measure the surprisal (how unexpected a word is) of each trigger word under a small Italian language model to tell literal uses from figurative ones.",
+  "how_it_works": [
+   "Find trigger words in the headline from a list of about 30.",
+   "Compute the surprisal of the trigger and of the next two words with a small Italian GPT-2 or a masked language model.",
+   "Compute the same values on real unlabeled headlines to get the normal range for each trigger.",
+   "Feed the surprisal z-scores, the trigger identity, and a base classifier score to a small logistic layer.",
+   "Output the class and a confidence that drops when the surprisal is far outside the normal range."
+  ],
+  "input": "title",
+  "why_it_might_work": "Figurative and other-sense uses of protest words cause most false positives, and surprisal against real usage separates them.",
+  "risk": "A language model trained on news finds protest words normal in many contexts, so the surprisal gap can be small.",
+  "cost": "medium",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 2
+ },
+ {
+  "persona": "1 - protest sociologist",
+  "name": "Claim, actor, and form triad in the body",
+  "idea": "Protest event analysis (the coding of protests from newspapers) counts an event only when it finds a collective actor, a public claim, and a form of action. Detect all three in the article body and combine their probabilities in a small Bayesian network.",
+  "how_it_works": [
+   "Detect claims in the body with patterns such as 'contro', 'per chiedere', 'chiedono', 'in difesa di', 'no a', and count them per 100 words.",
+   "Detect collective actors with a lexicon of groups (lavoratori, sindacati, studenti, comitati, residenti, attivisti).",
+   "Detect the form of action with a per-class lemma list (sfilare, scioperare, presidiare, occupare).",
+   "Fit a Bayesian network with the edges actor to form, claim to protest, and form to class, with counts from the synthetic articles.",
+   "Predict none when the joint probability of actor and claim is low, whatever the form words say."
+  ],
+  "input": "both",
+  "why_it_might_work": "Ordinary news that mentions a strike or an occupation in passing rarely contains a collective actor and a claim together in the body.",
+  "risk": "Synthetic articles can describe claims in a different style from real ones, so the claim counts will not match.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": "The actor, claim, and form detectors run on the article body, and the title only gives a prior.",
+  "run": 3
+ },
+ {
+  "persona": "1 - protest sociologist",
+  "name": "Seasonal repertoire priors",
+  "idea": "Each protest form has its season and its typical actors: school occupations in October to December, general strikes on Fridays, marches on Saturdays and on fixed anniversaries. Use the publication date and the actor type to set the class prior before reading the words.",
+  "how_it_works": [
+   "Extract the publication month, the weekday, and the actor type from the article.",
+   "Set an initial table P(class | month, weekday, actor type) from protest literature and public strike calendars.",
+   "Refine the table with EM on real unlabeled articles, using a base title classifier for the likelihoods.",
+   "Multiply the refined prior with the base classifier probabilities.",
+   "Pick the class with the highest posterior."
+  ],
+  "input": "both",
+  "why_it_might_work": "The real test set has a real time distribution, and the synthetic training set has none, so the prior adds information that the text model lacks.",
+  "risk": "If the test articles come from a short time window, the seasonal table adds bias instead of information.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "1 - protest sociologist",
+  "name": "Protest wave burst detector",
+  "idea": "Protests come in waves, and a wave of one form raises the chance that the next ambiguous headline is the same form. Run Kleinberg burst detection (a model that finds periods of unusually high word rates) over the real news stream and raise the prior of a class during its burst.",
+  "how_it_works": [
+   "Sort the real unlabeled articles by publication date.",
+   "Count the daily rate of class trigger lemmas in titles and bodies.",
+   "Run a two-state Kleinberg burst model per class on the daily counts.",
+   "For each article, read the burst state of each class on its publication day.",
+   "Add a per-class log-odds bonus during bursts to a base classifier score, with the bonus size tuned on a held-out set."
+  ],
+  "input": "both",
+  "why_it_might_work": "Real protest coverage clusters in time, and burst states help the classifier on vague headlines in the middle of a wave.",
+  "risk": "Ordinary news about a protest wave (interviews, policy reactions) also bursts, and the bonus pushes those articles to a protest class.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "2 - Italian newspaper editor",
+  "name": "Masked template search with BM25",
+  "idea": "Desk editors write protest headlines from a small set of templates, for example 'X, sciopero di 24 ore' or 'Presidio davanti a X'. Mask places, numbers, names, and dates, then search the masked headline against a template library with BM25 (a standard ranking formula from search engines).",
+  "how_it_works": [
+   "Replace places, numbers, person names, and dates with placeholders using spaCy named entities and regular expressions.",
+   "Index the masked synthetic headlines and about 200 templates that an editor writes from real desk practice.",
+   "Give the editor templates a higher weight because they come from real usage.",
+   "Retrieve the 20 best templates with BM25 and vote with their scores.",
+   "Predict none when the best score is under a tuned threshold."
+  ],
+  "input": "title",
+  "why_it_might_work": "Masking removes the content that varies between synthetic and real headlines and leaves the desk formula, which real headlines share.",
+  "risk": "Headlines with puns or quotes do not follow any template and fall to none.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "2 - Italian newspaper editor",
+  "name": "Search against real protest event records",
+  "idea": "Search each headline against the Italian event notes of ACLED, a free research dataset of real protests with an event type for each record. The nearest real notes vote for the class.",
+  "how_it_works": [
+   "Download the ACLED records for Italy and keep the event types for protests and the notes text.",
+   "Label each note as strike, march, or sit-in or occupation with keyword rules on the notes, and check a sample by hand.",
+   "Embed the notes and the headlines with a multilingual sentence-transformer, because the notes are in English.",
+   "Retrieve the 10 nearest notes and use their similarity scores as protest evidence.",
+   "Combine that evidence with a synthetic-trained title model and use a high similarity threshold to separate protests from none."
+  ],
+  "input": "title",
+  "why_it_might_work": "ACLED notes describe thousands of real Italian protests, so the search compares real headlines with real events.",
+  "risk": "ACLED has no none class, and English notes are short and formulaic, so ordinary news about the same places can score high.",
+  "cost": "medium",
+  "novelty": 5,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "2 - Italian newspaper editor",
+  "name": "Find the hidden headline in the lead",
+  "idea": "The first lines of an article are the headline that the editor did not have space for. Find the body sentence that best matches the headline, and search with that sentence, because it states the event in plain words.",
+  "how_it_works": [
+   "Split the first 8 body sentences.",
+   "Embed the headline and the sentences, and pick the sentence with the highest cosine similarity to the headline.",
+   "Concatenate the headline and that sentence into one query.",
+   "Retrieve the 15 nearest synthetic headlines and vote by similarity.",
+   "Keep the headline-only vote when the best sentence similarity is low."
+  ],
+  "input": "both",
+  "why_it_might_work": "Real headlines are often allusive, and the lead sentence restates the event in the literal style that synthetic headlines use.",
+  "risk": "Some leads start with background or a quote, and the chosen sentence then adds noise.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "3 - data journalist",
+  "name": "Time and space shape parser",
+  "idea": "Each protest form has a time and space shape: a strike is a span of hours in a sector, a march moves from one place to another, an occupation stays in one building for days. Parse the shape with regular expressions and classify from it.",
+  "how_it_works": [
+   "Detect hour spans ('dalle 9 alle 17', '24 ore', '4 ore', 'intera giornata').",
+   "Detect routes ('da piazza X a piazza Y', 'fino a', 'sfilano per').",
+   "Detect fixed places with duration ('davanti a', 'da tre giorni', 'occupata', 'notte in').",
+   "Encode the shape as a short code, for example SPAN+SECTOR or ROUTE or PLACE+DAYS.",
+   "Look up the class per shape code from training counts, and predict none when no shape is found."
+  ],
+  "input": "both",
+  "why_it_might_work": "These shapes are physical facts that real reporters must state, so they do not depend on synthetic style.",
+  "risk": "Event listings, concerts, and road works also have routes and hour spans.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "3 - data journalist",
+  "name": "Learn on the live stream",
+  "idea": "Run a hashed online learner that keeps training on the real stream with its own very confident predictions. It moves from the synthetic style to the real style while it works, at a cost of microseconds per update.",
+  "how_it_works": [
+   "Train a hashed passive-aggressive classifier (an online linear learner) on synthetic headlines with lemma and lemma-pair features.",
+   "For each real article in the stream, predict and record the margin.",
+   "If the margin is over a high threshold, update the model with the predicted label at a small learning rate.",
+   "Keep a cap on updates per class per day, so that the frequent none class does not swamp the rare classes.",
+   "Freeze a snapshot each day and roll back if the share of protest predictions moves far from its running average."
+  ],
+  "input": "title",
+  "why_it_might_work": "The real headlines teach the model real vocabulary at no labeling cost.",
+  "risk": "Confident errors become training data, and the model can drift into a wrong pattern.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "3 - data journalist",
+  "name": "Read the URL slug",
+  "idea": "Real article URLs carry a slug written for search engines, which is often more literal than the headline, for example 'sciopero-treni-venerdi-orari'. Classify the slug tokens with a small count model and combine with the title.",
+  "how_it_works": [
+   "Extract the slug from the article URL and split it on hyphens.",
+   "Remove numbers, dates, and outlet section words.",
+   "Score the slug tokens with per-class lemma log-odds from the synthetic headlines.",
+   "Add the slug score to the title score with a tuned weight.",
+   "Use the title score alone when the article has no slug."
+  ],
+  "input": "both",
+  "why_it_might_work": "Slugs remove puns and quotes, so they look more like plain synthetic headlines than the real headlines do.",
+  "risk": "Many outlets build slugs from the headline itself, so the slug adds little new information.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "4 - cognitive psychologist",
+  "name": "Spreading activation in numpy",
+  "idea": "Build a word association network from co-occurrence counts in real Italian news and let activation spread from the headline words for two steps. The class concept node that collects the most activation wins.",
+  "how_it_works": [
+   "Count word co-occurrence in windows of 5 in real unlabeled articles with the standard library, and keep the top 20,000 words.",
+   "Store positive PMI (pointwise mutual information) as a sparse numpy weight matrix and normalize the rows.",
+   "Set the headline words to activation 1 and spread twice with decay 0.5.",
+   "Read the activation on concept nodes for each class (for example sciopero, scioperare for one class) and on a none baseline from frequent general words.",
+   "Pick the class with the highest activation over a tuned margin, else none."
+  ],
+  "input": "title",
+  "why_it_might_work": "The network comes from real usage, so real headlines with unseen protest words still reach the right concept through their neighbors.",
+  "risk": "Activation also reaches protest concepts from labor and school topics that are not protests.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": "Tokenizing, counting, the PMI matrix, and the spreading all use only numpy and the Python standard library.",
+  "run": 3
+ },
+ {
+  "persona": "4 - cognitive psychologist",
+  "name": "Graph kernel on headline structure",
+  "idea": "Turn each headline into a small graph of words and grammatical relations, and compare it to the training graphs with a Weisfeiler-Lehman kernel (a fast measure of shared graph patterns). The relations carry who does what where.",
+  "how_it_works": [
+   "Parse each headline with spaCy into a dependency graph.",
+   "Label each node with a coarse word cluster instead of the word, using fastText cluster IDs.",
+   "Compute Weisfeiler-Lehman subtree features for 2 iterations.",
+   "Train a linear SVM on the kernel features.",
+   "For verbless headlines, add edges from the head noun to every other noun."
+  ],
+  "input": "title",
+  "why_it_might_work": "Graph patterns such as collective noun linked to motion verb linked to place capture the event across different words.",
+  "risk": "Parsing errors on short headlines make the graphs unstable.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "4 - cognitive psychologist",
+  "name": "Priming from the central words of the body",
+  "idea": "When people read an article, the most central ideas prime how they understand the headline. Rank the body words with TextRank (PageRank on a word co-occurrence graph) and classify from the top-ranked words, with the headline as a second vote.",
+  "how_it_works": [
+   "Build a co-occurrence graph of body lemmas with a window of 4.",
+   "Run TextRank and keep the 10 highest-ranked lemmas.",
+   "Score those lemmas with per-class log-odds from the synthetic headlines.",
+   "Score the headline the same way.",
+   "Combine the two scores with a weight that gives the body more influence when the headline score is close to zero."
+  ],
+  "input": "both",
+  "why_it_might_work": "A protest article has protest words at the center of its graph, but an article that mentions a strike in passing has them at the edge.",
+  "risk": "Long articles about labor disputes have strike words at the center even when no strike happens.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "5 - signal-processing engineer",
+  "name": "Edge cleanup and covariance alignment",
+  "idea": "Real headlines have noise at their edges that synthetic headlines lack, such as 'Milano,' at the start and '(VIDEO)' or '| FOTO' at the end. Remove the edge noise, then align the synthetic embedding statistics to the real ones with CORAL (correlation alignment, which matches the covariance of two datasets).",
+  "how_it_works": [
+   "Learn the frequent first and last tokens of real unlabeled headlines that never appear in synthetic headlines.",
+   "Strip those tokens and patterns from every headline, and keep the place name as a separate feature.",
+   "Embed all headlines with a sentence-transformer.",
+   "Compute the covariance of synthetic and real embeddings, whiten the synthetic ones, and recolor them with the real covariance.",
+   "Train the classifier on the aligned synthetic embeddings and apply it to the real embeddings."
+  ],
+  "input": "title",
+  "why_it_might_work": "The edges carry the largest style difference, and covariance alignment removes the remaining global shift between the two sets.",
+  "risk": "The real set is mostly none, so the alignment can pull protest embeddings toward the ordinary news region.",
+  "cost": "medium",
+  "novelty": 3,
+  "challenge_met": "Edge cleanup removes real-only headline noise, and CORAL matches the synthetic feature statistics to the real ones.",
+  "run": 3
+ },
+ {
+  "persona": "5 - signal-processing engineer",
+  "name": "Two-channel head and tail model",
+  "idea": "Treat the first three and the last three content words as two separate channels and give the middle a low weight. A small gate learns, per headline, which channel to trust.",
+  "how_it_works": [
+   "Take the first 3 and the last 3 content lemmas after removing stop words.",
+   "Train one Naive Bayes model on the head channel and one on the tail channel.",
+   "Train a third weak model on the middle lemmas.",
+   "Train a logistic gate on simple shape features (length, colon position, verb position) that outputs the weight of each channel.",
+   "Combine the three channel log-probabilities with the gate weights and pick the best class."
+  ],
+  "input": "title",
+  "why_it_might_work": "Italian headlines put the event noun at the start or the place and outcome at the end, and the gate adapts to each layout.",
+  "risk": "Short headlines have overlapping head and tail channels, so the two models see the same words.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "5 - signal-processing engineer",
+  "name": "Envelope detector on the body",
+  "idea": "Treat the article as a signal of protest-word density sentence by sentence and detect where its envelope peaks. A protest article peaks at the start, but an article that only mentions a protest peaks late or not at all.",
+  "how_it_works": [
+   "For each body sentence, compute the density of protest lemmas per class.",
+   "Smooth each class signal with a short moving-average filter.",
+   "Measure the peak height, the peak position as a share of article length, and the energy in the first third.",
+   "Feed these features and the title score into a small gradient-boosted tree.",
+   "Predict a protest class only when its envelope peaks early and over a threshold."
+  ],
+  "input": "both",
+  "why_it_might_work": "News writing follows the inverted pyramid (most important facts first), so the peak position separates main events from side mentions.",
+  "risk": "Opinion pieces and analyses about protests also peak early and look like event reports.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 3
+ },
+ {
+  "persona": "1 - Italian newspaper editor",
+  "name": "Headline and entity walk",
+  "idea": "Link every headline to the real entities it names (unions, companies, schools, squares, institutions) in one bipartite graph that also holds real unlabeled headlines. Classify a new headline by a random walk with restart that carries class mass through the shared entities.",
+  "how_it_works": [
+   "Extract entities from synthetic and real unlabeled headlines with spaCy and a small gazetteer of unions, operators, and universities.",
+   "Normalize entity names, for example 'Piazza del Duomo' and 'piazza Duomo' to one node.",
+   "Build a graph with headline nodes, entity nodes, and edges for each mention.",
+   "Put class mass on the synthetic labelled headlines and run a random walk with restart from each test headline.",
+   "Combine the class mass that reaches the test headline with a base title score."
+  ],
+  "input": "title",
+  "why_it_might_work": "Real protests repeat the same unions, squares, and buildings across many outlets, so real headlines link to each other through these entities.",
+  "risk": "Synthetic headlines can use invented or rare entities, and the graph then carries little class mass to real nodes.",
+  "cost": "medium",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "1 - Italian newspaper editor",
+  "name": "Protest idiom graph",
+  "idea": "Italian protest news uses fixed verb and object idioms such as 'incrociare le braccia', 'scendere in piazza', 'bloccare i cancelli', 'piantare le tende'. Mine verb and object pairs from real news, link pairs that share a verb or an object, and spread class labels from 30 seed idioms.",
+  "how_it_works": [
+   "Parse a large real unlabeled news corpus and extract verb and object pairs, and verb and prepositional place pairs.",
+   "Link two pairs when they share a verb or an object, with a weight from co-occurrence counts.",
+   "Label about 30 seed idioms by hand with their class.",
+   "Run label propagation on the pair graph to score every pair.",
+   "For a headline, take the scores of its pairs and add them to a base classifier."
+  ],
+  "input": "title",
+  "why_it_might_work": "Idioms are the editor's shorthand, and the graph finds real variants that the synthetic data never produced.",
+  "risk": "Propagation along shared verbs such as 'bloccare' reaches traffic and police news.",
+  "cost": "medium",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "1 - Italian newspaper editor",
+  "name": "Signed modifier graph for false friends",
+  "idea": "Many protest nouns have non-protest uses decided by one modifier: 'corteo funebre', 'manifestazione fieristica', 'sciopero della fame', 'presidio medico', 'tasso di occupazione'. Store head and modifier edges with a sign (protest or not) and let the sign override the head noun.",
+  "how_it_works": [
+   "For each protest head noun, collect its modifiers and complements from a real corpus with the dependency parser.",
+   "Label each frequent head and modifier edge as protest or not, by hand for the top 300 and by embedding similarity for the rest.",
+   "At test time, find head nouns and their modifiers in the headline.",
+   "If a negative edge matches, cancel the protest evidence of that head noun.",
+   "Pass the corrected evidence to any base classifier as a feature."
+  ],
+  "input": "title",
+  "why_it_might_work": "False friends cause many false positives in a mostly-none test set, and one modifier is enough to identify them.",
+  "risk": "Some edges are truly ambiguous, for example 'sciopero della fame' by protesters in a sit-in, and the sign removes a real protest.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "2 - protest sociologist",
+  "name": "Target and cause lookup",
+  "idea": "Protest forms differ by whom they target: strikes target employers, sit-ins target a building of an institution, marches target a general cause such as climate, war, or femicide. Look up the target type in a hash table and read the class from counts.",
+  "how_it_works": [
+   "Build three small lexicons: employers and sectors, institutional buildings, and general causes.",
+   "Tokenize the headline with a regular expression and look up each lemma in one Python dictionary.",
+   "Combine the target type with the presence of any protest action word into a 2-part key.",
+   "Read P(class | key) from a table counted on the synthetic data with add-one smoothing.",
+   "Predict none when the key has no protest action word and no cause word."
+  ],
+  "input": "title",
+  "why_it_might_work": "The target of a protest is a fact of the event, and it separates the three protest classes better than the action words alone.",
+  "risk": "Headlines often name only the place or the actor and leave the target out.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": "The classifier uses only a regular expression tokenizer and dictionary lookups, which take well under 1 ms per headline.",
+  "run": 4
+ },
+ {
+  "persona": "2 - protest sociologist",
+  "name": "Movement organization repertoires",
+  "idea": "Each movement organization has a typical repertoire: Fridays for Future marches, Cobas strike, student collectives occupy. Build a table of organizations with their repertoire distribution from Wikipedia and use it as a prior when an organization appears.",
+  "how_it_works": [
+   "List Italian movement organizations, unions, and collectives from Wikipedia categories.",
+   "For each organization, count action words in its Wikipedia page and in real news that names it, and turn the counts into P(class | organization).",
+   "Detect organizations in the headline and the first body sentence with a gazetteer.",
+   "Multiply the organization prior with the base classifier probabilities.",
+   "Use the base classifier alone when no organization appears."
+  ],
+  "input": "both",
+  "why_it_might_work": "Organizations are a stable real-world signal, and their repertoire is known outside the synthetic data.",
+  "risk": "Organizations appear in non-protest news (press releases, elections, interviews), and the prior then adds false protest mass.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "2 - protest sociologist",
+  "name": "Capture and recapture thresholds",
+  "idea": "Use two independent detectors, one on the title and one on the body, and estimate the true number of protests per class with the Lincoln-Petersen formula from ecology. Set the decision thresholds so that the predicted counts match these estimates.",
+  "how_it_works": [
+   "Build a title-only detector and a body-only detector for each protest class, with different features.",
+   "Run both on the unlabeled test set at a strict threshold.",
+   "Count articles found by the title detector, by the body detector, and by both.",
+   "Estimate the true class count as (title count times body count) divided by the overlap.",
+   "Lower the threshold of the combined model until its predicted count for each class equals the estimate."
+  ],
+  "input": "both",
+  "why_it_might_work": "Macro-F1 depends strongly on the number of predictions per rare class, and the estimate comes from the real test data, not from synthetic proportions.",
+  "risk": "The two detectors are not truly independent, and correlated errors make the estimate too low.",
+  "cost": "fast",
+  "novelty": 5,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "3 - computational linguist",
+  "name": "Italian morphology signals",
+  "idea": "Italian marks protest events in word formation: the suffix '-ata' makes event nouns ('fiaccolata', 'biciclettata', 'catena umana' style events), and present participles in '-anti' or '-enti' make actor nouns ('manifestanti', 'occupanti', 'scioperanti'). Combine many small morphology signals in one model.",
+  "how_it_works": [
+   "Extract suffix features: '-ata' event nouns, '-anti' and '-enti' actor nouns, '-zione' action nouns, and their lemma families.",
+   "Extract derivational family features, for example the presence of any word from the family of 'sciopero' or 'occupare'.",
+   "Add plural number and collective noun features from spaCy morphology.",
+   "Train a gradient-boosted tree on these features and a few word features.",
+   "Use the tree probabilities as the class score."
+  ],
+  "input": "title",
+  "why_it_might_work": "Morphology works on words that the model never saw, because real reporters create new '-ata' events and '-anti' actors with the same rules.",
+  "risk": "Many '-ata' nouns are not events ('giornata', 'entrata'), and the filter needs a stop list.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "3 - computational linguist",
+  "name": "Six-view co-training on real headlines",
+  "idea": "Split the evidence into six views that see different things (lemmas, character n-grams, part-of-speech sequence, entities, numbers and punctuation, body lead) and let each view teach the others on real unlabeled data. A real headline gets a pseudo-label only when several views agree.",
+  "how_it_works": [
+   "Train one small model per view on the synthetic data.",
+   "Run all six on real unlabeled articles.",
+   "Add an article to the training set of every view when at least four views agree with high confidence.",
+   "Cap the number of added articles per class per round to keep the rare classes present.",
+   "Repeat for 5 rounds and combine the six final models by averaging log-probabilities."
+  ],
+  "input": "both",
+  "why_it_might_work": "Each view has a different synthetic bias, so agreement between views selects real articles that are correct for real reasons.",
+  "risk": "All views learned from the same synthetic labels, so they can share one strong bias and agree on the same errors.",
+  "cost": "medium",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "3 - computational linguist",
+  "name": "English pivot vote",
+  "idea": "Translate the headline into English with a small free translation model and run English signals on the result. Translation flattens the style differences between synthetic and real Italian.",
+  "how_it_works": [
+   "Translate the headline with opus-mt-it-en from the Helsinki-NLP models on CPU.",
+   "Run English signals on the translation: a keyword lexicon, an English sentence-transformer neighbor vote against translated synthetic headlines, and the event types of English protest datasets.",
+   "Run Italian signals on the original headline.",
+   "Combine all signals with a logistic layer trained on synthetic headlines and their translations.",
+   "Skip translation when the Italian signals are already very confident, to save time."
+  ],
+  "input": "title",
+  "why_it_might_work": "Translation maps puns and regional phrasing to plain English, which makes real and synthetic headlines look more alike.",
+  "risk": "Translation takes about 200 to 400 ms on CPU and can mistranslate 'presidio' or 'occupazione'.",
+  "cost": "slow",
+  "novelty": 3,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "Read the photo caption",
+  "idea": "A reader sees the photo under the headline before reading anything else, and protest photos have captions and alt text such as 'manifestanti in piazza'. Classify the image caption and alt text as a separate channel.",
+  "how_it_works": [
+   "Extract image captions, alt text, and photo credits from the article HTML.",
+   "Score the caption text with per-class lemma log-odds and a crowd lexicon (folla, striscioni, bandiere, cartelli).",
+   "Detect stock photo signs, for example generic captions or the word 'archivio', and lower the caption weight.",
+   "Combine the caption score with the title score.",
+   "Use the title score alone when the article has no caption."
+  ],
+  "input": "both",
+  "why_it_might_work": "Captions are literal descriptions of what the camera saw, which is exactly the event type.",
+  "risk": "Many articles have no caption or reuse an archive photo of an older protest.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "Infer the cause from the consequences",
+  "idea": "Many real strike headlines never say 'sciopero' and talk about the effects: 'Venerdì nero per i treni, le fasce garantite'. A reader infers the cause from the effects, so detect consequence phrases and map them to the event that causes them.",
+  "how_it_works": [
+   "Build consequence lexicons: service effects for strikes (fasce garantite, corse soppresse, scuole chiuse, disagi), traffic effects for marches (strade chiuse, percorso, bus deviati), access effects for occupations (lezioni sospese, sgombero).",
+   "Collect real phrases by mining real headlines that co-occur with known protest articles on the same day.",
+   "Score each headline for each consequence group.",
+   "Add the consequence scores to the event word scores in a small linear model.",
+   "Require at least one event word in the body when the title has only consequence evidence."
+  ],
+  "input": "both",
+  "why_it_might_work": "Synthetic headlines name the event directly, and this classifier covers the real headlines that only describe its effects.",
+  "risk": "Effects such as closed roads and cancelled trains also come from weather, accidents, and maintenance.",
+  "cost": "fast",
+  "novelty": 4,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "4 - data journalist",
+  "name": "One hour of uncertain reading",
+  "idea": "Spend one hour of human reading on the real headlines that the model finds most uncertain, not on random ones. About 300 real labels on the hard cases teach the model what synthetic data cannot.",
+  "how_it_works": [
+   "Train a base classifier on the synthetic data.",
+   "Score a pool of real unlabeled headlines that does not overlap with the test set.",
+   "Pick the headlines with the smallest margin between the top two classes, and spread the picks across predicted classes.",
+   "Label them in a simple keyboard interface, about 12 seconds per headline.",
+   "Retrain with the real labels weighted 5 times more than synthetic labels."
+  ],
+  "input": "title",
+  "why_it_might_work": "A few real labels at the decision boundary fix the largest synthetic biases.",
+  "risk": "The idea uses a known method, and the gain depends on how close the labeling pool is to the test distribution.",
+  "cost": "fast",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "5 - ham-radio hobbyist",
+  "name": "Plural verb and tense rule",
+  "idea": "A protest headline usually has a plural third-person verb of action that agrees with a group ('sfilano', 'scioperano', 'occupano') or a future of announcement ('sciopereranno'). A conditional or a question means speculation, so the rule says none.",
+  "how_it_works": [
+   "Parse the headline with spaCy and read person, number, tense, and mood from the verb morphology.",
+   "If the main verb is conditional or the headline ends with a question mark, predict none.",
+   "If the main verb is third-person plural and its lemma is in a short action list, look up the class of the lemma.",
+   "If the headline has no verb, use the head noun and the same action list.",
+   "Write every rule in one short table that a person can check by hand."
+  ],
+  "input": "title",
+  "why_it_might_work": "Agreement and mood are grammatical facts that stay the same between synthetic and real Italian.",
+  "risk": "Many real headlines are verbless or passive, so the verb rules fire on only part of the data.",
+  "cost": "fast",
+  "novelty": 3,
+  "challenge_met": "The rules use Italian verb person, number, tense, and mood from the morphology, and the order of subject and verb.",
+  "run": 4
+ },
+ {
+  "persona": "5 - ham-radio hobbyist",
+  "name": "Squelch with a noise floor",
+  "idea": "A radio squelch opens only when the signal is above the noise. Count protest words as signal and words of loud non-protest topics (sport, cinema, finance, weather) as noise, and open a class only when signal minus noise passes its level.",
+  "how_it_works": [
+   "Make a signal word list per class and one noise list from frequent words of non-protest sections.",
+   "Compute signal minus noise for each class in the headline.",
+   "Set one squelch level per class, tuned on a small held-out set for macro-F1.",
+   "If no class passes its level, predict none.",
+   "If two classes pass, take the one with the larger margin over its level."
+  ],
+  "input": "title",
+  "why_it_might_work": "The noise list removes the sport and business headlines that use protest words in other senses.",
+  "risk": "A real protest headline about a sports stadium or a bank will be muted.",
+  "cost": "fast",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 4
+ },
+ {
+  "persona": "5 - ham-radio hobbyist",
+  "name": "Two antennas must point the same way",
+  "idea": "Treat the headline and the first body sentence as two antennas. Predict a protest class only when both point to the same class, else predict none.",
+  "how_it_works": [
+   "Score the headline with a simple class lexicon.",
+   "Score the first body sentence with the same lexicon.",
+   "If both have the same top class over a low threshold, output that class.",
+   "If only the headline has a class and its score is very high, output it.",
+   "In all other cases, output none."
+  ],
+  "input": "both",
+  "why_it_might_work": "A real protest article repeats the event in its first sentence, but a side mention in the headline is not confirmed by the lead.",
+  "risk": "Some leads open with a quote or background, so true protests are rejected.",
+  "cost": "fast",
+  "novelty": 2,
+  "challenge_met": null,
+  "run": 4
+ }
+]

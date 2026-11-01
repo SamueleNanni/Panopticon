@@ -1,0 +1,322 @@
+{
+ "run": 3,
+ "personas": [
+  {
+   "n": 1,
+   "role": "a sociologist who studies protest",
+   "mindset": "likes probabilities and counting",
+   "challenge": "use the article text, not only the title"
+  },
+  {
+   "n": 2,
+   "role": "an Italian newspaper editor who has written thousands of headlines",
+   "mindset": "thinks everything is a similarity search",
+   "challenge": null
+  },
+  {
+   "n": 3,
+   "role": "a data journalist",
+   "mindset": "is obsessed with speed",
+   "challenge": null
+  },
+  {
+   "n": 4,
+   "role": "a cognitive psychologist who studies how people read",
+   "mindset": "thinks in graphs and relations between words",
+   "challenge": "use nothing beyond numpy and the standard library"
+  },
+  {
+   "n": 5,
+   "role": "a signal-processing engineer",
+   "mindset": "believes the first and last words of a headline matter most",
+   "challenge": "close the gap between synthetic training headlines and real test headlines"
+  }
+ ],
+ "ideas": [
+  {
+   "persona": "1 - protest sociologist",
+   "name": "Claim, actor, and form triad in the body",
+   "idea": "Protest event analysis (the coding of protests from newspapers) counts an event only when it finds a collective actor, a public claim, and a form of action. Detect all three in the article body and combine their probabilities in a small Bayesian network.",
+   "how_it_works": [
+    "Detect claims in the body with patterns such as 'contro', 'per chiedere', 'chiedono', 'in difesa di', 'no a', and count them per 100 words.",
+    "Detect collective actors with a lexicon of groups (lavoratori, sindacati, studenti, comitati, residenti, attivisti).",
+    "Detect the form of action with a per-class lemma list (sfilare, scioperare, presidiare, occupare).",
+    "Fit a Bayesian network with the edges actor to form, claim to protest, and form to class, with counts from the synthetic articles.",
+    "Predict none when the joint probability of actor and claim is low, whatever the form words say."
+   ],
+   "input": "both",
+   "why_it_might_work": "Ordinary news that mentions a strike or an occupation in passing rarely contains a collective actor and a claim together in the body.",
+   "risk": "Synthetic articles can describe claims in a different style from real ones, so the claim counts will not match.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": "The actor, claim, and form detectors run on the article body, and the title only gives a prior.",
+   "run": 3
+  },
+  {
+   "persona": "1 - protest sociologist",
+   "name": "Seasonal repertoire priors",
+   "idea": "Each protest form has its season and its typical actors: school occupations in October to December, general strikes on Fridays, marches on Saturdays and on fixed anniversaries. Use the publication date and the actor type to set the class prior before reading the words.",
+   "how_it_works": [
+    "Extract the publication month, the weekday, and the actor type from the article.",
+    "Set an initial table P(class | month, weekday, actor type) from protest literature and public strike calendars.",
+    "Refine the table with EM on real unlabeled articles, using a base title classifier for the likelihoods.",
+    "Multiply the refined prior with the base classifier probabilities.",
+    "Pick the class with the highest posterior."
+   ],
+   "input": "both",
+   "why_it_might_work": "The real test set has a real time distribution, and the synthetic training set has none, so the prior adds information that the text model lacks.",
+   "risk": "If the test articles come from a short time window, the seasonal table adds bias instead of information.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "1 - protest sociologist",
+   "name": "Protest wave burst detector",
+   "idea": "Protests come in waves, and a wave of one form raises the chance that the next ambiguous headline is the same form. Run Kleinberg burst detection (a model that finds periods of unusually high word rates) over the real news stream and raise the prior of a class during its burst.",
+   "how_it_works": [
+    "Sort the real unlabeled articles by publication date.",
+    "Count the daily rate of class trigger lemmas in titles and bodies.",
+    "Run a two-state Kleinberg burst model per class on the daily counts.",
+    "For each article, read the burst state of each class on its publication day.",
+    "Add a per-class log-odds bonus during bursts to a base classifier score, with the bonus size tuned on a held-out set."
+   ],
+   "input": "both",
+   "why_it_might_work": "Real protest coverage clusters in time, and burst states help the classifier on vague headlines in the middle of a wave.",
+   "risk": "Ordinary news about a protest wave (interviews, policy reactions) also bursts, and the bonus pushes those articles to a protest class.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "2 - Italian newspaper editor",
+   "name": "Masked template search with BM25",
+   "idea": "Desk editors write protest headlines from a small set of templates, for example 'X, sciopero di 24 ore' or 'Presidio davanti a X'. Mask places, numbers, names, and dates, then search the masked headline against a template library with BM25 (a standard ranking formula from search engines).",
+   "how_it_works": [
+    "Replace places, numbers, person names, and dates with placeholders using spaCy named entities and regular expressions.",
+    "Index the masked synthetic headlines and about 200 templates that an editor writes from real desk practice.",
+    "Give the editor templates a higher weight because they come from real usage.",
+    "Retrieve the 20 best templates with BM25 and vote with their scores.",
+    "Predict none when the best score is under a tuned threshold."
+   ],
+   "input": "title",
+   "why_it_might_work": "Masking removes the content that varies between synthetic and real headlines and leaves the desk formula, which real headlines share.",
+   "risk": "Headlines with puns or quotes do not follow any template and fall to none.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "2 - Italian newspaper editor",
+   "name": "Search against real protest event records",
+   "idea": "Search each headline against the Italian event notes of ACLED, a free research dataset of real protests with an event type for each record. The nearest real notes vote for the class.",
+   "how_it_works": [
+    "Download the ACLED records for Italy and keep the event types for protests and the notes text.",
+    "Label each note as strike, march, or sit-in or occupation with keyword rules on the notes, and check a sample by hand.",
+    "Embed the notes and the headlines with a multilingual sentence-transformer, because the notes are in English.",
+    "Retrieve the 10 nearest notes and use their similarity scores as protest evidence.",
+    "Combine that evidence with a synthetic-trained title model and use a high similarity threshold to separate protests from none."
+   ],
+   "input": "title",
+   "why_it_might_work": "ACLED notes describe thousands of real Italian protests, so the search compares real headlines with real events.",
+   "risk": "ACLED has no none class, and English notes are short and formulaic, so ordinary news about the same places can score high.",
+   "cost": "medium",
+   "novelty": 5,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "2 - Italian newspaper editor",
+   "name": "Find the hidden headline in the lead",
+   "idea": "The first lines of an article are the headline that the editor did not have space for. Find the body sentence that best matches the headline, and search with that sentence, because it states the event in plain words.",
+   "how_it_works": [
+    "Split the first 8 body sentences.",
+    "Embed the headline and the sentences, and pick the sentence with the highest cosine similarity to the headline.",
+    "Concatenate the headline and that sentence into one query.",
+    "Retrieve the 15 nearest synthetic headlines and vote by similarity.",
+    "Keep the headline-only vote when the best sentence similarity is low."
+   ],
+   "input": "both",
+   "why_it_might_work": "Real headlines are often allusive, and the lead sentence restates the event in the literal style that synthetic headlines use.",
+   "risk": "Some leads start with background or a quote, and the chosen sentence then adds noise.",
+   "cost": "medium",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "3 - data journalist",
+   "name": "Time and space shape parser",
+   "idea": "Each protest form has a time and space shape: a strike is a span of hours in a sector, a march moves from one place to another, an occupation stays in one building for days. Parse the shape with regular expressions and classify from it.",
+   "how_it_works": [
+    "Detect hour spans ('dalle 9 alle 17', '24 ore', '4 ore', 'intera giornata').",
+    "Detect routes ('da piazza X a piazza Y', 'fino a', 'sfilano per').",
+    "Detect fixed places with duration ('davanti a', 'da tre giorni', 'occupata', 'notte in').",
+    "Encode the shape as a short code, for example SPAN+SECTOR or ROUTE or PLACE+DAYS.",
+    "Look up the class per shape code from training counts, and predict none when no shape is found."
+   ],
+   "input": "both",
+   "why_it_might_work": "These shapes are physical facts that real reporters must state, so they do not depend on synthetic style.",
+   "risk": "Event listings, concerts, and road works also have routes and hour spans.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "3 - data journalist",
+   "name": "Learn on the live stream",
+   "idea": "Run a hashed online learner that keeps training on the real stream with its own very confident predictions. It moves from the synthetic style to the real style while it works, at a cost of microseconds per update.",
+   "how_it_works": [
+    "Train a hashed passive-aggressive classifier (an online linear learner) on synthetic headlines with lemma and lemma-pair features.",
+    "For each real article in the stream, predict and record the margin.",
+    "If the margin is over a high threshold, update the model with the predicted label at a small learning rate.",
+    "Keep a cap on updates per class per day, so that the frequent none class does not swamp the rare classes.",
+    "Freeze a snapshot each day and roll back if the share of protest predictions moves far from its running average."
+   ],
+   "input": "title",
+   "why_it_might_work": "The real headlines teach the model real vocabulary at no labeling cost.",
+   "risk": "Confident errors become training data, and the model can drift into a wrong pattern.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "3 - data journalist",
+   "name": "Read the URL slug",
+   "idea": "Real article URLs carry a slug written for search engines, which is often more literal than the headline, for example 'sciopero-treni-venerdi-orari'. Classify the slug tokens with a small count model and combine with the title.",
+   "how_it_works": [
+    "Extract the slug from the article URL and split it on hyphens.",
+    "Remove numbers, dates, and outlet section words.",
+    "Score the slug tokens with per-class lemma log-odds from the synthetic headlines.",
+    "Add the slug score to the title score with a tuned weight.",
+    "Use the title score alone when the article has no slug."
+   ],
+   "input": "both",
+   "why_it_might_work": "Slugs remove puns and quotes, so they look more like plain synthetic headlines than the real headlines do.",
+   "risk": "Many outlets build slugs from the headline itself, so the slug adds little new information.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "4 - cognitive psychologist",
+   "name": "Spreading activation in numpy",
+   "idea": "Build a word association network from co-occurrence counts in real Italian news and let activation spread from the headline words for two steps. The class concept node that collects the most activation wins.",
+   "how_it_works": [
+    "Count word co-occurrence in windows of 5 in real unlabeled articles with the standard library, and keep the top 20,000 words.",
+    "Store positive PMI (pointwise mutual information) as a sparse numpy weight matrix and normalize the rows.",
+    "Set the headline words to activation 1 and spread twice with decay 0.5.",
+    "Read the activation on concept nodes for each class (for example sciopero, scioperare for one class) and on a none baseline from frequent general words.",
+    "Pick the class with the highest activation over a tuned margin, else none."
+   ],
+   "input": "title",
+   "why_it_might_work": "The network comes from real usage, so real headlines with unseen protest words still reach the right concept through their neighbors.",
+   "risk": "Activation also reaches protest concepts from labor and school topics that are not protests.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": "Tokenizing, counting, the PMI matrix, and the spreading all use only numpy and the Python standard library.",
+   "run": 3
+  },
+  {
+   "persona": "4 - cognitive psychologist",
+   "name": "Graph kernel on headline structure",
+   "idea": "Turn each headline into a small graph of words and grammatical relations, and compare it to the training graphs with a Weisfeiler-Lehman kernel (a fast measure of shared graph patterns). The relations carry who does what where.",
+   "how_it_works": [
+    "Parse each headline with spaCy into a dependency graph.",
+    "Label each node with a coarse word cluster instead of the word, using fastText cluster IDs.",
+    "Compute Weisfeiler-Lehman subtree features for 2 iterations.",
+    "Train a linear SVM on the kernel features.",
+    "For verbless headlines, add edges from the head noun to every other noun."
+   ],
+   "input": "title",
+   "why_it_might_work": "Graph patterns such as collective noun linked to motion verb linked to place capture the event across different words.",
+   "risk": "Parsing errors on short headlines make the graphs unstable.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "4 - cognitive psychologist",
+   "name": "Priming from the central words of the body",
+   "idea": "When people read an article, the most central ideas prime how they understand the headline. Rank the body words with TextRank (PageRank on a word co-occurrence graph) and classify from the top-ranked words, with the headline as a second vote.",
+   "how_it_works": [
+    "Build a co-occurrence graph of body lemmas with a window of 4.",
+    "Run TextRank and keep the 10 highest-ranked lemmas.",
+    "Score those lemmas with per-class log-odds from the synthetic headlines.",
+    "Score the headline the same way.",
+    "Combine the two scores with a weight that gives the body more influence when the headline score is close to zero."
+   ],
+   "input": "both",
+   "why_it_might_work": "A protest article has protest words at the center of its graph, but an article that mentions a strike in passing has them at the edge.",
+   "risk": "Long articles about labor disputes have strike words at the center even when no strike happens.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "5 - signal-processing engineer",
+   "name": "Edge cleanup and covariance alignment",
+   "idea": "Real headlines have noise at their edges that synthetic headlines lack, such as 'Milano,' at the start and '(VIDEO)' or '| FOTO' at the end. Remove the edge noise, then align the synthetic embedding statistics to the real ones with CORAL (correlation alignment, which matches the covariance of two datasets).",
+   "how_it_works": [
+    "Learn the frequent first and last tokens of real unlabeled headlines that never appear in synthetic headlines.",
+    "Strip those tokens and patterns from every headline, and keep the place name as a separate feature.",
+    "Embed all headlines with a sentence-transformer.",
+    "Compute the covariance of synthetic and real embeddings, whiten the synthetic ones, and recolor them with the real covariance.",
+    "Train the classifier on the aligned synthetic embeddings and apply it to the real embeddings."
+   ],
+   "input": "title",
+   "why_it_might_work": "The edges carry the largest style difference, and covariance alignment removes the remaining global shift between the two sets.",
+   "risk": "The real set is mostly none, so the alignment can pull protest embeddings toward the ordinary news region.",
+   "cost": "medium",
+   "novelty": 3,
+   "challenge_met": "Edge cleanup removes real-only headline noise, and CORAL matches the synthetic feature statistics to the real ones.",
+   "run": 3
+  },
+  {
+   "persona": "5 - signal-processing engineer",
+   "name": "Two-channel head and tail model",
+   "idea": "Treat the first three and the last three content words as two separate channels and give the middle a low weight. A small gate learns, per headline, which channel to trust.",
+   "how_it_works": [
+    "Take the first 3 and the last 3 content lemmas after removing stop words.",
+    "Train one Naive Bayes model on the head channel and one on the tail channel.",
+    "Train a third weak model on the middle lemmas.",
+    "Train a logistic gate on simple shape features (length, colon position, verb position) that outputs the weight of each channel.",
+    "Combine the three channel log-probabilities with the gate weights and pick the best class."
+   ],
+   "input": "title",
+   "why_it_might_work": "Italian headlines put the event noun at the start or the place and outcome at the end, and the gate adapts to each layout.",
+   "risk": "Short headlines have overlapping head and tail channels, so the two models see the same words.",
+   "cost": "fast",
+   "novelty": 3,
+   "challenge_met": null,
+   "run": 3
+  },
+  {
+   "persona": "5 - signal-processing engineer",
+   "name": "Envelope detector on the body",
+   "idea": "Treat the article as a signal of protest-word density sentence by sentence and detect where its envelope peaks. A protest article peaks at the start, but an article that only mentions a protest peaks late or not at all.",
+   "how_it_works": [
+    "For each body sentence, compute the density of protest lemmas per class.",
+    "Smooth each class signal with a short moving-average filter.",
+    "Measure the peak height, the peak position as a share of article length, and the energy in the first third.",
+    "Feed these features and the title score into a small gradient-boosted tree.",
+    "Predict a protest class only when its envelope peaks early and over a threshold."
+   ],
+   "input": "both",
+   "why_it_might_work": "News writing follows the inverted pyramid (most important facts first), so the peak position separates main events from side mentions.",
+   "risk": "Opinion pieces and analyses about protests also peak early and look like event reports.",
+   "cost": "fast",
+   "novelty": 4,
+   "challenge_met": null,
+   "run": 3
+  }
+ ]
+}

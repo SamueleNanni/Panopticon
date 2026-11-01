@@ -1,0 +1,47 @@
+{
+  "run_name": "20261021_112129_bert_protest",
+  "saved_at": "2026-10-21T11:21:29",
+  "base_model": "dbmdz/bert-base-italian-xxl-cased",
+  "task": "binary headline classifier, label 1 = protest",
+  "hyperparameters": {
+    "max_len": 64,
+    "epochs": 3,
+    "batch_size": 8,
+    "learning_rate": 3e-05,
+    "val_frac": 0.15,
+    "mask_dates": true,
+    "seed": 42,
+    "class_weights": [
+      2.3985,
+      0.6317
+    ]
+  },
+  "data": {
+    "synthetic_file": "merged_2.json",
+    "train": 6025,
+    "train_pos": 4769,
+    "val": 1062,
+    "val_pos": 841,
+    "test": {
+      "real_pos": 208,
+      "real_hard": 9,
+      "rss_neg": 754
+    }
+  },
+  "metrics": {
+    "real_auc": 0.9932,
+    "real_ap": 0.9541,
+    "recall_real_pos_at_0.5": 0.9663,
+    "fpr_rss_at_0.5": 0.0119
+  },
+  "inference": {
+    "threshold_used": 0.5,
+    "note": "Apply prep(title) before scoring: it replaces dates and times with [DATA] when mask_dates is true."
+  },
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.14.1",
+    "python": "3.14.4",
+    "device": "cpu"
+  }
+}

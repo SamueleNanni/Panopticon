@@ -1,0 +1,38 @@
+[
+  {
+    "source": "gonews.it",
+    "article_url": "https://www.gonews.it/2026/09/19/firenze-flash-mob-fp-cgil-contro-precariato-ministero/",
+    "title": "Firenze, flash mob Fp Cgil contro il precariato al Ministero della Giustizia",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob"],
+    "date": "2026-09-21",
+    "time": "10",
+    "city": "Firenze",
+    "address": "Viale Guidoni 61"
+  },
+  {
+    "source": "internapoli.it",
+    "article_url": "https://internapoli.it/trasporti-in-campania-scatta-la-protesta-del-sindacato-usb-il-22-settembre-presidio-dei-sindacati-al-centro-direzionale/",
+    "title": "Trasporti in Campania, scatta la protesta del sindacato USB: il 22 settembre presidio dei sindacati al Centro Direzionale",
+    "published_at": "2026-09-22T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in"],
+    "date": "2026-09-22",
+    "time": "10",
+    "city": "Napoli",
+    "address": "Isola C3, Centro Direzionale di Napoli"
+  },
+  {
+    "source": "areastampa.usb.it",
+    "article_url": "https://areastampa.usb.it/leggi-notizia/avete-la-faccia-come-il-bollo-manifestazione-a-roma-il-23-settembre-ore-1630-presso-il-ministero-delle-finanze-1010.html",
+    "title": "Avete la faccia come il Bollo! Manifestazione a Roma il 23 settembre ore 16:30 presso il Ministero delle Finanze",
+    "published_at": "2026-09-22T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-09-23",
+    "time": "16",
+    "city": "Roma",
+    "address": "Via XX Settembre"
+  }
+]

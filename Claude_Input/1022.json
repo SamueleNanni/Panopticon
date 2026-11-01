@@ -1,0 +1,122 @@
+[
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Milano",
+    "address": "Piazza Duomo"
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Bologna",
+    "address": "Piazza Nettuno"
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Torino",
+    "address": "Piazza Castello"
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Roma",
+    "address": "Circo Massimo"
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Firenze",
+    "address": null
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Padova",
+    "address": null
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Bari",
+    "address": null
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/19/movimento-17-ottobre-chat-telegram-manifestazioni/",
+    "title": "Movimento 17 Ottobre annuncia manifestazioni settimanali in otto città italiane",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-24",
+    "time": "15",
+    "city": "Genova",
+    "address": null
+  },
+  {
+    "source": "QuiFinanza",
+    "article_url": "https://www.quifinanza.it/info-utili/scioperi/scioperi-ottobre-2026/1017441/",
+    "title": "Sciopero generale USI-CIT 30 ottobre 2026",
+    "published_at": "2026-09-30T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "SoldioOnline",
+    "article_url": "https://www.soldionline.it/notizie/economia-politica/landini-annuncia-lo-sciopero-generale-cgil-del-20-novembre-cosa-chiede-al-govern",
+    "title": "Landini annuncia sciopero generale CGIL 20 novembre 2026",
+    "published_at": "2026-10-17T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

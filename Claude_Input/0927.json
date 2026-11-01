@@ -1,0 +1,98 @@
+[
+{
+"source": "roma.convoca.la",
+"article_url": "https://roma.convoca.la/event/corteo-contro-le-sanzioni-usa",
+"title": "Corteo contro le sanzioni USA",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-25",
+"time": "17",
+"city": "Roma",
+"address": "Piazza dei Santi Apostoli"
+},
+{
+"source": "firenzepost.it",
+"article_url": "https://www.firenzepost.it/2026/09/25/firenze-deviazioni-dei-bus-oggi-per-manifestazione-ecco-le-linee-interessate/",
+"title": "Corteo contro le sanzioni USA a Firenze",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-25",
+"time": "17",
+"city": "Firenze",
+"address": "Consolato Americano in Lungarno Vespucci"
+},
+{
+"source": "cgil.mantova.it",
+"article_url": "https://www.cgil.mantova.it/presidio-contro-il-ddl-sicurezza-mercoledi-25-settembre-in-piazza-martiri-di-belfiore/",
+"title": "Presidio contro il ddl sicurezza",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["presidio", "protesta"],
+"date": "2026-09-25",
+"time": "18",
+"city": "Mantova",
+"address": "Piazza Martiri di Belfiore"
+},
+{
+"source": "torinoggi.it",
+"article_url": "https://www.torinoggi.it/2026/09/23/leggi-notizia/argomenti/cronaca-11/articolo/sicurezza-e-degrado-fratelli-ditalia-chiama-a-raccolta-san-donato-venerdi-corteo-allenvironment.html",
+"title": "Corteo contro il degrado e per la sicurezza a San Donato",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione", "corteo"],
+"date": "2026-09-25",
+"time": "20",
+"city": "Torino",
+"address": "Via Livorno (zona San Donato)"
+},
+{
+"source": "rivoluzioneanarchica.it",
+"article_url": "https://www.rivoluzioneanarchica.it/pisa-25-settembre-ribelli-e-liber%D3%99",
+"title": "Pisa, 25 settembre: Ribelli e liberә",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-09-25",
+"time": null,
+"city": "Pisa",
+"address": null
+},
+{
+"source": "bsnews.it",
+"article_url": "https://bsnews.it/2026/09/25/brescia-sabato-pomeriggio-nuovo-corteo-per-la-palestina/",
+"title": "Corteo per la Palestina a Brescia",
+"published_at": "2026-09-26T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-26",
+"time": "15",
+"city": "Brescia",
+"address": "Fermata della metropolitana di San Faustino"
+},
+{
+"source": "ansa.it",
+"article_url": "https://www.ansa.it/lombardia/notizie/2026/09/26/manifestazione-contro-sgomberi-e-sfratti-a-milano_44e863d5-351d-4d15-b5f6-7a4d3290db35.html",
+"title": "Manifestazione contro sgomberi e sfratti a Milano",
+"published_at": "2026-09-26T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "protesta"],
+"date": "2026-09-26",
+"time": "15",
+"city": "Milano",
+"address": "Piazza Arcole"
+},
+{
+"source": "ippolita.net",
+"article_url": "https://www.ippolita.net/fermiamo-i-data-center-nellhiterland-di-milano-e-in-ogni-dove/",
+"title": "Fermiamo i Data Center - Assemblea popolare ad Abbiategrasso",
+"published_at": "2026-09-27T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione", "presidio"],
+"date": "2026-09-27",
+"time": "11",
+"city": "Abbiategrasso",
+"address": "Folletto di Abbiategrasso"
+}
+]

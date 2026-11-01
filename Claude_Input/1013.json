@@ -1,0 +1,86 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/02/la-protesta-nelle-scuole-mobilitazione-anche-in-italia_7e25b357-693c-4e86-a98b-c3ff94703f41.html",
+    "title": "La protesta nelle scuole, mobilitazione anche in Italia",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-17",
+    "time": null,
+    "city": "Nazionale",
+    "address": null
+  },
+  {
+    "source": "Notizie Istruzione",
+    "article_url": "https://www.newsistruzione.it/2026/10/03/protesta-scuole-italia-allerta-viminale",
+    "title": "Protesta nelle scuole: cortei in Italia e allerta Viminale",
+    "published_at": "2026-10-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-17",
+    "time": null,
+    "city": "Nazionale",
+    "address": null
+  },
+  {
+    "source": "Orizzonte Scuola",
+    "article_url": "https://www.orizzontescuola.it/ottobre-mese-di-scioperi-ce-anche-la-scuola-le-date-da-tenere-a-mente/",
+    "title": "Ottobre mese di scioperi, c'è anche la scuola: le date da tenere a mente",
+    "published_at": "2026-10-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": "Italia",
+    "address": null
+  },
+  {
+    "source": "Quotidiano Motori",
+    "article_url": "https://www.quotidianomotori.com/mobilita-urbana/scioperi-ottobre-2026-treni-aerei-atm-calendario/",
+    "title": "Scioperi ottobre 2026: treni, aerei e ATM a calendario",
+    "published_at": "2026-10-09T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": "Italia",
+    "address": null
+  },
+  {
+    "source": "Qui Finanza",
+    "article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-ottobre-2026/1017441/",
+    "title": "Gli scioperi di ottobre 2026, due mobilitazioni generali e 12 dei trasporti",
+    "published_at": "2026-10-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": "Italia",
+    "address": null
+  },
+  {
+    "source": "Studenti.it",
+    "article_url": "https://www.studenti.it/scioperi-ottobre-2026-tutte-date-segnare.html",
+    "title": "Scioperi ottobre 2026: tutte le date da segnare",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": "Italia",
+    "address": null
+  },
+  {
+    "source": "La Sicilia",
+    "article_url": "https://www.lasicilia.it/news/economia/3077568/scioperi-di-ottobre-2026-dai-treni-alla-scuola-dove-e-quando-sono-previste-le-proteste.html",
+    "title": "Scioperi di ottobre 2026: dai treni alla scuola, dove e quando sono previste le proteste",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": "Italia",
+    "address": null
+  }
+]

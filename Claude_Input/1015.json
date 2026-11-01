@@ -1,0 +1,98 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/friuliveneziagiulia/notizie/2026/10/12/startech-domani-corteo-in-zona-industriale-di-trieste_5c83ea15-fdf3-4352-af85-8529c04f1552.html",
+    "title": "Startech, domani corteo in zona industriale di Trieste",
+    "published_at": "2026-10-12T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-10-13",
+    "time": null,
+    "city": "Trieste",
+    "address": "Via Flavia, Via Caboto, Strada della Rosandra, Via Ressel, Via Travnik"
+  },
+  {
+    "source": "NTR24",
+    "article_url": "https://www.ntr24.tv/2026/09/23/san-pio-parcheggi-e-criticita-del-personale-il-14-ottobre-sit-in-e-flash-mob-dei-sindacati-davanti-allospedale/",
+    "title": "San Pio, parcheggi e criticità del personale: il 14 ottobre sit-in e flash mob dei sindacati davanti all'ospedale",
+    "published_at": "2026-09-23T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in", "flash_mob"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Benevento",
+    "address": "Ingresso principale AORN San Pio"
+  },
+  {
+    "source": "ilLametino",
+    "article_url": "https://www.lametino.it/eventi/la-calabria-alza-la-voce-continuano-le-proteste-il-13-ottobre-mobilitazione-allo-svincolo-di-falerna.html",
+    "title": "La Calabria alza la voce: il 13 ottobre mobilitazione allo svincolo di Falerna",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-13",
+    "time": "06",
+    "city": "Falerna",
+    "address": "Svincolo di Falerna"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/13/manifestazione-campo-largo-a-palermo-schifani-si-dimetta_875c27bf-2719-4007-b828-1421f9de6b25.html",
+    "title": "Manifestazione campo largo a Palermo, 'Schifani si dimetta'",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-13",
+    "time": null,
+    "city": "Palermo",
+    "address": "Palazzo d'Orleans"
+  },
+  {
+    "source": "La Nazione",
+    "article_url": "https://www.lanazione.it/cronaca/cgil-toscana-sciopero-14-ottobre-jagnz7k8",
+    "title": "Sciopero generale regionale mercoledì 14 ottobre. Il corteo a Massa, possibili disagi per i servizi e per il trasporto",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "sciopero"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "Piazza Garibaldi (ritrovo), piazza Aranci (conclusione)"
+  },
+  {
+    "source": "LaVoceDelGenova",
+    "article_url": "https://www.lavocedigenova.it/2026/10/14/leggi-notizia/argomenti/attualita-4/articolo/ex-ilva-il-corteo-attraversa-il-centro-e-torna-in-prefettura-prosegue-il-presidio-a-oltranza.html",
+    "title": "Ex Ilva: il corteo attraversa il centro e torna in Prefettura: prosegue il presidio a oltranza",
+    "published_at": "2026-10-14T07:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "presidio"],
+    "date": "2026-10-14",
+    "time": "07",
+    "city": "Genova",
+    "address": "Piazza Corvetto (ritrovo), Largo Eros Lanfranco (Prefettura)"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/14/-lavoratori-ex-ilva-occupano-la-prefettura-di-genova-_6640b4a5-648a-48f3-a217-ba9d25b4129d.html",
+    "title": "Lavoratori ex Ilva occupano la Prefettura di Genova",
+    "published_at": "2026-10-14T16:01:00Z",
+    "is_relevant": true,
+    "event_types": ["occupazione"],
+    "date": "2026-10-14",
+    "time": null,
+    "city": "Genova",
+    "address": "Prefettura, Largo Eros Lanfranco"
+  },
+  {
+    "source": "ANSA Puglia",
+    "article_url": "https://www.ansa.it/puglia/notizie/2026/10/14/ex-ilva-terzo-giorno-di-presidi-a-taranto-varco-aperto-per-gasolio-dei_381f31c2-13cb-46f4-818c-d1dd68aa3397.html",
+    "title": "Ex Ilva: terzo giorno di presidi a Taranto, varco aperto per gasolio dei bus",
+    "published_at": "2026-10-14T19:52:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-14",
+    "time": null,
+    "city": "Taranto",
+    "address": "Statale 106 (presso raffineria Eni), Statale 7 (presso stabilimento ex Ilva)"
+  }
+]

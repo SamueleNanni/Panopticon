@@ -1,0 +1,14 @@
+{
+  "base_model": "dbmdz/bert-base-italian-xxl-cased",
+  "mask_dates": true,
+  "max_len": 64,
+  "threshold": 0.95,
+  "best_epoch": 3,
+  "val_ap": 1.0000000000000002,
+  "final": false,
+  "epochs": 3,
+  "lr": 3e-05,
+  "batch_size": 16,
+  "seed": 42,
+  "trained_at": "2026-10-01 15:49:00"
+}

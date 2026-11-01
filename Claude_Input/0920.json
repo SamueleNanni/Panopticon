@@ -1,0 +1,122 @@
+[
+  {
+    "source": "Il Tempo",
+    "article_url": "https://www.iltempo.it/roma-capitale/2026/09/18/news/roma-corteo-spin-time-arrivano-i-rinforzi-dal-nord-49166971/",
+    "title": "Corteo di Spin Time contro gli sgomberi, arrivano i rinforzi. Pullman dal Nord",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione", "protesta"],
+    "date": "2026-09-19",
+    "time": "14",
+    "city": "Roma",
+    "address": "Partenza da Piazza della Repubblica, arrivo Piazza Vittorio Emanuele II"
+  },
+  {
+    "source": "RomaToday",
+    "article_url": "https://www.romatoday.it/politica/spin-time-corteo-19-settembre-2026.html",
+    "title": "Spin Time in corteo a Roma il 19 settembre: \"Momento di slancio, fiduciosi sull'acquisto del palazzo\"",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-19",
+    "time": "14",
+    "city": "Roma",
+    "address": "Piazza della Repubblica"
+  },
+  {
+    "source": "Il Giornale",
+    "article_url": "https://www.ilgiornale.it/news/attualita/uova-e-fumogeni-al-corteo-anti-vannacci-tensioni-tra-manifestanti-e-forze-dellordine/",
+    "title": "Torino, uova e fumogeni al corteo anti-Vannacci: tensioni tra manifestanti e forze dell'ordine",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "Global Project",
+    "article_url": "https://globalproject.info/2026/9/il-tempo-di-spin-time-e-ora-il-19-settembre-manifestazione-a-roma-il-20-assemblea-nazionale",
+    "title": "\"Il tempo di Spin Time è ora\". Il 19 settembre manifestazione a Roma, il 20 assemblea nazionale",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-19",
+    "time": "14",
+    "city": "Roma",
+    "address": "Piazza della Repubblica"
+  },
+  {
+    "source": "Più Culture",
+    "article_url": "https://www.piuculture.it/2026/09/19-20-settembre-manifestazione-e-assemblea-il-tempo-di-spin-time-e-ora/",
+    "title": "19/20 settembre: il tempo di Spin Time è ora",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-19",
+    "time": "14",
+    "city": "Roma",
+    "address": "Piazza della Repubblica"
+  },
+  {
+    "source": "Virgilio Motori",
+    "article_url": "https://www.virgilio.it/motori/info-utili/scioperi/sciopero-trasporti-19-settembre-2026/348210/",
+    "title": "Sciopero dei trasporti 19 settembre 2026: città, orario inizio e fine",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-19",
+    "time": null,
+    "city": "Genova",
+    "address": null
+  },
+  {
+    "source": "Virgilio Motori",
+    "article_url": "https://www.virgilio.it/motori/info-utili/scioperi/sciopero-trasporti-20-settembre-2026/348330/",
+    "title": "Sciopero dei trasporti 20 settembre 2026: città, orario inizio e fine",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-20",
+    "time": "22",
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "People United for Peace",
+    "article_url": "https://peopleunitedforpeace.wordpress.com/2026/09/19/our-rights-cannot-be-touched-i-diritti-non-sitoccano/",
+    "title": "Milano: Corteo per i Diritti Umani e Pace - 19 Settembre 2026",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-19",
+    "time": null,
+    "city": "Milano",
+    "address": null
+  },
+  {
+    "source": "Il Giorno",
+    "article_url": "https://www.ilgiorno.it/milano/cronaca/ronde-corteo-rozzano-d34d9b79",
+    "title": "Dalle ronde al corteo autorizzato, in duemila in piazza a Rozzano: \"Vogliamo vivere in una città tranquilla\"",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "RomaToday",
+    "article_url": "https://www.romatoday.it/attualita/strade-chiuse-roma-sabato-19-domenica-20-settembre-2026.html",
+    "title": "Le strade chiuse a Roma sabato 19 e domenica 20 settembre 2026",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

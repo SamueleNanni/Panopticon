@@ -1,0 +1,50 @@
+[
+{
+"source": "Mondo Reale",
+"article_url": "https://www.mondoreale.it/2026/09/aprilia-sanita-sit-in-della-coalizione-progressista-la-citta-non-puo-piu-aspettare/",
+"title": "Aprilia, Sanità: sit-in della Coalizione Progressista: «La città non può più aspettare»",
+"published_at": "2026-09-07",
+"is_relevant": true,
+"event_types": ["sit-in"],
+"date": "2026-09-08",
+"time": "08",
+"city": "Aprilia",
+"address": "Casa della Salute"
+},
+{
+"source": "Rifondazione Comunista",
+"article_url": "https://home.rifondazione.eu/2026/09/07/9-settembre-2026-presidio-davanti-a-montecitorio-contro-ddl-antisemitismo/",
+"title": "9 settembre 2026: presidio davanti a Montecitorio contro ddl antisemitismo",
+"published_at": "2026-09-07",
+"is_relevant": true,
+"event_types": ["presidio"],
+"date": "2026-09-09",
+"time": "13",
+"city": "Roma",
+"address": "Piazza Capranica (davanti a Montecitorio)"
+},
+{
+"source": "AgenziaCult",
+"article_url": "https://www.agenziacult.it/politica/legge-cinema-marattin-pld-il-9-settembre-sit-in-a-roma-contro-la-nuova-agenzia/",
+"title": "Legge Cinema, Marattin (Pld): il 9 settembre sit-in a Roma contro la nuova Agenzia",
+"published_at": "2026-09-07",
+"is_relevant": true,
+"event_types": ["sit-in"],
+"date": "2026-09-09",
+"time": "17",
+"city": "Roma",
+"address": "Piazza Capranica (davanti a Montecitorio)"
+},
+{
+"source": "Il Fatto Quotidiano",
+"article_url": "https://www.ilfattoquotidiano.it/2026/09/07/dignita-insegnanti-flash-mob-festa-fatto-notizie/8498673/",
+"title": "Dignità alla scuola: flash mob alla Festa del Fatto il 9 settembre",
+"published_at": "2026-09-07",
+"is_relevant": true,
+"event_types": ["flash_mob"],
+"date": "2026-09-09",
+"time": "18",
+"city": "Pietrasanta",
+"address": "Marina di Pietrasanta"
+}
+]

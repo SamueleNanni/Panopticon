@@ -1,0 +1,86 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/19/a-torino-continua-mobilitazione-degli-studenti-occupate-due-scuole_8bb097fa-c779-4e9f-99c1-153dae0558ea.html",
+    "title": "A Torino continua mobilitazione degli studenti, occupate due scuole",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["occupazione"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Torino",
+    "address": null
+  },
+  {
+    "source": "Corriere Universitario",
+    "article_url": "https://corriereuniv.it/scuole-universita-occupate-ottobre-2026/",
+    "title": "Scuole e università occupate: da Torino a Napoli, caro studio e lezioni sospese",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["occupazione"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Napoli",
+    "address": "Palazzo Giusso"
+  },
+  {
+    "source": "L'Indipendente",
+    "article_url": "https://www.lindipendente.online/2026/10/13/la-protesta-degli-studenti-cresce-in-tutta-italia-si-moltiplicano-occupazioni-e-cortei/",
+    "title": "La protesta degli studenti cresce in tutta Italia: si moltiplicano occupazioni e cortei",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["occupazione", "corteo"],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/canale_legalita_scuola/notizie/2026/10/19/le-prossime-date-calde-il-30-ottobre-ancora-in-piazza_2a60599a-28a3-4e27-aa23-4fad27a4ecf3.html",
+    "title": "Le prossime date calde, il 30 ottobre ancora in piazza",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": "Torino",
+    "address": null
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/topnews/2026/10/17/landini-sciopero-generale-il-20-novembre_db5c83b2-2ff5-4e7a-9dcf-f0c8d78b8836.html",
+    "title": "Landini, 'sciopero generale il 20 novembre'",
+    "published_at": "2026-10-17T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": "Roma",
+    "address": "Piazza del Popolo"
+  },
+  {
+    "source": "Il Post",
+    "article_url": "https://www.ilpost.it/2026/10/18/cgil-indetto-sciopero-generale-20-novembre/",
+    "title": "La CGIL ha indetto uno sciopero generale per il 20 novembre",
+    "published_at": "2026-10-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "Virgilio",
+    "article_url": "https://www.virgilio.it/notizie/sciopero-generale-20-novembre-l-annuncio-di-landini-e-le-ragioni-della-cgil-la-manovra-fa-schifo-1790050",
+    "title": "Sciopero generale 20 novembre, l'annuncio di Landini e le ragioni della Cgil",
+    "published_at": "2026-10-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

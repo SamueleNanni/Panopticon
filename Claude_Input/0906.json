@@ -1,0 +1,74 @@
+[
+  {
+    "source": "Roma Servizi per la Mobilità",
+    "article_url": "https://romamobilita.it/infomobilita/sabato-5-settembre-corteo-tra-piazzale-ostiense-e-il-parco-schuster/",
+    "title": "Sabato corteo tra piazzale Ostiense e il Parco Schuster, deviazioni",
+    "published_at": "2026-09-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-09-05",
+    "time": "17",
+    "city": "Roma",
+    "address": "Piazzale Ostiense - Parco Schuster"
+  },
+  {
+    "source": "CSA Vittoria",
+    "article_url": "https://www.csavittoria.org/2026/09/03/sabato-5-settembre-corteo-a-milano-contro-guerra-e-genocidio-in-solidarieta-con-la-lotta-di-liberazione-del-popolo-palestinese-con-concentramento-e-partenza-alle-17-00-in-piazza-duca-daosta-e-arrivo/",
+    "title": "Sabato 5 settembre Corteo a Milano CONTRO GUERRA E GENOCIDIO in solidarietà con la lotta di liberazione del popolo palestinese",
+    "published_at": "2026-09-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta"],
+    "date": "2026-09-05",
+    "time": "17",
+    "city": "Milano",
+    "address": "Piazza Duca d'Aosta - Consolato degli Stati Uniti (via Turati)"
+  },
+  {
+    "source": "NapoliClick",
+    "article_url": "https://napoliclick.it/vesuvio-pride-2026-il-5-settembre-a-portici-dedicato-a-ciro-ciretta-cascina/",
+    "title": "Vesuvio Pride 2026 il 5 settembre a Portici dedicato a Ciro Ciretta Cascina",
+    "published_at": "2026-09-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-05",
+    "time": "17",
+    "city": "Portici",
+    "address": "Parco a Mare (spiaggia Cirotto) - Piazza San Pasquale"
+  },
+  {
+    "source": "IrpiniaNews",
+    "article_url": "https://www.irpinianews.it/basta-bruciare-nostro-futuro-domenica-6settembre-corteo-pacifico-apartitico-airola/",
+    "title": "\"Basta bruciare il nostro futuro\": domenica 6 settembre il corteo pacifico e apartitico ad Airola",
+    "published_at": "2026-09-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta"],
+    "date": "2026-09-06",
+    "time": "09",
+    "city": "Airola",
+    "address": "Piazza Caduti di Nassiriya (ex Piazza Mercato) - Municipio di Airola"
+  },
+  {
+    "source": "People United for Peace",
+    "article_url": "https://peopleunitedforpeace.wordpress.com/2026/09/05/presidio-milano-9-settembre-ore-1730-piazza-mercanti/",
+    "title": "PRESIDIO: Milano, 9 SETTEMBRE – ORE 17:30 – PIAZZA MERCANTI",
+    "published_at": "2026-09-05T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-09-09",
+    "time": "17",
+    "city": "Milano",
+    "address": "Piazza Mercanti"
+  },
+  {
+    "source": "Palestine Chronicle Italia",
+    "article_url": "https://it.palestinechronicle.com/criticare-israele-diventera-reato-litalia-si-mobilita-contro-il-ddl-1004/",
+    "title": "Criticare Israele diventerà reato? L'Italia si mobilita contro il DDL 1004",
+    "published_at": "2026-09-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-09-09",
+    "time": "13",
+    "city": "Roma",
+    "address": "Piazza Capranica, Montecitorio"
+  }
+]

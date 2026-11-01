@@ -1,0 +1,122 @@
+[
+  {
+    "source": "CGIL Toscana",
+    "article_url": "https://cgiltoscana.it/2026/09/18/la-protesta-non-e-reato-il-14-ottobre-sciopero-generale-regionale-e-manifestazione-a-massa/",
+    "title": "La protesta non è reato: il 14 ottobre sciopero regionale e corteo a Massa",
+    "published_at": "2026-09-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "sciopero"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "piazza Garibaldi"
+  },
+  {
+    "source": "DIRE",
+    "article_url": "https://www.dire.it/06-10-2026/1273713-proteste-in-francia-anche-studenti-italiani-in-corteo-presto-una-manifestazione-anche-a-roma/",
+    "title": "Proteste in Francia, anche studenti italiani in corteo. \"Presto una manifestazione anche a Roma\"",
+    "published_at": "2026-10-06T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-17",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  },
+  {
+    "source": "Il Quotidiano Piemontese",
+    "article_url": "https://www.quotidianopiemontese.it/2026/10/02/torino-manifestazione-protesta-caro-vita-carburante-corteo-piazza-castello/",
+    "title": "Ancora rincari del carburante: organizzata la protesta dei cittadini a Torino",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-17",
+    "time": "15",
+    "city": "Torino",
+    "address": "piazza Castello"
+  },
+  {
+    "source": "Pressing Web",
+    "article_url": "https://pressingweb.altervista.org/2026/09/noddl1004-fermate-il-ddl-antisemitismo-la-denuncia-e-la-protesta-contro-i-crimini-internazionali-non-si-censurano/",
+    "title": "#NODDL1004 / TUTTE LE MOBILITAZIONI NELLE CITTÀ - ROMA: VENERDÌ 2 OTTOBRE SIT-IN PIAZZA MONTECITORIO ORE 14-16",
+    "published_at": "2026-09-27T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in", "presidio"],
+    "date": "2026-10-02",
+    "time": "14",
+    "city": "Roma",
+    "address": "piazza Montecitorio"
+  },
+  {
+    "source": "Articolo 21",
+    "article_url": "https://www.articolo21.org/2026/10/ddl-antisemitismo-il-2-ottobre-il-nuovo-presidio-a-roma/",
+    "title": "Ddl antisemitismo. Il 2 ottobre il nuovo presidio a Roma",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-02",
+    "time": "14",
+    "city": "Roma",
+    "address": "davanti a Montecitorio"
+  },
+  {
+    "source": "ANSA Marche",
+    "article_url": "https://www.ansa.it/marche/notizie/2026/10/01/presidio-ad-ascoli-contro-le-misure-governo-su-antisemitismo-scuola-e-riarmo_4b15c411-083f-4ac9-83ee-9699b95a9e14.html",
+    "title": "Presidio ad Ascoli contro le misure governo su antisemitismo, scuola e riarmo",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-02",
+    "time": "18",
+    "city": "Ascoli Piceno",
+    "address": "piazza Simonetti"
+  },
+  {
+    "source": "La Voce di Genova",
+    "article_url": "https://www.lavocedigenova.it/2026/10/01/leggi-notizia/argomenti/attualita-4/articolo/scuola-la-protesta-non-si-ferma-venerdi-2-ottobre-presidio-davanti-alla-prefettura-di-genova.html",
+    "title": "Scuola, la protesta non si ferma: venerdì 2 ottobre presidio davanti alla Prefettura di Genova",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-02",
+    "time": "17",
+    "city": "Genova",
+    "address": "Prefettura di Genova"
+  },
+  {
+    "source": "ANSA Calabria",
+    "article_url": "https://www.ansa.it/calabria/notizie/2026/10/01/protesta-autotrasportatori-lunedi-manifestazione-in-cittadella-regionale_ee5c6cf6-2311-4e81-8a48-b1dafbe22100.html",
+    "title": "Protesta autotrasportatori, lunedì manifestazione in Cittadella regionale",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-05",
+    "time": "07",
+    "city": "Catanzaro",
+    "address": "Cittadella regionale, area Germaneto"
+  },
+  {
+    "source": "IVG",
+    "article_url": "https://www.ivg.it/2026/10/savona-il-5-ottobre-presidio-contro-il-ddl-1004-la-difesa-della-memoria-dellolocausto-non-sia-arma-contro-il-popolo-palestinese/",
+    "title": "Savona, il 5 ottobre presidio contro il Ddl 1004: \"La difesa della memoria dell'Olocausto non sia arma contro il popolo palestinese\"",
+    "published_at": "2026-10-XX",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-05",
+    "time": "17",
+    "city": "Savona",
+    "address": "piazza Mameli"
+  },
+  {
+    "source": "VareseNews",
+    "article_url": "https://www.varesenews.it/2026/10/presidio-per-la-palestina-a-varese-il-10-ottobre-in-piazza-monte-grappa/2698201/",
+    "title": "Presidio per la Palestina a Varese il 10 ottobre in piazza Monte Grappa",
+    "published_at": "2026-10-XX",
+    "is_relevant": true,
+    "event_types": ["presidio", "manifestazione"],
+    "date": "2026-10-10",
+    "time": "16",
+    "city": "Varese",
+    "address": "piazza Monte Grappa"
+  }
+]

@@ -1,0 +1,456 @@
+[
+ {
+  "id": "A1",
+  "group": "rules and lexicons",
+  "name": "Trigger rules with veto words and a noise floor",
+  "sources": [
+   {
+    "index": 6,
+    "run": 1,
+    "name": "Trigger plus veto rules"
+   },
+   {
+    "index": 47,
+    "run": 4,
+    "name": "Signed modifier graph for false friends"
+   },
+   {
+    "index": 58,
+    "run": 4,
+    "name": "Squelch with a noise floor"
+   }
+  ],
+  "summary": "Each class has trigger lemmas; short veto lists cancel false friends (sciopero della fame, tasso di occupazione, corteo funebre); noise words from sport/finance/culture push toward none.",
+  "plan": "Mine high-precision triggers from train; hand-write about 30 false-friend modifiers; learn vetoes and noise words from synthetic none; first matching rule wins, else none.",
+  "needs": [
+   "re"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "A2",
+  "group": "rules and lexicons",
+  "name": "Target, cause and consequence lookup",
+  "sources": [
+   {
+    "index": 48,
+    "run": 4,
+    "name": "Target and cause lookup"
+   },
+   {
+    "index": 55,
+    "run": 4,
+    "name": "Infer the cause from the consequences"
+   }
+  ],
+  "summary": "Strikes hit employers/services, sit-ins target buildings, marches carry causes; strike headlines often name only effects (fasce garantite, corse soppresse).",
+  "plan": "Small lexicons (targets, causes, consequences, unions); key = (target type, action word present); P(class|key) counted on train; consequence scores added for sciopero.",
+  "needs": [
+   "re"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "A3",
+  "group": "rules and lexicons",
+  "name": "Phrase groups to bitmask lookup",
+  "sources": [
+   {
+    "index": 15,
+    "run": 2,
+    "name": "One-pass phrase scan with a truth table"
+   }
+  ],
+  "summary": "Mine 1-3 lemma phrases, assign them to about 16 groups, and use the bitmask of fired groups as a key into a class table.",
+  "plan": "Regex alternation instead of Aho-Corasick; back off to nearest seen mask by Hamming distance.",
+  "needs": [
+   "spacy it_core_news_md (lemmas)"
+  ],
+  "cost": "fast",
+  "priority": 3,
+  "input": "title"
+ },
+ {
+  "id": "B1",
+  "group": "counting models",
+  "name": "Class character language models (compression race)",
+  "sources": [
+   {
+    "index": 1,
+    "run": 1,
+    "name": "Compression race between class language models"
+   },
+   {
+    "index": 18,
+    "run": 2,
+    "name": "Class dictionaries for zstd"
+   },
+   {
+    "index": 7,
+    "run": 1,
+    "name": "Count-min sketch classifier"
+   }
+  ],
+  "summary": "One character n-gram model or compressor per class; the class that compresses the headline best wins.",
+  "plan": "Two variants: smoothed char 5-gram LM per class, and zlib with a per-class preset dictionary (zdict). Per-class bias tuned on a train split.",
+  "needs": [
+   "numpy",
+   "zlib"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "B2",
+  "group": "counting models",
+  "name": "Zone-aware tokens with negation",
+  "sources": [
+   {
+    "index": 13,
+    "run": 1,
+    "name": "Read the headline like a person"
+   }
+  ],
+  "summary": "Token weight depends on its zone: before/after the colon, inside quotes, place prefix; negation words near a trigger.",
+  "plan": "Tag tokens as word@zone, add negation features, train a linear model.",
+  "needs": [
+   "sklearn"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "B3",
+  "group": "counting models",
+  "name": "Head and tail channels with a gate",
+  "sources": [
+   {
+    "index": 43,
+    "run": 3,
+    "name": "Two-channel head and tail model"
+   }
+  ],
+  "summary": "First and last content words as separate channels, middle down-weighted, a gate picks the channel to trust.",
+  "plan": "Three Naive Bayes models (head, middle, tail) and a logistic gate on shape features.",
+  "needs": [
+   "sklearn"
+  ],
+  "cost": "fast",
+  "priority": 3,
+  "input": "title"
+ },
+ {
+  "id": "B4",
+  "group": "counting models",
+  "name": "Italian morphology signals",
+  "sources": [
+   {
+    "index": 51,
+    "run": 4,
+    "name": "Italian morphology signals"
+   }
+  ],
+  "summary": "Suffix and word-family features: -ata event nouns, -anti/-enti actor nouns, families of sciopero/occupare, plural collectives.",
+  "plan": "Regex suffix features plus spaCy morphology, gradient-boosted trees.",
+  "needs": [
+   "spacy it_core_news_md",
+   "lightgbm"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "C1",
+  "group": "grammar and structure",
+  "name": "Verb morphology and subject type rules",
+  "sources": [
+   {
+    "index": 57,
+    "run": 4,
+    "name": "Plural verb and tense rule"
+   },
+   {
+    "index": 25,
+    "run": 2,
+    "name": "Who is doing it"
+   }
+  ],
+  "summary": "Third-person plural action verbs and announcement futures signal protest; conditionals and questions signal none; collective human subjects signal protest.",
+  "plan": "spaCy morphology (person, number, tense, mood) and subject type from a small lexicon; a short table maps (subject type, action type) to a class.",
+  "needs": [
+   "spacy it_core_news_md"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "C2",
+  "group": "grammar and structure",
+  "name": "Event skeleton nearest neighbours",
+  "sources": [
+   {
+    "index": 3,
+    "run": 1,
+    "name": "Event skeleton nearest neighbor"
+   }
+  ],
+  "summary": "Headline turned into a skeleton (actor type, verb lemma, tense, preposition pattern), classified by weighted nearest skeletons.",
+  "plan": "spaCy parse to skeleton tokens; weighted edit distance; 15-NN vote; distance threshold for none.",
+  "needs": [
+   "spacy it_core_news_md"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "C3",
+  "group": "grammar and structure",
+  "name": "Event shape features (who, where, when, against whom)",
+  "sources": [
+   {
+    "index": 10,
+    "run": 1,
+    "name": "Five Ws fingerprint"
+   },
+   {
+    "index": 36,
+    "run": 3,
+    "name": "Time and space shape parser"
+   },
+   {
+    "index": 16,
+    "run": 2,
+    "name": "Incident report extraction"
+   },
+   {
+    "index": 30,
+    "run": 3,
+    "name": "Claim, actor, and form triad in the body"
+   }
+  ],
+  "summary": "Strikes have a sector and a time span, marches a route, sit-ins 'davanti a' a building; no collective actor and no claim means none.",
+  "plan": "Title-only regex detectors (span, route, fixed place, actor, claim, sector) to a shape code; small tree on the detector outputs.",
+  "needs": [
+   "re",
+   "lightgbm or sklearn tree"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "C4",
+  "group": "grammar and structure",
+  "name": "Slot-factored Naive Bayes with backoff",
+  "sources": [
+   {
+    "index": 0,
+    "run": 1,
+    "name": "Slot-factored Naive Bayes with backoff"
+   }
+  ],
+  "summary": "Probabilities per event slot (actor, predicate, target, place) instead of a bag of words, backing off from lemma to POS.",
+  "plan": "spaCy slots; backoff lemma to POS (skip fastText clusters); interpolated smoothing.",
+  "needs": [
+   "spacy it_core_news_md"
+  ],
+  "cost": "fast",
+  "priority": 3,
+  "input": "title"
+ },
+ {
+  "id": "C5",
+  "group": "grammar and structure",
+  "name": "Dependency graph kernel",
+  "sources": [
+   {
+    "index": 40,
+    "run": 3,
+    "name": "Graph kernel on headline structure"
+   }
+  ],
+  "summary": "Weisfeiler-Lehman features of the dependency graph, linear SVM.",
+  "plan": "spaCy dependency graph, node labels = lemma or POS, 2 WL iterations, linear SVM.",
+  "needs": [
+   "spacy it_core_news_md",
+   "sklearn"
+  ],
+  "cost": "fast",
+  "priority": 3,
+  "input": "title"
+ },
+ {
+  "id": "D1",
+  "group": "retrieval and embeddings",
+  "name": "Masked template search with BM25",
+  "sources": [
+   {
+    "index": 33,
+    "run": 3,
+    "name": "Masked template search with BM25"
+   }
+  ],
+  "summary": "Mask places, numbers, names and dates, then retrieve the closest training templates with BM25 and vote.",
+  "plan": "Own BM25 implementation (a few lines); skip the hand-written editor templates; score threshold for none.",
+  "needs": [
+   "spacy it_core_news_md (NER)"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "D2",
+  "group": "retrieval and embeddings",
+  "name": "Class prototypes in embedding space",
+  "sources": [
+   {
+    "index": 4,
+    "run": 1,
+    "name": "Boss map of prototypes"
+   }
+  ],
+  "summary": "Each class becomes a few k-means prototypes; nearest prototype and its margin decide.",
+  "plan": "paraphrase-multilingual-MiniLM embeddings; 8 prototypes per protest class, more for none (synthetic none plus real unlabeled).",
+  "needs": [
+   "sentence_transformers (cached)",
+   "real unlabeled headlines (collect a few thousand with pipeline S1, excluding test titles)"
+  ],
+  "cost": "fast",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "D3",
+  "group": "retrieval and embeddings",
+  "name": "Sense-aware trigger retrieval",
+  "sources": [
+   {
+    "index": 5,
+    "run": 1,
+    "name": "Sense-aware trigger retrieval"
+   }
+  ],
+  "summary": "Compare only the contextual vector of the trigger word, so 'occupazione' (employment) and 'sciopero della fame' are told apart.",
+  "plan": "dbmdz Italian BERT token vectors for about 30 triggers; token bank from train; kNN vote; whole-headline fallback.",
+  "needs": [
+   "transformers, dbmdz/bert-base-italian-xxl-cased (cached)"
+  ],
+  "cost": "medium",
+  "priority": 2,
+  "input": "title"
+ },
+ {
+  "id": "E1",
+  "group": "zero-shot",
+  "name": "Picture the scene: NLI questions",
+  "sources": [
+   {
+    "index": 14,
+    "run": 1,
+    "name": "Picture the scene with three questions"
+   }
+  ],
+  "summary": "Ask yes/no questions with a zero-shot NLI model (people march, workers stop working, people stay in one place, people protest) and decide with a tiny tree.",
+  "plan": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli on the headline only; depth-3 tree on the 4 scores. Measure speed; about 4 model calls per headline.",
+  "needs": [
+   "transformers, mDeBERTa-v3-base-mnli-xnli (cached)"
+  ],
+  "cost": "medium",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "F1",
+  "group": "synthetic to real",
+  "name": "Make the synthetic headlines look real",
+  "sources": [
+   {
+    "index": 12,
+    "run": 1,
+    "name": "Make the fake headlines look real"
+   }
+  ],
+  "summary": "A detector learns synthetic vs real style; rewrite rules remove the synthetic tells; train on original plus rewritten headlines.",
+  "plan": "Logistic detector on style features; rewrite rules (drop verb, add place prefix, cut length); keep rewrites that fool the detector.",
+  "needs": [
+   "real unlabeled headlines (collect a few thousand with pipeline S1, excluding test titles)",
+   "sklearn"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "F2",
+  "group": "synthetic to real",
+  "name": "Edge cleanup and covariance alignment (CORAL)",
+  "sources": [
+   {
+    "index": 42,
+    "run": 3,
+    "name": "Edge cleanup and covariance alignment"
+   }
+  ],
+  "summary": "Strip real-only edge noise ('Milano,', '(VIDEO)', '| FOTO') and align synthetic embedding statistics to real ones.",
+  "plan": "Learn edge tokens from real headlines; sentence embeddings; CORAL; classifier on aligned embeddings.",
+  "needs": [
+   "real unlabeled headlines (collect a few thousand with pipeline S1, excluding test titles)",
+   "sentence_transformers (cached)"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "F3",
+  "group": "synthetic to real",
+  "name": "Prior correction with EM",
+  "sources": [
+   {
+    "index": 2,
+    "run": 1,
+    "name": "Prior-corrected Poisson body evidence"
+   }
+  ],
+  "summary": "Train has far more protests than real news; re-estimate real class priors with the Saerens EM loop and rescale probabilities.",
+  "plan": "Wrapper usable on any probabilistic model; estimate priors on real unlabeled headlines (not on the test set). Body part dropped.",
+  "needs": [
+   "real unlabeled headlines (collect a few thousand with pipeline S1, excluding test titles)"
+  ],
+  "cost": "fast",
+  "priority": 1,
+  "input": "title"
+ },
+ {
+  "id": "F4",
+  "group": "synthetic to real",
+  "name": "Label spreading over real headlines",
+  "sources": [
+   {
+    "index": 21,
+    "run": 2,
+    "name": "Opening book plus graph propagation"
+   }
+  ],
+  "summary": "Few seeds per class, labels spread over a nearest-neighbour graph of real headlines, then a fast linear model learns from the spread labels.",
+  "plan": "Seeds = most typical synthetic headlines; sklearn LabelSpreading on embeddings; linear model on the result.",
+  "needs": [
+   "real unlabeled headlines (collect a few thousand with pipeline S1, excluding test titles)",
+   "sentence_transformers (cached)",
+   "sklearn"
+  ],
+  "cost": "medium",
+  "priority": 2,
+  "input": "title"
+ }
+]

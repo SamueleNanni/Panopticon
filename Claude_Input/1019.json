@@ -1,0 +1,98 @@
+[
+  {
+    "source": "La C News",
+    "article_url": "https://www.lacnews24.it/politica/proteste-italia-17-ottobre-2026-meloni-powx45c4",
+    "title": "Proteste Italia 17 ottobre: studenti, agricoltori e camionisti",
+    "published_at": "2026-10-17T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "presidio"],
+    "date": "2026-10-17",
+    "time": "13",
+    "city": "Roma",
+    "address": "Piazza della Repubblica - Piazza del Popolo"
+  },
+  {
+    "source": "La Capitale News",
+    "article_url": "https://www.lacapitalenews.it/politica/proteste-italia-domenica-18-ottobre-2026/",
+    "title": "Proteste in Italia domenica 18 ottobre: presìdi e cortei",
+    "published_at": "2026-10-18T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-18",
+    "time": "11",
+    "city": "Bovalino",
+    "address": "Statale 106"
+  },
+  {
+    "source": "Salerno Today",
+    "article_url": "https://www.salernotoday.it/cronaca/protesta-camionisti-A30-A2-napoli-salerno-19-ottobre-2026.html",
+    "title": "Caro carburanti, nuova protesta dei camionisti: nuovi blocchi tra Napoli e l'Agro nocerino",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Napoli",
+    "address": "A30, A2"
+  },
+  {
+    "source": "Caserta News",
+    "article_url": "https://casertanews.it/cronaca/protesta-autostrada-autotrasportatori-casertano-19-ottobre-2026.html",
+    "title": "Autotrasportatori in protesta, caos in autostrada: 5 km di coda sull'A1",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Caserta",
+    "address": "A1, nodo A30 Caserta-Salerno"
+  },
+  {
+    "source": "Today.it",
+    "article_url": "https://www.today.it/economia/benzina-gasolio-rischio-supermercati-protesta-puglia-sicilia-calabria-19-ottobre-2026.html",
+    "title": "Benzina e scorte nei supermercati a rischio per la protesta di camionisti e agricoltori: cosa succede oggi in Puglia, Sicilia e Calabria",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Palermo",
+    "address": "Molo Santa Lucia"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://ansa.it/sito/notizie/cronaca/2026/10/19/protesta-degli-autotrasportatori-sulla1-chiuso-nodo-a30-caserta-salerno_ff9394fe-3211-452a-ac1e-41aef9da3466.html",
+    "title": "Protesta degli autotrasportatori, sull'A1 chiuso nodo A30 Caserta-Salerno",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Salerno",
+    "address": "A1, A30 Caserta-Salerno"
+  },
+  {
+    "source": "Mow Magazine",
+    "article_url": "https://mowmag.com/attualita/caos-italia-ma-che-cazzo-sta-succedendo-al-sud-supermercati-vuoti-e-proteste-degli-agricoltori-al-nord-gli-studenti-bloccano-le-grandi-citta-e-piantano-le-tende-davanti-a-montecitorio",
+    "title": "CAOS ITALIA: ma che cazzo sta succedendo? Al Sud supermercati vuoti e proteste degli agricoltori. Al Nord gli studenti bloccano le grandi città e piantano le tende davanti a Montecitorio",
+    "published_at": "2026-10-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta", "occupazione"],
+    "date": "2026-10-19",
+    "time": null,
+    "city": "Roma",
+    "address": "Montecitorio, piazza Bologna"
+  },
+  {
+    "source": "Il Post",
+    "article_url": "https://www.ilpost.it/2026/10/16/proteste-autotrasportatori-sud-italia/",
+    "title": "Proteste autotrasportatori Sud Italia",
+    "published_at": "2026-10-16T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio", "protesta"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": "Palermo",
+    "address": "Molo Santa Lucia"
+  }
+]

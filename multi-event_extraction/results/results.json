@@ -1,0 +1,138 @@
+{
+ "B0 one event per article (today)": {
+  "event_P": 0.6916666666666667,
+  "event_R": 0.4368421052631579,
+  "event_F1": 0.535483870967742,
+  "pin_F1": 0.5928571428571429,
+  "count_acc": 0.5555555555555556,
+  "route_macroF1": 0.35358215358215356,
+  "multi_F1": 0.0,
+  "event_F1_CI": [
+   0.45817322442092345,
+   0.6110627177700347
+  ],
+  "ms_per_article": 11.41,
+  "ideas": "first place + D3 date",
+  "note": "",
+  "on": "test"
+ },
+ "S1a rules: every candidate": {
+  "event_P": 0.4537037037037037,
+  "event_R": 0.7736842105263158,
+  "event_F1": 0.5719844357976654,
+  "pin_F1": 0.5608695652173913,
+  "count_acc": 0.34814814814814815,
+  "route_macroF1": 0.5430742097408764,
+  "multi_F1": 0.7032967032967034,
+  "event_F1_CI": [
+   0.49840909090909086,
+   0.6397325303245198
+  ],
+  "ms_per_article": 0.02,
+  "ideas": "upper bound of the generator's recall",
+  "note": "",
+  "on": "test"
+ },
+ "S1b rules: comune named + date": {
+  "event_P": 0.6206896551724138,
+  "event_R": 0.6631578947368421,
+  "event_F1": 0.6412213740458015,
+  "pin_F1": 0.6371681415929203,
+  "count_acc": 0.5111111111111111,
+  "route_macroF1": 0.6444276012247427,
+  "multi_F1": 0.75177304964539,
+  "event_F1_CI": [
+   0.558604137139772,
+   0.7114388757617212
+  ],
+  "ms_per_article": 0.0,
+  "ideas": "explicit comune, explicit or article date",
+  "note": "",
+  "on": "test"
+ },
+ "S4 embedding clustering (MiniLM)": {
+  "event_P": 0.6290322580645161,
+  "event_R": 0.4105263157894737,
+  "event_F1": 0.4968152866242038,
+  "pin_F1": 0.5492957746478874,
+  "count_acc": 0.4888888888888889,
+  "route_macroF1": 0.5275098314892923,
+  "multi_F1": 0.49523809523809526,
+  "event_F1_CI": [
+   0.4218607858673006,
+   0.5699930106587454
+  ],
+  "ms_per_article": 104.04,
+  "ideas": "agglomerative, distance 0.6",
+  "note": "",
+  "on": "test"
+ },
+ "S6 embedding clustering + place/date penalty": {
+  "event_P": 0.6,
+  "event_R": 0.45789473684210524,
+  "event_F1": 0.5194029850746268,
+  "pin_F1": 0.5704918032786885,
+  "count_acc": 0.4666666666666667,
+  "route_macroF1": 0.5885222253328356,
+  "multi_F1": 0.671875,
+  "event_F1_CI": [
+   0.4485252339572192,
+   0.5869501239787001
+  ],
+  "ms_per_article": 114.2,
+  "ideas": "distance 0.45, penalty 0.5",
+  "note": "",
+  "on": "test"
+ },
+ "L1 candidate filter (logistic regression)": {
+  "event_P": 0.7446808510638298,
+  "event_R": 0.5526315789473685,
+  "event_F1": 0.6344410876132931,
+  "pin_F1": 0.6353790613718412,
+  "count_acc": 0.6,
+  "route_macroF1": 0.46519683142074036,
+  "multi_F1": 0.3058823529411765,
+  "event_F1_CI": [
+   0.5639428160554921,
+   0.7182946702453987
+  ],
+  "ms_per_article": 2.46,
+  "ideas": "30 features, thr 0.55",
+  "note": "",
+  "on": "test"
+ },
+ "L1 candidate filter (LightGBM)": {
+  "event_P": 0.7093023255813954,
+  "event_R": 0.6421052631578947,
+  "event_F1": 0.6740331491712707,
+  "pin_F1": 0.6775244299674267,
+  "count_acc": 0.5925925925925926,
+  "route_macroF1": 0.5587780737233238,
+  "multi_F1": 0.5688073394495413,
+  "event_F1_CI": [
+   0.6133867276887872,
+   0.7387175063107579
+  ],
+  "ms_per_article": 3.9,
+  "ideas": "30 features, thr 0.35",
+  "note": "",
+  "on": "test"
+ },
+ "L2 router + candidate filter": {
+  "event_P": 0.7928571428571428,
+  "event_R": 0.5842105263157895,
+  "event_F1": 0.6727272727272726,
+  "pin_F1": 0.6785714285714286,
+  "count_acc": 0.5925925925925926,
+  "route_macroF1": 0.5431538598604693,
+  "multi_F1": 0.38202247191011235,
+  "event_F1_CI": [
+   0.6057878590685135,
+   0.7299754286572672
+  ],
+  "ms_per_article": 7.39,
+  "ideas": "LightGBM router + LR filter",
+  "note": "",
+  "on": "test"
+ }
+}

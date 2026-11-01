@@ -1,0 +1,110 @@
+[
+  {
+    "source": "Contropiano",
+    "article_url": "https://contropiano.org/news/lavoro-conflitto-news/2026/09/22/contro-il-carovita-mercoledi-23-manifestazione-sotto-il-ministero-delle-finanze-0198823",
+    "title": "Contro il carovita mercoledi 23 manifestazione sotto il Ministero delle Finanze",
+    "published_at": "2026-09-22",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-09-23",
+    "time": "16",
+    "city": "Roma",
+    "address": "Via XX Settembre, presso Ministero dell'Economia e Finanze"
+  },
+  {
+    "source": "CGIL Mantova",
+    "article_url": "https://www.cgil.mantova.it/presidio-contro-il-ddl-sicurezza-mercoledi-25-settembre-in-piazza-martiri-di-belfiore/",
+    "title": "Presidio contro il ddl sicurezza mercoledì 25 settembre in piazza Martiri di Belfiore",
+    "published_at": "2026-09-24",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-09-25",
+    "time": "18",
+    "city": "Mantova",
+    "address": "Piazza Martiri di Belfiore"
+  },
+  {
+    "source": "Torino Oggi",
+    "article_url": "https://www.torinoggi.it/2026/09/23/leggi-notizia/argomenti/cronaca-11/articolo/sicurezza-e-degrado-fratelli-ditalia-chiama-a-raccolta-san-donato-venerdi-corteo-allenvironment.html",
+    "title": "Sicurezza e degrado, Fratelli d'Italia chiama a raccolta San Donato: venerdì corteo nei pressi dell'Environment Park",
+    "published_at": "2026-09-23",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-09-25",
+    "time": "20",
+    "city": "Torino",
+    "address": "Via Livorno, davanti sede Ovs"
+  },
+  {
+    "source": "Contropiano",
+    "article_url": "https://contropiano.org/news/politica-news/2026/09/25/contro-il-governo-del-carovita-e-della-guerra-0198921",
+    "title": "Flash mob a Montecitorio contro il decreto scuola",
+    "published_at": "2026-09-25",
+    "is_relevant": true,
+    "event_types": ["flash_mob"],
+    "date": "2026-09-25",
+    "time": null,
+    "city": "Roma",
+    "address": "Montecitorio"
+  },
+  {
+    "source": "QuiBrescia",
+    "article_url": "https://www.quibrescia.it/iniziative/2026/09/16/palestina-corteo-a-brescia-sabato-26-settembre-unaltra-manifestazione/840055",
+    "title": "Palestina, corteo a Brescia: sabato 26 settembre un'altra manifestazione",
+    "published_at": "2026-09-16",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-09-26",
+    "time": "15",
+    "city": "Brescia",
+    "address": "Fermata metropolitana San Faustino"
+  },
+  {
+    "source": "Contropiano",
+    "article_url": "https://contropiano.org/regionali/toscana/2026/09/22/firenze-sabato-26-manifestazione-regionale-contro-la-guerra-0198833",
+    "title": "Firenze. Sabato 26 manifestazione regionale contro la guerra",
+    "published_at": "2026-09-22",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-09-26",
+    "time": "15",
+    "city": "Firenze",
+    "address": "Piazza Bambini di Beslan"
+  },
+  {
+    "source": "PresNews",
+    "article_url": "https://www.pressnews.info/archives/rc-auto-napoli-protesta-caro-benzina/",
+    "title": "RC Auto Napoli, cittadini in piazza contro il caro benzina: la protesta del 26 settembre",
+    "published_at": "2026-09-25",
+    "is_relevant": true,
+    "event_types": ["protesta"],
+    "date": "2026-09-26",
+    "time": "11",
+    "city": "Napoli",
+    "address": "Piazza del Carmine"
+  },
+  {
+    "source": "Radio Onda d'Urto",
+    "article_url": "https://www.radiondadurto.org/2026/09/24/milano-basta-sfratti-sgomberi-e-repressione-sabato-26-settembre-corteo-cittadino/",
+    "title": "Milano: \"Basta sfratti, sgomberi e repressione\". Sabato 26 settembre corteo cittadino",
+    "published_at": "2026-09-24",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-09-26",
+    "time": null,
+    "city": "Milano",
+    "address": null
+  },
+  {
+    "source": "Wallnews24",
+    "article_url": "https://www.wallnews24.it/ortona-il-network-giovani-m5s-abruzzo-contro-liniziativa-da-fiume-al-dissenso-non-e-cultura-ma-normalizzazione-del-neofascismo-il-26-settembre-manifestazione-anpi/",
+    "title": "Ortona: manifestazione ANPI il 26 settembre",
+    "published_at": "2026-09-24",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-09-26",
+    "time": null,
+    "city": "Ortona",
+    "address": null
+  }
+]

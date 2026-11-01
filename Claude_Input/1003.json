@@ -1,0 +1,110 @@
+[
+  {
+    "source": "Italia che cambia",
+    "article_url": "https://www.italiachecambia.org/news/3-ottobre-manifestazione-inceneritori-roma/",
+    "title": "Il 3 ottobre ci sarà una grande manifestazione contro gli inceneritori, a Roma",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-10-03",
+    "time": null,
+    "city": "Roma",
+    "address": "via Barberini, via del Tritone fino a Palazzo Chigi"
+  },
+  {
+    "source": "CGIL Toscana",
+    "article_url": "https://cgiltoscana.it/2026/09/12/via-maestra-il-17-ottobre-manifestazione-nazionale-a-roma-per-la-costituzione/",
+    "title": "Via Maestra, il 17 ottobre manifestazione nazionale a Roma per la Costituzione",
+    "published_at": "2026-09-12T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-10-17",
+    "time": "13",
+    "city": "Roma",
+    "address": "Piazza della Repubblica - Piazza del Popolo"
+  },
+  {
+    "source": "Pressing Web",
+    "article_url": "https://pressingweb.altervista.org/2026/09/noddl1004-fermate-il-ddl-antisemitismo-la-denuncia-e-la-protesta-contro-i-crimini-internazionali-non-si-censurano/",
+    "title": "#NODDL1004 - Protesta contro disegno di legge antisemitismo",
+    "published_at": "2026-09-30T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in"],
+    "date": "2026-10-02",
+    "time": "14",
+    "city": "Roma",
+    "address": "Piazza Montecitorio"
+  },
+  {
+    "source": "ANSA Marche",
+    "article_url": "https://www.ansa.it/marche/notizie/2026/10/02/alluvione-senigallia-il-3-ottobre-protesta-ambientalisti-contro-ponte-garibaldi_02dcc3cf-c351-42f8-af45-2de2250a8827.html",
+    "title": "Alluvione Senigallia, il 3 ottobre protesta ambientalisti contro ponte Garibaldi",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["protesta", "manifestazione"],
+    "date": "2026-10-03",
+    "time": "11",
+    "city": "Senigallia",
+    "address": "Pinetina di via Rossini"
+  },
+  {
+    "source": "Voce della Scuola",
+    "article_url": "https://www.vocedellascuola.it/basta-col-lamento-comincia-il-movimento-il-3-ottobre-docenti-e-ata-tornano-in-piazza-in-tutta-italia",
+    "title": "Basta col lamento, comincia il movimento: il 3 ottobre docenti e ATA tornano in piazza in tutta Italia",
+    "published_at": "2026-09-28T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob", "manifestazione"],
+    "date": "2026-10-03",
+    "time": "14",
+    "city": "Roma, Milano, Bologna, Torino, Napoli, Trento, Verona, Pisa, Cosenza",
+    "address": "Roma: Viale Trastevere/MIM; Milano: Piazza Duca d'Aosta; Bologna: Piazza Maggiore; Torino: Piazza Castello; Napoli: Piazza Municipio; Trento: Piazza del Duomo"
+  },
+  {
+    "source": "Napolike",
+    "article_url": "https://www.napolike.it/sit-in-tassisti-napoli-6-ottobre-2026",
+    "title": "Sit-in tassisti napoletani il 6 ottobre a Palazzo San Giacomo",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sit-in", "protesta"],
+    "date": "2026-10-06",
+    "time": null,
+    "city": "Napoli",
+    "address": "Piazza Municipio, Palazzo San Giacomo"
+  },
+  {
+    "source": "ANSA Calabria",
+    "article_url": "https://www.ansa.it/calabria/notizie/2026/10/01/protesta-autotrasportatori-lunedi-manifestazione-in-cittadella-regionale_ee5c6cf6-2311-4e81-8a48-b1dafbe22100.html",
+    "title": "Protesta autotrasportatori, lunedì manifestazione in Cittadella regionale",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-10-05",
+    "time": "07",
+    "city": "Catanzaro",
+    "address": "Cittadella Regionale"
+  },
+  {
+    "source": "ANSA Sardegna",
+    "article_url": "https://www.ansa.it/sardegna/notizie/2026/10/02/riparte-la-protesta-dei-pastori-sardi-verso-manifestazione-a-cagliari_150cf53a-9cab-4688-95ee-7e1956aa2941.html",
+    "title": "Riparte la protesta dei pastori sardi, verso manifestazione a Cagliari",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": null,
+    "time": null,
+    "city": "Cagliari",
+    "address": null
+  },
+  {
+    "source": "ANSA Calabria",
+    "article_url": "https://www.ansa.it/calabria/notizie/2026/10/02/promotori-proteste-in-calabria-contro-caro-vita-proseguiranno_d7ffe2f4-a605-4efe-835e-29453361ee1f.html",
+    "title": "Promotori, proteste in Calabria contro caro vita proseguiranno",
+    "published_at": "2026-10-02T00:00:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

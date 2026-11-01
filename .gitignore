@@ -1,0 +1,32 @@
+# --- models (too big for GitHub; re-train or share separately) ---
+model finetuning/runs/*/model/
+model finetuning/runs/*/model.safetensors
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoints/
+
+# --- caches (regenerable) ---
+cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- live databases and logs ---
+data/*.db
+data/*.log
+
+# --- downloaded article texts (newspaper copyright) ---
+multi-event_extraction/data/data.csv
+protest classifier/date extractor/data.csv
+geocoding/testset.csv
+synthetic data/protest_locations_synth_claude/*.jsonl
+
+# --- agents' large scratch files ---
+agent playground/**/_scratch/
+
+# --- system ---
+Thumbs.db
+desktop.ini
+~$*

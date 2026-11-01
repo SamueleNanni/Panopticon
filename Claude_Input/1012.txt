@@ -1,0 +1,110 @@
+[
+{
+"source": "ilfattoquotidiano.it",
+"article_url": "https://www.ilfattoquotidiano.it/2026/10/07/occupazioni-scolastiche-italia-proteste-francesi-notizie/8531059/",
+"title": "Gli studenti si mobilitano come in Francia: scuole occupate in tutta Italia",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Torino",
+"address": "Via Valperga Caluso 12, 10125 Torino - Liceo Regina Margherita"
+},
+{
+"source": "skuola.net",
+"article_url": "https://www.skuola.net/news/scuola/scuole-occupate-proteste-roma-torino-rischi-studenti.html",
+"title": "Scuole occupate ottobre 2026: dove sono e cosa rischiano gli studenti",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Torino",
+"address": "Via Giorgio Bidone 11, 10125 Torino - Istituto Carlo Ignazio Giulio"
+},
+{
+"source": "skuola.net",
+"article_url": "https://www.skuola.net/news/scuola/scuole-occupate-proteste-roma-torino-rischi-studenti.html",
+"title": "Scuole occupate ottobre 2026: dove sono e cosa rischiano gli studenti",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Torino",
+"address": "Via Braccini Paolo 11, Torino - Sella Aalto Lagrange"
+},
+{
+"source": "ilfattoquotidiano.it",
+"article_url": "https://www.ilfattoquotidiano.it/2026/10/07/occupazioni-scolastiche-italia-proteste-francesi-notizie/8531059/",
+"title": "Gli studenti si mobilitano come in Francia: scuole occupate in tutta Italia",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Roma",
+"address": "Via delle Carine - Liceo Cavour"
+},
+{
+"source": "ilfaroonline.it",
+"article_url": "https://www.ilfaroonline.it/2026/10/07/roma-dal-cavour-al-lattanzio-gli-studenti-occupano-le-scuole-fare-come-in-francia/652640",
+"title": "Roma, dal Cavour al Lattanzio, gli studenti occupano le scuole: \"Faremo come in Francia\"",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Roma",
+"address": "Via Teano 223, Roma - Di Vittorio-Lattanzio"
+},
+{
+"source": "ilfaroonline.it",
+"article_url": "https://www.ilfaroonline.it/2026/10/07/roma-dal-cavour-al-lattanzio-gli-studenti-occupano-le-scuole-fare-come-in-francia/652640",
+"title": "Roma, dal Cavour al Lattanzio, gli studenti occupano le scuole: \"Faremo come in Francia\"",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Roma",
+"address": "Via Torre Annunziata 15, Roma - Tullio Levi-Civita"
+},
+{
+"source": "skuola.net",
+"article_url": "https://www.skuola.net/news/scuola/scuole-occupate-proteste-roma-torino-rischi-studenti.html",
+"title": "Scuole occupate ottobre 2026: dove sono e cosa rischiano gli studenti",
+"published_at": "2026-10-07T00:00:00Z",
+"is_relevant": true,
+"event_types": ["occupazione"],
+"date": null,
+"time": null,
+"city": "Napoli",
+"address": "Via Alessandro Manzoni 53, 80123 Napoli - Liceo Tito Lucrezio Caro"
+},
+{
+"source": "cgiltoscana.it",
+"article_url": "https://cgiltoscana.it/2026/09/25/la-protesta-non-e-reato-il-14-ottobre-sciopero-generale-regionale-e-manifestazione-a-massa/",
+"title": "\"La protesta non è reato\": il 14 ottobre sciopero generale regionale e corteo a Massa",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-10-14",
+"time": "09",
+"city": "Massa",
+"address": "Piazza Garibaldi - Piazza Aranci"
+},
+{
+"source": "cgil.it",
+"article_url": "https://www.cgil.it/ufficio-stampa/via-maestra-il-17-ottobre-manifestazione-nazionale-a-roma-pe2t974j",
+"title": "Via Maestra, il 17 ottobre 2026 la manifestazione nazionale a Roma",
+"published_at": "2026-10-08T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione", "corteo"],
+"date": "2026-10-17",
+"time": "13",
+"city": "Roma",
+"address": "Piazza della Repubblica - Piazza del Popolo"
+}
+]

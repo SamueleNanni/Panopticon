@@ -1,0 +1,98 @@
+[
+{
+"source": "GoldTV",
+"article_url": "https://goldtv.it/roma/libere-di-vivere-libere-di-scegliere-il-26-settembre-la-manifestazione",
+"title": "\"Libere di Vivere. Libere di Scegliere\", il 26 settembre la manifestazione",
+"published_at": "2026-09-19T08:53:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-09-26",
+"time": "15",
+"city": "Roma",
+"address": "Largo Gaetana Agnesi"
+},
+{
+"source": "FP CGIL Lombardia",
+"article_url": "https://fpcgil.lombardia.it/2026/09/18/precari-pnrr-giustizia-presidio-regionale-milano-fp-cgil-lombardia/",
+"title": "Precari PNRR Giustizia: presidio regionale il 21 settembre, davanti al Tribunale di Milano",
+"published_at": "2026-09-18T00:00:00Z",
+"is_relevant": true,
+"event_types": ["presidio"],
+"date": "2026-09-21",
+"time": "10",
+"city": "Milano",
+"address": "Tribunale di Milano, Palazzo di Giustizia"
+},
+{
+"source": "Palermomania.it",
+"article_url": "https://www.palermomania.it/news/attualita/pnrr-giustizia-precari-in-piazza-davanti-al-tribunale-di-palermo-fp-cgil-stabilizzateli-tutti-138399.html",
+"title": "Pnrr Giustizia, precari in piazza davanti al Tribunale di Palermo. Fp Cgil: ''Stabilizzateli tutti''",
+"published_at": "2026-09-18T11:35:00Z",
+"is_relevant": true,
+"event_types": ["sit-in", "presidio"],
+"date": "2026-09-21",
+"time": "09",
+"city": "Palermo",
+"address": "Tribunale di Palermo, Palazzo di Giustizia"
+},
+{
+"source": "VoceDelPopolo",
+"article_url": "https://www.vocedelpopolo.org/2026/09/19/precari-giustizia-taranto-presidio-tribunale/",
+"title": "Taranto, conto alla rovescia per i precari della Giustizia: lunedì protesta davanti al Tribunale",
+"published_at": "2026-09-19T08:23:00Z",
+"is_relevant": true,
+"event_types": ["sit-in", "presidio"],
+"date": "2026-09-21",
+"time": "10",
+"city": "Taranto",
+"address": "Tribunale di Taranto"
+},
+{
+"source": "AmeVe",
+"article_url": "https://ameve.eu/precari-della-giustizia-a-cagliari-in-piazza-il-rischio-licenziamenti/",
+"title": "Precari della Giustizia a Cagliari in piazza: il rischio licenziamenti",
+"published_at": "2026-09-20T15:29:00Z",
+"is_relevant": true,
+"event_types": ["presidio"],
+"date": "2026-09-21",
+"time": "12",
+"city": "Cagliari",
+"address": "Spiazzale davanti al Tribunale di Cagliari"
+},
+{
+"source": "GoNews",
+"article_url": "https://www.gonews.it/2026/09/19/firenze-flash-mob-fp-cgil-contro-precariato-ministero/",
+"title": "Firenze, flash mob Fp Cgil contro il precariato al Ministero della Giustizia",
+"published_at": "2026-09-19T20:21:00Z",
+"is_relevant": true,
+"event_types": ["flash_mob"],
+"date": "2026-09-21",
+"time": "10",
+"city": "Firenze",
+"address": "Viale Guidoni 61, Palazzo di Giustizia"
+},
+{
+"source": "Roma Mobilità",
+"article_url": "https://romamobilita.it/infomobilita/lunedi-21-settembre-manifestazione-in-via-panisperna/",
+"title": "Lunedì 21 settembre, manifestazione in via Panisperna",
+"published_at": "2026-09-18T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-09-21",
+"time": "17",
+"city": "Roma",
+"address": "via Panisperna a piazza dell'Esquilino"
+},
+{
+"source": "Il Lametino",
+"article_url": "https://www.lametino.it/ultimora/tis-calabria-il-22-settembre-mobilitazione-a-lamezia-le-modifiche-alla-circolazione.html",
+"title": "TIS Calabria, il 22 settembre mobilitazione a Lamezia: le modifiche alla circolazione",
+"published_at": "2026-09-20T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione", "protesta"],
+"date": "2026-09-22",
+"time": "10",
+"city": "Lamezia Terme",
+"address": "Antico Trenino FS 430, via Calleri"
+}
+]

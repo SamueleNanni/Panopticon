@@ -1,0 +1,110 @@
+[
+  {
+    "source": "Areastampa USB (Unione Sindacale di Base)",
+    "article_url": "https://areastampa.usb.it/leggi-notizia/avete-la-faccia-come-il-bollo-manifestazione-a-roma-il-23-settembre-ore-1630-presso-il-ministero-delle-finanze-1010.html",
+    "title": "Avete la faccia come il Bollo! Manifestazione a Roma il 23 settembre ore 16:30 presso il Ministero delle Finanze",
+    "published_at": "2026-09-22",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "protesta"],
+    "date": "2026-09-23",
+    "time": "16",
+    "city": "Roma",
+    "address": "Via XX Settembre, Ministero dell'Economia e Finanze"
+  },
+  {
+    "source": "Il Telegrafo Livorno",
+    "article_url": "https://www.iltelegrafolivorno.it/cronaca/letame-davanti-al-deposito-eni-e-distributori-di-carburanti-bloccati-caro-benzina-a-livorno-esplode-la-protesta-a474074a",
+    "title": "Letame davanti al deposito Eni e distributori di carburanti bloccati. Caro benzina, a Livorno esplode la protesta",
+    "published_at": "2026-09-23",
+    "is_relevant": true,
+    "event_types": ["protesta"],
+    "date": "2026-09-23",
+    "time": null,
+    "city": "Livorno",
+    "address": "Deposito Eni carico e scarico carburanti, Stagno"
+  },
+  {
+    "source": "Areastampa USB Lombardia",
+    "article_url": "https://areastampa.usb.it/leggi-notizia/23-settembre-contro-il-carovita-a-milano-presidio-usb-sotto-la-sede-a2a-1459.html",
+    "title": "23 settembre contro il carovita: a Milano presidio USB sotto la sede A2A",
+    "published_at": "2026-09-22",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-09-23",
+    "time": "18",
+    "city": "Milano",
+    "address": "Piazza Trento, sede A2A"
+  },
+  {
+    "source": "QDS.it",
+    "article_url": "https://qds.it/prezzi-carburante-inarrivabili-protesta-cittadini-palermo-sicilia/",
+    "title": "Prezzi del carburante 'inarrivabili' e cittadini al collasso, Sicilia in ginocchio: Palermo scende in piazza",
+    "published_at": "2026-09-23",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-09-23",
+    "time": null,
+    "city": "Palermo",
+    "address": "Palazzo d'Orleans, sede Regione Siciliana"
+  },
+  {
+    "source": "Brescia Anticapitalista",
+    "article_url": "https://bresciaanticapitalista.com/2026/09/15/brescia-in-piazza-contro-guerra-genocidio-carovita/",
+    "title": "Mercoledì 23 settembre Flash Mob di Brescia Anticapitalista contro gli speculatori del petrolio",
+    "published_at": "2026-09-15",
+    "is_relevant": true,
+    "event_types": ["flash_mob"],
+    "date": "2026-09-23",
+    "time": null,
+    "city": "Brescia",
+    "address": null
+  },
+  {
+    "source": "Virgilio.it",
+    "article_url": "https://www.virgilio.it/motori/info-utili/scioperi/sciopero-trasporti-22-settembre-2026/348626/",
+    "title": "Sciopero dei trasporti 22 settembre 2026: città, orario inizio e fine",
+    "published_at": "2026-09-21",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-22",
+    "time": "06",
+    "city": "Umbria",
+    "address": null
+  },
+  {
+    "source": "Affari Italiani",
+    "article_url": "https://www.affaritaliani.it/cronache/scioperi-dal-21-al-27-settembre-treni-e-bus-a-rischio-calendario-citta-e-orari.html",
+    "title": "Sciopero trasporto pubblico locale Marche 23 settembre 2026",
+    "published_at": "2026-09-21",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-23",
+    "time": "08",
+    "city": "Ancona",
+    "address": null
+  },
+  {
+    "source": "Conerobus S.p.A.",
+    "article_url": "https://www.conerobus.it/sciopero-23-settembre-2026/",
+    "title": "Sciopero regionale di 24 ore – 23 settembre 2026",
+    "published_at": "2026-09-20",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-23",
+    "time": "08",
+    "city": "Ancona",
+    "address": null
+  },
+  {
+    "source": "Affari Italiani",
+    "article_url": "https://www.affaritaliani.it/cronache/scioperi-dal-21-al-27-settembre-treni-e-bus-a-rischio-calendario-citta-e-orari.html",
+    "title": "Sciopero Vigili del Fuoco 24 settembre 2026",
+    "published_at": "2026-09-21",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-24",
+    "time": "09",
+    "city": "Livorno",
+    "address": null
+  }
+]

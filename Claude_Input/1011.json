@@ -1,0 +1,62 @@
+[
+  {
+    "source": "MondoMobileWeb",
+    "article_url": "https://www.mondomobileweb.it/327841-windtre-sciopero-nazionale-12-ottobre-2026-presidio-anche-alla-sede-centrale/",
+    "title": "WINDTRE, sciopero nazionale 12 Ottobre 2026: presidio anche alla sede centrale",
+    "published_at": "2026-10-09T15:16:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-10-12",
+    "time": "09",
+    "city": "Milano",
+    "address": "via Monte Rosa 91"
+  },
+  {
+    "source": "PalermoMania",
+    "article_url": "https://www.palermomania.it/news/lavoro/windtre-sciopero-nazionale-il-12-ottobre-a-palermo-sit-in-di-600-lavoratori-contro-lo-stallo-del-contratto-integrativo-138708.html",
+    "title": "WindTre, sciopero nazionale il 12 ottobre: a Palermo sit-in di 600 lavoratori contro lo stallo del contratto integrativo",
+    "published_at": "2026-10-09T10:47:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-10-12",
+    "time": "09",
+    "city": "Palermo",
+    "address": "via Ugo La Malfa 86"
+  },
+  {
+    "source": "La Voce Apuana",
+    "article_url": "https://www.voceapuana.com/2026/10/09/sciopero-generale-in-toscana-e-corteo-a-massa-il-14-ottobre-landini-e-la-cgil-in-piazza-la-protesta-non-e-reato/111504",
+    "title": "Sciopero generale in Toscana e corteo a Massa il 14 ottobre, Landini e la Cgil in piazza: «La protesta non è reato»",
+    "published_at": "2026-10-09T09:13:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "sciopero"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "piazza Garibaldi"
+  },
+  {
+    "source": "ANSA Campania",
+    "article_url": "https://www.ansa.it/campania/notizie/2026/10/09/ricci-il-17-ottobre-a-roma-contro-la-precarieta-e-per-la-democrazia-nel-mezzogiorno_f65b5d56-b407-426a-99db-284dbe6bbe8c.html",
+    "title": "Ricci, 'il 17 ottobre a Roma contro la precarietà e per la democrazia nel Mezzogiorno'",
+    "published_at": "2026-10-09T12:33:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-10-17",
+    "time": "13",
+    "city": "Roma",
+    "address": "piazza della Repubblica"
+  },
+  {
+    "source": "ReportSardegna24",
+    "article_url": "https://www.reportsardegna24.it/stop-alla-censura-delle-notizie-in-liguria-il-19-ottobre-presidio-di-assostampa-e-ordine-a-genova/",
+    "title": "'Stop alla censura delle notizie in Liguria', il 19 ottobre presidio di Assostampa e Ordine a Genova",
+    "published_at": "2026-10-09T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-19",
+    "time": "10",
+    "city": "Genova",
+    "address": "Prefettura di Genova"
+  }
+]

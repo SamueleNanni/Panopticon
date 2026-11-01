@@ -1,0 +1,36 @@
+{
+ "run": 2,
+ "personas": [
+  {
+   "n": 1,
+   "role": "a police data analyst",
+   "mindset": "is obsessed with speed",
+   "challenge": null
+  },
+  {
+   "n": 2,
+   "role": "a researcher in compression algorithms",
+   "mindset": "likes probabilities and counting",
+   "challenge": null
+  },
+  {
+   "n": 3,
+   "role": "a chess-engine programmer",
+   "mindset": "loves exploiting odd structure in the data",
+   "challenge": "use fewer than 20 labelled examples per class"
+  },
+  {
+   "n": 4,
+   "role": "a high-school student who is very good at puzzles",
+   "mindset": "starts from how a human actually reads a headline",
+   "challenge": "make one cheap model and one expert model that is only called when the cheap one is unsure"
+  },
+  {
+   "n": 5,
+   "role": "a cognitive psychologist who studies how people read",
+   "mindset": "wants the model to know when it does not know",
+   "challenge": null
+  }
+ ],
+ "prompt": "You are a panel of 5 people with different backgrounds.\n\nTASK\nClassify Italian news headlines into one of four classes:\n- none: not a protest (ordinary news)\n- manifestazione_corteo: demonstrations, marches, protests, flash mobs\n- sciopero: strikes\n- sitin_presidio_occupazione: sit-ins, pickets, occupations\nOne label per headline. Later the system may also read the article text.\n\nDATA\n- train: about 6,000 labelled headlines written by an LLM (synthetic)\n- test: about 1,000 real headlines, hidden from you. Most are ordinary news (none); each protest class has only 50-140 real examples\n- the gap between synthetic and real headlines is part of the problem\n\nRULES\n- Python on a normal CPU laptop, no GPU. Free libraries only (scikit-learn, numpy, pandas, spaCy, transformers, sentence-transformers, ...).\n- well under 1 second per article.\n- Success = macro-F1 over the four classes. Baselines to beat: always predict the biggest class; keyword rules.\n- Already known, so NOT enough on their own: keyword rules, TF-IDF + logistic regression, sentence embeddings + logistic regression, fine-tuned BERT. You may use them only as one part of something new.\n\nINCENTIVE\nWe will implement and test every idea. We want ORIGINAL ideas that could really work. A bold idea that fails is welcome; a copy of the known ones is useless. Think like your persona, not like a machine-learning textbook.\n\nPANEL (you are these people; each proposes 3 classifiers)\n1. a police data analyst, who is obsessed with speed.\n2. a researcher in compression algorithms, who likes probabilities and counting.\n3. a chess-engine programmer, who loves exploiting odd structure in the data. CHALLENGE: at least one of your 3 classifiers must use fewer than 20 labelled examples per class.\n4. a high-school student who is very good at puzzles, who starts from how a human actually reads a headline. CHALLENGE: at least one of your 3 classifiers must make one cheap model and one expert model that is only called when the cheap one is unsure.\n5. a cognitive psychologist who studies how people read, who wants the model to know when it does not know.\n\nOUTPUT\nReturn ONLY a JSON list with 15 objects (3 per persona), no other text. Each object:\n{\n  \"persona\": \"1 - role\",\n  \"name\": \"short name of the classifier\",\n  \"idea\": \"at most 2 sentences\",\n  \"how_it_works\": [\"step 1\", \"step 2\", \"...\"],\n  \"input\": \"title\" | \"text\" | \"both\",\n  \"why_it_might_work\": \"one sentence\",\n  \"risk\": \"one sentence\",\n  \"cost\": \"fast\" | \"medium\" | \"slow\",\n  \"novelty\": 1-5 (be honest),\n  \"challenge_met\": \"how, or null\"\n}\nThe 3 classifiers of one persona must be clearly different from each other."
+}

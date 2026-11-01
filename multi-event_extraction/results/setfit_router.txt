@@ -1,0 +1,7 @@
+SetFit router (none / single / multi), run separately because it is slow on CPU
+paraphrase-multilingual-MiniLM-L12-v2, 1 epoch, 4 pair iterations, max_length 128, title + first 400 chars,
+2-fold CV on DEV, seed 0.  (A first run with 8 iterations / 700 chars did not finish one fold in 18 minutes.)
+
+macro-F1 0.567   multi F1 0.709   predict 36 ms/article   training ~460 s per fold on CPU
+
+For comparison (same task): document features + LightGBM, TEST: macro-F1 0.685, multi F1 0.746, trains in <1 s.

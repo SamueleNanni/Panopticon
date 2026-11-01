@@ -1,0 +1,36 @@
+{
+ "run": 1,
+ "personas": [
+  {
+   "n": 1,
+   "role": "a computational linguist",
+   "mindset": "likes probabilities and counting",
+   "challenge": null
+  },
+  {
+   "n": 2,
+   "role": "a game designer",
+   "mindset": "thinks everything is a similarity search",
+   "challenge": "use the grammar or structure of Italian (verbs, tense, word order)"
+  },
+  {
+   "n": 3,
+   "role": "an embedded-systems engineer with almost no memory",
+   "mindset": "loves simple rules that can be explained to anyone",
+   "challenge": null
+  },
+  {
+   "n": 4,
+   "role": "a data journalist",
+   "mindset": "believes in combining many weak signals",
+   "challenge": null
+  },
+  {
+   "n": 5,
+   "role": "a high-school student who is very good at puzzles",
+   "mindset": "starts from how a human actually reads a headline",
+   "challenge": "close the gap between synthetic training headlines and real test headlines"
+  }
+ ],
+ "prompt": "You are a panel of 5 people with different backgrounds.\n\nTASK\nClassify Italian news headlines into one of four classes:\n- none: not a protest (ordinary news)\n- manifestazione_corteo: demonstrations, marches, protests, flash mobs\n- sciopero: strikes\n- sitin_presidio_occupazione: sit-ins, pickets, occupations\nOne label per headline. Later the system may also read the article text.\n\nDATA\n- train: about 6,000 labelled headlines written by an LLM (synthetic)\n- test: about 1,000 real headlines, hidden from you. Most are ordinary news (none); each protest class has only 50-140 real examples\n- the gap between synthetic and real headlines is part of the problem\n\nRULES\n- Python on a normal CPU laptop, no GPU. Free libraries only (scikit-learn, numpy, pandas, spaCy, transformers, sentence-transformers, ...).\n- well under 1 second per article.\n- Success = macro-F1 over the four classes. Baselines to beat: always predict the biggest class; keyword rules.\n- Already known, so NOT enough on their own: keyword rules, TF-IDF + logistic regression, sentence embeddings + logistic regression, fine-tuned BERT. You may use them only as one part of something new.\n\nINCENTIVE\nWe will implement and test every idea. We want ORIGINAL ideas that could really work. A bold idea that fails is welcome; a copy of the known ones is useless. Think like your persona, not like a machine-learning textbook.\n\nPANEL (you are these people; each proposes 3 classifiers)\n1. a computational linguist, who likes probabilities and counting.\n2. a game designer, who thinks everything is a similarity search. CHALLENGE: at least one of your 3 classifiers must use the grammar or structure of Italian (verbs, tense, word order).\n3. an embedded-systems engineer with almost no memory, who loves simple rules that can be explained to anyone.\n4. a data journalist, who believes in combining many weak signals.\n5. a high-school student who is very good at puzzles, who starts from how a human actually reads a headline. CHALLENGE: at least one of your 3 classifiers must close the gap between synthetic training headlines and real test headlines.\n\nOUTPUT\nReturn ONLY a JSON list with 15 objects (3 per persona), no other text. Each object:\n{\n  \"persona\": \"1 - role\",\n  \"name\": \"short name of the classifier\",\n  \"idea\": \"at most 2 sentences\",\n  \"how_it_works\": [\"step 1\", \"step 2\", \"...\"],\n  \"input\": \"title\" | \"text\" | \"both\",\n  \"why_it_might_work\": \"one sentence\",\n  \"risk\": \"one sentence\",\n  \"cost\": \"fast\" | \"medium\" | \"slow\",\n  \"novelty\": 1-5 (be honest),\n  \"challenge_met\": \"how, or null\"\n}\nThe 3 classifiers of one persona must be clearly different from each other."
+}

@@ -1,0 +1,172 @@
+{
+ "G1 exact comune name": {
+  "name": "G1 exact comune name",
+  "ideas": "offline",
+  "note": "",
+  "ci": [
+   0.952,
+   0.974
+  ],
+  "ms": 0.004,
+  "acc": 0.9626,
+  "n": 1095.0,
+  "wrong_point": 0.0055,
+  "missed": 0.032,
+  "acc_cand": 0.8934,
+  "acc_seed": 0.9917,
+  "acc_synth": 1.0
+ },
+ "G2 any record, max population": {
+  "name": "G2 any record, max population",
+  "ideas": "offline",
+  "note": "",
+  "ci": [
+   0.537,
+   0.598
+  ],
+  "ms": 0.003,
+  "acc": 0.5671,
+  "n": 1095.0,
+  "wrong_point": 0.4256,
+  "missed": 0.0073,
+  "acc_cand": 0.6052,
+  "acc_seed": 0.4906,
+  "acc_synth": 0.6554
+ },
+ "G3 ladder": {
+  "name": "G3 ladder",
+  "ideas": "offline",
+  "note": "",
+  "ci": [
+   0.941,
+   0.965
+  ],
+  "ms": 0.011,
+  "acc": 0.9534,
+  "n": 1095.0,
+  "wrong_point": 0.0384,
+  "missed": 0.0082,
+  "acc_cand": 0.8703,
+  "acc_seed": 0.9958,
+  "acc_synth": 0.985
+ },
+ "G4 ladder + hamlet guard": {
+  "name": "G4 ladder + hamlet guard",
+  "ideas": "offline + context",
+  "note": "",
+  "ci": [
+   0.966,
+   0.984
+  ],
+  "ms": 0.586,
+  "acc": 0.9744,
+  "n": 1095.0,
+  "wrong_point": 0.0128,
+  "missed": 0.0128,
+  "acc_cand": 0.928,
+  "acc_seed": 0.9958,
+  "acc_synth": 0.9963
+ },
+ "G5 G4 + context homonyms + prefix": {
+  "name": "G5 G4 + context homonyms + prefix",
+  "ideas": "offline + context",
+  "note": "",
+  "ci": [
+   0.966,
+   0.984
+  ],
+  "ms": 0.606,
+  "acc": 0.9744,
+  "n": 1095.0,
+  "wrong_point": 0.0128,
+  "missed": 0.0128,
+  "acc_cand": 0.928,
+  "acc_seed": 0.9958,
+  "acc_synth": 0.9963
+ },
+ "G6 G5 + foreign guard": {
+  "name": "G6 G5 + foreign guard",
+  "ideas": "offline + context",
+  "note": "",
+  "ci": [
+   0.972,
+   0.987
+  ],
+  "ms": 0.746,
+  "acc": 0.9799,
+  "n": 1095.0,
+  "wrong_point": 0.0073,
+  "missed": 0.0128,
+  "acc_cand": 0.9452,
+  "acc_seed": 0.9958,
+  "acc_synth": 0.9963
+ },
+ "N0 Nominatim 'name, Italia' (V2)": {
+  "name": "N0 Nominatim 'name, Italia' (V2)",
+  "ideas": "V2 method",
+  "note": "online, cached; ~1 s/name uncached",
+  "ci": [
+   0.556,
+   0.616
+  ],
+  "ms": 598.445,
+  "acc": 0.5863,
+  "n": 1095.0,
+  "wrong_point": 0.1607,
+  "missed": 0.253,
+  "acc_cand": 0.4063,
+  "acc_seed": 0.7734,
+  "acc_synth": 0.4831
+ },
+ "N1 Nominatim, Italy only": {
+  "name": "N1 Nominatim, Italy only",
+  "ideas": "online",
+  "note": "online, cached; ~1 s/name uncached",
+  "ci": [
+   0.301,
+   0.36
+  ],
+  "ms": 1086.365,
+  "acc": 0.3306,
+  "n": 1095.0,
+  "wrong_point": 0.1288,
+  "missed": 0.5406,
+  "acc_cand": 0.3804,
+  "acc_seed": 0.2931,
+  "acc_synth": 0.3333
+ },
+ "H1 G6 + Nominatim fallback": {
+  "name": "H1 G6 + Nominatim fallback",
+  "ideas": "hybrid",
+  "note": "online for unresolved names",
+  "ci": [
+   0.927,
+   0.953
+  ],
+  "ms": 161.483,
+  "acc": 0.9406,
+  "n": 1095.0,
+  "wrong_point": 0.0521,
+  "missed": 0.0073,
+  "acc_cand": 0.8732,
+  "acc_seed": 0.9771,
+  "acc_synth": 0.9625
+ },
+ "H2 G6 + verified Nominatim fallback": {
+  "name": "H2 G6 + verified Nominatim fallback",
+  "ideas": "hybrid",
+  "note": "online for unresolved names",
+  "ci": [
+   0.973,
+   0.987
+  ],
+  "ms": 167.942,
+  "acc": 0.9799,
+  "n": 1095.0,
+  "wrong_point": 0.011,
+  "missed": 0.0091,
+  "acc_cand": 0.9539,
+  "acc_seed": 0.9938,
+  "acc_synth": 0.9888
+ }
+}

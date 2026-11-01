@@ -1,0 +1,98 @@
+[
+{
+"source": "AmeVe Blog",
+"article_url": "https://ameve.eu/sanzioni-usa-corteo-a-firenze-e-roma-deviazioni-bus-e-traffico/",
+"title": "Corteo contro le sanzioni OFAC degli Stati Uniti",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo"],
+"date": "2026-09-25",
+"time": "17",
+"city": "Firenze",
+"address": "Consolato americano, Lungarno Vespucci"
+},
+{
+"source": "Roma Servizi per la Mobilità - Luceverde",
+"article_url": "https://roma.luceverde.it/articles/piattaforma-3eb6afc7-8522-481d-b18b-75b07f5ca0f3-3699408",
+"title": "Corteo da piazza della Repubblica a via dei Fori Imperiali (Deaf Pride)",
+"published_at": "2026-09-26T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-26",
+"time": "14",
+"city": "Roma",
+"address": "Piazza della Repubblica"
+},
+{
+"source": "Roma Servizi per la Mobilità",
+"article_url": "https://romamobilita.it/infomobilita/domani-corteo-da-terrazza-del-pincio-per-le-strade-del-flaminio/",
+"title": "Corteo da Ponte Milvio verso Terrazza del Pincio e Piazza del Popolo",
+"published_at": "2026-09-26T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo"],
+"date": "2026-09-26",
+"time": "09",
+"city": "Roma",
+"address": "Ponte Milvio"
+},
+{
+"source": "QuiBrescia",
+"article_url": "https://www.quibrescia.it/protesta/2026/09/25/palestina-sabato-corteo-a-brescia-partenza-dalla-metro-san-faustino/841615/",
+"title": "Corteo per la Palestina - Sabato 26 settembre",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-26",
+"time": "15",
+"city": "Brescia",
+"address": "Stazione metropolitana San Faustino"
+},
+{
+"source": "Radio Blackout",
+"article_url": "https://radioblackout.org/2026/09/basta-sfratti-e-sgomberi-sul-corteo-di-sabato-26-settembre-a-milano",
+"title": "Basta sfratti, sgomberi e repressione - Corteo cittadino",
+"published_at": "2026-09-24T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-26",
+"time": null,
+"city": "Milano",
+"address": null
+},
+{
+"source": "Partito dei CARC",
+"article_url": "https://www.carc.it/2026/09/22/firenze-corteo-regionale-26-settembre-frenare-lescalation-bellica/",
+"title": "Corteo regionale - Contro la distruzione del territorio, il sionismo e la guerra",
+"published_at": "2026-09-22T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-26",
+"time": "15",
+"city": "Firenze",
+"address": "Piazza Bambini e Bambine di Beslan"
+},
+{
+"source": "Castelli Notizie",
+"article_url": "https://www.castellinotizie.it/2026/09/26/albano-sabato-26-settembre-il-giorno-del-corteo-contro-linceneritore-di-santa-palomba-i-castelli-romani-tornano-in-piazza/",
+"title": "Corteo contro l'Inceneritore di Santa Palomba",
+"published_at": "2026-09-26T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo", "manifestazione"],
+"date": "2026-09-26",
+"time": "16",
+"city": "Albano Laziale",
+"address": "Piazza Mazzini"
+},
+{
+"source": "ANSA Liguria",
+"article_url": "https://www.ansa.it/liguria/notizie/2026/09/25/tensione-tra-anarchici-e-polizia-dopo-corteo-per-la-sicurezza-a-genova_6c018d65-d11d-4fea-a3d3-eaf31faca40e.html",
+"title": "Corteo per la sicurezza urbana - Comitato Angeli del Centro Storico",
+"published_at": "2026-09-25T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo"],
+"date": "2026-09-25",
+"time": null,
+"city": "Genova",
+"address": "Stazione Marittima"
+}
+]

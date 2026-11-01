@@ -1,0 +1,74 @@
+[
+  {
+    "source": "La Capitale",
+    "article_url": "https://www.lacapitale.it/articolo/flash-mob-piazza-capranica-liste-bloccate-preferenze-8-settembre",
+    "title": "Flash mob a Roma: ORA!, Radicali italiani protestano per le liste bloccate",
+    "published_at": "2026-09-08T18:30:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob", "protesta"],
+    "date": "2026-09-08",
+    "time": "18",
+    "city": "Roma",
+    "address": "Piazza Capranica"
+  },
+  {
+    "source": "ANSA Marche",
+    "article_url": "https://www.ansa.it/marche/notizie/2026/08/28/sindacati-proclamano-sciopero-alla-beko-di-fabriano-l8-settembre_21becb8b-0a27-405a-9ccf-8befdeeb900c.html",
+    "title": "Sindacati proclamano sciopero alla Beko di Fabriano l'8 settembre",
+    "published_at": "2026-09-08T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-09-08",
+    "time": null,
+    "city": "Fabriano",
+    "address": "Melano"
+  },
+  {
+    "source": "Abitare a Roma",
+    "article_url": "https://abitarearoma.it/spin-time-gli-attivisti-annunciano-una-manifestazione-nazionale-per-il-19-settembre/",
+    "title": "Spin Time: gli attivisti annunciano una manifestazione nazionale per il 19 settembre",
+    "published_at": "2026-09-19T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "occupazione"],
+    "date": "2026-09-19",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  },
+  {
+    "source": "Torino Today",
+    "article_url": "https://www.torinotoday.it/attualita/sciopero-clima-27-settembre-trasporti-Gtt.html",
+    "title": "Sciopero sul clima a Torino il 27 settembre: corteo Fridays for Future",
+    "published_at": "2026-09-27T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-09-27",
+    "time": null,
+    "city": "Torino",
+    "address": null
+  },
+  {
+    "source": "Roma Today",
+    "article_url": "https://www.romatoday.it/politica/aborto-manifestazione-esquilino-28-settembre.html",
+    "title": "Diritto all'aborto, il 28 settembre manifestazione a Roma",
+    "published_at": "2026-09-28T17:30:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione", "protesta"],
+    "date": "2026-09-28",
+    "time": "17",
+    "city": "Roma",
+    "address": "Piazza Santi Apostoli"
+  },
+  {
+    "source": "COSPE ETS",
+    "article_url": "https://www.cospe.org/news/68094/per-laborto-libero-e-sicuro-il-28-settembre-scendiamo-in-piazza-cospe-con-non-una-di-meno/",
+    "title": "Per l'aborto libero e sicuro, il 28 settembre scendiamo in piazza - Non Una Di Meno",
+    "published_at": "2026-09-28T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione", "protesta"],
+    "date": "2026-09-28",
+    "time": null,
+    "city": "Milano",
+    "address": null
+  }
+]

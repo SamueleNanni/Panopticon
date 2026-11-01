@@ -1,0 +1,38 @@
+[
+  {
+    "source": "CGIL Toscana",
+    "article_url": "https://cgiltoscana.it/2026/09/25/la-protesta-non-e-reato-il-14-ottobre-sciopero-generale-regionale-e-manifestazione-a-massa/",
+    "title": "\"La protesta non è reato\": il 14 ottobre sciopero generale regionale e corteo a Massa",
+    "published_at": "2026-09-25T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "Partenza piazza Garibaldi, conclusione piazza Aranci"
+  },
+  {
+    "source": "La Nazione",
+    "article_url": "https://www.lanazione.it/cronaca/sciopero-generale-14-ottobre-in-toscana-stop-di-24-ore-trasporti-rifiuti-e-scuola-chi-si-ferma-e-perche-oaotv9ce",
+    "title": "Sciopero generale 14 ottobre in Toscana, stop di 24 ore. Trasporti, rifiuti e scuola: chi si ferma e perché",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "Piazza Garibaldi a piazza Aranci"
+  },
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-14",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

@@ -1,0 +1,594 @@
+{
+ "date:B0 published date": {
+  "name": "B0 published date",
+  "task": "date",
+  "on": "test",
+  "ideas": "baseline",
+  "note": "",
+  "main": 0.3085,
+  "ci": [
+   0.239,
+   0.368
+  ],
+  "ms": 0.0,
+  "acc_pm1": 0.4776,
+  "coverage": 0.99,
+  "n": 201.0
+ },
+ "date:B1 first explicit date": {
+  "name": "B1 first explicit date",
+  "task": "date",
+  "on": "test",
+  "ideas": "baseline",
+  "note": "",
+  "main": 0.7612,
+  "ci": [
+   0.706,
+   0.826
+  ],
+  "ms": 0.668,
+  "acc_pm1": 0.8259,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:B2 dateparser first": {
+  "name": "B2 dateparser first",
+  "task": "date",
+  "on": "test",
+  "ideas": "off-the-shelf",
+  "note": "",
+  "main": 0.6318,
+  "ci": [
+   0.562,
+   0.701
+  ],
+  "ms": 15.735,
+  "acc_pm1": 0.7114,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:D1 first candidate": {
+  "name": "D1 first candidate",
+  "task": "date",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.7861,
+  "ci": [
+   0.726,
+   0.841
+  ],
+  "ms": 0.693,
+  "acc_pm1": 0.8657,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:D2 first in window": {
+  "name": "D2 first in window",
+  "task": "date",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.801,
+  "ci": [
+   0.746,
+   0.856
+  ],
+  "ms": 0.668,
+  "acc_pm1": 0.8856,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:D3 most mentioned": {
+  "name": "D3 most mentioned",
+  "task": "date",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.8358,
+  "ci": [
+   0.786,
+   0.886
+  ],
+  "ms": 0.674,
+  "acc_pm1": 0.8905,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:D4 hand-weighted rules": {
+  "name": "D4 hand-weighted rules",
+  "task": "date",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.8358,
+  "ci": [
+   0.781,
+   0.886
+  ],
+  "ms": 5.377,
+  "acc_pm1": 0.8856,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:D4t rules, title only": {
+  "name": "D4t rules, title only",
+  "task": "date",
+  "on": "test",
+  "ideas": "ablation",
+  "note": "",
+  "main": 0.796,
+  "ci": [
+   0.736,
+   0.856
+  ],
+  "ms": 0.224,
+  "acc_pm1": 0.8657,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:R1 LR ranker": {
+  "name": "R1 LR ranker",
+  "task": "date",
+  "on": "test",
+  "ideas": "learned",
+  "note": "",
+  "main": 0.8308,
+  "ci": [
+   0.781,
+   0.886
+  ],
+  "ms": 5.494,
+  "acc_pm1": 0.8856,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:R2 LGBM ranker": {
+  "name": "R2 LGBM ranker",
+  "task": "date",
+  "on": "test",
+  "ideas": "learned",
+  "note": "",
+  "main": 0.796,
+  "ci": [
+   0.736,
+   0.851
+  ],
+  "ms": 9.149,
+  "acc_pm1": 0.8657,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "hour:T1 first hour mention": {
+  "name": "T1 first hour mention",
+  "task": "hour",
+  "on": "test",
+  "ideas": "baseline",
+  "note": "",
+  "main": 0.5966,
+  "ci": [
+   0.519,
+   0.672
+  ],
+  "ms": 0.425,
+  "precision": 0.5547,
+  "recall": 0.6455,
+  "acc": 0.6346,
+  "n": 208.0
+ },
+ "hour:T2 dateparser time": {
+  "name": "T2 dateparser time",
+  "task": "hour",
+  "on": "test",
+  "ideas": "off-the-shelf",
+  "note": "",
+  "main": 0.293,
+  "ci": [
+   0.201,
+   0.393
+  ],
+  "ms": 15.381,
+  "precision": 0.4894,
+  "recall": 0.2091,
+  "acc": 0.524,
+  "n": 208.0
+ },
+ "hour:H1 first cued start time": {
+  "name": "H1 first cued start time",
+  "task": "hour",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.6266,
+  "ci": [
+   0.553,
+   0.702
+  ],
+  "ms": 0.27,
+  "precision": 0.5935,
+  "recall": 0.6636,
+  "acc": 0.6587,
+  "n": 208.0
+ },
+ "hour:H2 cued, nearest event word": {
+  "name": "H2 cued, nearest event word",
+  "task": "hour",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.5322,
+  "ci": [
+   0.453,
+   0.613
+  ],
+  "ms": 2.566,
+  "precision": 0.5041,
+  "recall": 0.5636,
+  "acc": 0.6058,
+  "n": 208.0
+ },
+ "hour:H3 nearest the event date": {
+  "name": "H3 nearest the event date",
+  "task": "hour",
+  "on": "test",
+  "ideas": "rules",
+  "note": "",
+  "main": 0.6128,
+  "ci": [
+   0.536,
+   0.69
+  ],
+  "ms": 5.5,
+  "precision": 0.576,
+  "recall": 0.6545,
+  "acc": 0.649,
+  "n": 208.0
+ },
+ "hour:L1 LR hour ranker": {
+  "name": "L1 LR hour ranker",
+  "task": "hour",
+  "on": "test",
+  "ideas": "learned",
+  "note": "",
+  "main": 0.521,
+  "ci": [
+   0.439,
+   0.603
+  ],
+  "ms": 9.526,
+  "precision": 0.4844,
+  "recall": 0.5636,
+  "acc": 0.5913,
+  "n": 208.0
+ },
+ "hour:L2 LGBM hour ranker": {
+  "name": "L2 LGBM hour ranker",
+  "task": "hour",
+  "on": "test",
+  "ideas": "learned",
+  "note": "",
+  "main": 0.5445,
+  "ci": [
+   0.451,
+   0.628
+  ],
+  "ms": 14.97,
+  "precision": 0.642,
+  "recall": 0.4727,
+  "acc": 0.6202,
+  "n": 208.0
+ },
+ "hour:T0 always most common hour": {
+  "name": "T0 always most common hour",
+  "task": "hour",
+  "on": "test",
+  "ideas": "baseline",
+  "note": "",
+  "main": 0.1069,
+  "ci": [
+   0.059,
+   0.155
+  ],
+  "ms": 0.0,
+  "precision": 0.0817,
+  "recall": 0.1545,
+  "acc": 0.0817,
+  "n": 208.0
+ },
+ "date:X0 LR, old features (CV)": {
+  "name": "X0 LR, old features (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "data effect",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8507,
+  "ci": [
+   0.801,
+   0.9
+  ],
+  "ms": 6.122,
+  "acc_pm1": 0.8905,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X1 LR rich (CV)": {
+  "name": "X1 LR rich (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8458,
+  "ci": [
+   0.796,
+   0.896
+  ],
+  "ms": 12.883,
+  "acc_pm1": 0.8955,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X2 LR rich+context (CV)": {
+  "name": "X2 LR rich+context (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8507,
+  "ci": [
+   0.801,
+   0.9
+  ],
+  "ms": 12.73,
+  "acc_pm1": 0.9005,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X3 LR rich+context, sum (CV)": {
+  "name": "X3 LR rich+context, sum (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8458,
+  "ci": [
+   0.796,
+   0.896
+  ],
+  "ms": 12.803,
+  "acc_pm1": 0.9005,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X4 LGBM rich+context (CV)": {
+  "name": "X4 LGBM rich+context (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "model",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8259,
+  "ci": [
+   0.771,
+   0.876
+  ],
+  "ms": 21.856,
+  "acc_pm1": 0.8806,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X5 LambdaRank rich (CV)": {
+  "name": "X5 LambdaRank rich (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "model",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8458,
+  "ci": [
+   0.796,
+   0.896
+  ],
+  "ms": 21.376,
+  "acc_pm1": 0.9055,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:X6 LR rich+context+embedding (CV)": {
+  "name": "X6 LR rich+context+embedding (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "neural features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8408,
+  "ci": [
+   0.786,
+   0.896
+  ],
+  "ms": 103.354,
+  "acc_pm1": 0.8955,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:E2 vote D3+D4+X2+X4+X5 (CV)": {
+  "name": "E2 vote D3+D4+X2+X4+X5 (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "ensemble",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8408,
+  "ci": [
+   0.791,
+   0.891
+  ],
+  "ms": 37.811,
+  "acc_pm1": 0.8955,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "date:E3 stack X2+X4+X5 (CV)": {
+  "name": "E3 stack X2+X4+X5 (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "ensemble",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8557,
+  "ci": [
+   0.806,
+   0.905
+  ],
+  "ms": 35.575,
+  "acc_pm1": 0.9154,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "hour:Y0 LR, old features (CV)": {
+  "name": "Y0 LR, old features (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "data effect",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.5867,
+  "ci": [
+   0.504,
+   0.667
+  ],
+  "ms": 8.899,
+  "precision": 0.5739,
+  "recall": 0.6,
+  "acc": 0.6298,
+  "n": 208.0
+ },
+ "hour:Y1 LR rich (CV)": {
+  "name": "Y1 LR rich (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.6278,
+  "ci": [
+   0.555,
+   0.703
+  ],
+  "ms": 8.111,
+  "precision": 0.6195,
+  "recall": 0.6364,
+  "acc": 0.6587,
+  "n": 208.0
+ },
+ "hour:Y2 LR rich+context (CV)": {
+  "name": "Y2 LR rich+context (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.5867,
+  "ci": [
+   0.509,
+   0.667
+  ],
+  "ms": 8.142,
+  "precision": 0.5739,
+  "recall": 0.6,
+  "acc": 0.6298,
+  "n": 208.0
+ },
+ "hour:Y3 LGBM rich+context (CV)": {
+  "name": "Y3 LGBM rich+context (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "model",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.6364,
+  "ci": [
+   0.556,
+   0.711
+  ],
+  "ms": 14.023,
+  "precision": 0.6364,
+  "recall": 0.6364,
+  "acc": 0.6779,
+  "n": 208.0
+ },
+ "hour:Y4 LambdaRank rich (CV)": {
+  "name": "Y4 LambdaRank rich (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "model",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.5973,
+  "ci": [
+   0.52,
+   0.675
+  ],
+  "ms": 13.762,
+  "precision": 0.5946,
+  "recall": 0.6,
+  "acc": 0.6442,
+  "n": 208.0
+ },
+ "hour:Y5 LR rich+context+embedding (CV)": {
+  "name": "Y5 LR rich+context+embedding (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "neural features",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.5852,
+  "ci": [
+   0.507,
+   0.658
+  ],
+  "ms": 50.036,
+  "precision": 0.563,
+  "recall": 0.6091,
+  "acc": 0.6346,
+  "n": 208.0
+ },
+ "hour:EH2 stack Y2+Y3+Y4 (CV)": {
+  "name": "EH2 stack Y2+Y3+Y4 (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "ensemble",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.6404,
+  "ci": [
+   0.567,
+   0.714
+  ],
+  "ms": 16.839,
+  "precision": 0.6989,
+  "recall": 0.5909,
+  "acc": 0.6731,
+  "n": 208.0
+ },
+ "date:E1 blend X2+X5+D4 (CV)": {
+  "name": "E1 blend X2+X5+D4 (CV)",
+  "task": "date",
+  "on": "test",
+  "ideas": "ensemble",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.8507,
+  "ci": [
+   0.801,
+   0.9
+  ],
+  "ms": 31.115,
+  "acc_pm1": 0.9005,
+  "coverage": 1.0,
+  "n": 201.0
+ },
+ "hour:EH1 H1 gated by Y2 (CV)": {
+  "name": "EH1 H1 gated by Y2 (CV)",
+  "task": "hour",
+  "on": "test",
+  "ideas": "ensemble",
+  "note": "5-fold CV on TEST, trained on DEV + other folds",
+  "main": 0.6222,
+  "ci": [
+   0.548,
+   0.698
+  ],
+  "ms": 8.872,
+  "precision": 0.6087,
+  "recall": 0.6364,
+  "acc": 0.649,
+  "n": 208.0
+ }
+}

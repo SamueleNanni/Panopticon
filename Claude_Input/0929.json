@@ -1,0 +1,86 @@
+[
+  {
+    "source": "La Voce di Genova",
+    "article_url": "https://www.lavocedigenova.it/2026/09/28/leggi-notizia/argomenti/economia-2/articolo/iit-martedi-29-settembre-sciopero-dei-lavoratori-aumenti-irrisori-e-incertezza-sul-futuro-le.html",
+    "title": "IIT, martedì 29 settembre sciopero dei lavoratori: \"Aumenti irrisori e incertezza sul futuro, le risposte non bastano\"",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-29",
+    "time": "11",
+    "city": "Genova",
+    "address": "Largo Pertini, di fronte al Teatro Carlo Felice"
+  },
+  {
+    "source": "Roma Servizi per la Mobilità",
+    "article_url": "https://romamobilita.it/infomobilita/eur-martedi-29-settembre-dalle-16-alle-18-manifestazione-con-corteo/",
+    "title": "EUR, martedì 29 settembre dalle 16 alle 18 manifestazione con corteo",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-09-29",
+    "time": "16",
+    "city": "Roma",
+    "address": "EUR"
+  },
+  {
+    "source": "Virgilio",
+    "article_url": "https://www.virgilio.it/motori/info-utili/scioperi/sciopero-trasporti-28-settembre-2026/349488/",
+    "title": "Sciopero dei trasporti 28 settembre 2026: città, orario inizio e fine",
+    "published_at": "2026-09-27",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-28",
+    "time": "08",
+    "city": "Napoli",
+    "address": null
+  },
+  {
+    "source": "QuiFinanza",
+    "article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-28-settembre-4-ottobre-2026/1017076/",
+    "title": "Scioperi 28 settembre – 4 ottobre, Enav blocca i voli in tutta Italia, fermi anche trasporti e scuola",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-09-28",
+    "time": null,
+    "city": "Gioia Tauro",
+    "address": "Porto di Gioia Tauro"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/friuliveneziagiulia/notizie/2026/09/28/usb-a-monfalcone-adesione-del-60-a-sciopero-porti_62392cc6-4faf-4227-8755-4a735c382e63.html",
+    "title": "Usb, alta adesione a Monfalcone allo sciopero nazionale dei portuali",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-09-28",
+    "time": null,
+    "city": "Monfalcone",
+    "address": "Porto di Monfalcone"
+  },
+  {
+    "source": "QuiFinanza",
+    "article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-28-settembre-4-ottobre-2026/1017076/",
+    "title": "Sciopero nazionale dei lavoratori portuali USB - 28 settembre 2026",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-28",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "QuiFinanza",
+    "article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-28-settembre-4-ottobre-2026/1017076/",
+    "title": "Sciopero elicotteristi Avincis Italia 29 settembre 2026",
+    "published_at": "2026-09-28",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-09-29",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

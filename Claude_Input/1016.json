@@ -1,0 +1,122 @@
+[
+  {
+    "source": "Eco dalle Città",
+    "article_url": "https://www.ecodallecitta.it/fridays-for-future-roma-autorizzato-corteo-del-16-ottobre/",
+    "title": "Fridays For Future Roma, autorizzato corteo del 16 ottobre",
+    "published_at": "2026-10-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-16",
+    "time": "17",
+    "city": "Roma",
+    "address": "da Piramide verso Ministero dell'Ambiente e della Sicurezza Energetica (MASE)"
+  },
+  {
+    "source": "La Voce d'Italia",
+    "article_url": "https://lavoceditalia.com/2026/10/13/836525/clima-fridays-for-future-torna-in-piazza-venerdi-cortei-in-tutta-italia/",
+    "title": "Clima, Fridays for Future torna in piazza: venerdì cortei in tutta Italia",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-16",
+    "time": "09",
+    "city": "Torino",
+    "address": "da Palazzo Nuovo"
+  },
+  {
+    "source": "La Voce d'Italia",
+    "article_url": "https://lavoceditalia.com/2026/10/13/836525/clima-fridays-for-future-torna-in-piazza-venerdi-cortei-in-tutta-italia/",
+    "title": "Clima, Fridays for Future torna in piazza: venerdì cortei in tutta Italia",
+    "published_at": "2026-10-13T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-16",
+    "time": "17",
+    "city": "Milano",
+    "address": "piazza della Scala"
+  },
+  {
+    "source": "Quotidiano Piemontese",
+    "article_url": "https://www.quotidianopiemontese.it/2026/10/09/torino-sciopero-clima-16-ottobre-fridays-for-future-corteo-palazzo-nuovo-presidio/",
+    "title": "Fridays For Future indice lo sciopero per il Clima, anche a Torino: \"Questo clima non è vita\"",
+    "published_at": "2026-10-09T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione", "presidio"],
+    "date": "2026-10-16",
+    "time": "09",
+    "city": "Torino",
+    "address": "Palazzo Nuovo verso Giardini Grosa; presidio alle 15:00 in piazza Palazzo di Città"
+  },
+  {
+    "source": "Torino Oggi",
+    "article_url": "https://www.torinoggi.it/2026/10/16/leggi-notizia/argomenti/attualita-31/articolo/oggi-lo-sciopero-per-il-clima-torino-si-prepara-le-misure-preventive-tra-strade-chiuse-e-divieti.html",
+    "title": "Oggi lo sciopero per il clima, Torino si prepara: le misure preventive tra strade chiuse e divieti",
+    "published_at": "2026-10-16T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-16",
+    "time": "09",
+    "city": "Torino",
+    "address": "Palazzo Nuovo verso Giardini Grosa"
+  },
+  {
+    "source": "DINAMOpress",
+    "article_url": "https://www.dinamopress.it/news/16-ottobre-sciopero-per-il-clima-in-tutta-italia/",
+    "title": "16 ottobre, sciopero per il clima in tutta Italia",
+    "published_at": "2026-10-15T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-10-16",
+    "time": "09",
+    "city": "Roma",
+    "address": "Piramide verso viale Aventino"
+  },
+  {
+    "source": "La Voce di Genova",
+    "article_url": "https://www.lavocedigenova.it/2026/10/14/leggi-notizia/argomenti/attualita-4/articolo/ex-ilva-il-corteo-attraversa-il-centro-e-torna-in-prefettura-prosegue-il-presidio-a-oltranza.html",
+    "title": "Ex Ilva, il corteo attraversa il centro e torna in Prefettura: prosegue il presidio a oltranza",
+    "published_at": "2026-10-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-14",
+    "time": null,
+    "city": "Genova",
+    "address": "Prefettura (via Roma, largo Lanfranco)"
+  },
+  {
+    "source": "Primo Canale",
+    "article_url": "https://www.primocanale.it/attualit%C3%A0/72484-ex-ilva-genova-terzo-giorno-mobilitazione-presidio-prefettura-cornigliano.html",
+    "title": "Ex Ilva Genova, i lavoratori escono dalla Prefettura: attesa per il documento che cancella lo stop di Cornigliano",
+    "published_at": "2026-10-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-12",
+    "time": null,
+    "city": "Genova",
+    "address": "Prefettura (via Roma, largo Lanfranco)"
+  },
+  {
+    "source": "La Nazione",
+    "article_url": "https://www.lanazione.it/cronaca/cgil-toscana-sciopero-14-ottobre-jagnz7k8",
+    "title": "Sciopero generale regionale mercoledì 14 ottobre. Il corteo a Massa, possibili disagi per i servizi e per il trasporto",
+    "published_at": "2026-10-14T00:00:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/economia/2026/10/12/ex-ilva-sciopero-di-24-ore-in-tutti-gli-stabilimenti.-sit-in-e-blocchi-a-taranto-corteo_b7d7ac7f-cfed-44f2-9fc0-b4069ad1eb27.html",
+    "title": "Ex Ilva, sciopero di 24 ore in tutti gli stabilimenti. Sit-in e blocchi a Taranto corteo",
+    "published_at": "2026-10-12T19:37:00Z",
+    "is_relevant": false,
+    "event_types": [],
+    "date": null,
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

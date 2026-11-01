@@ -1,0 +1,86 @@
+[
+  {
+    "source": "ANSA - Sanità e Benessere",
+    "article_url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/09/14/il-15-e-16-settembre-sciopero-dei-medici-di-base-manifestazioni-in-diverse-citta_badb5f05-a763-4627-99ad-69bae39ecc76.html",
+    "title": "Il 15 e 16 settembre sciopero dei medici di base, manifestazioni in diverse città",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-09-15",
+    "time": "10",
+    "city": "Roma",
+    "address": "Via Sambucuccio d'Alando 9"
+  },
+  {
+    "source": "ANSA - Sanità e Benessere",
+    "article_url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/09/14/il-15-e-16-settembre-sciopero-dei-medici-di-base-manifestazioni-in-diverse-citta_badb5f05-a763-4627-99ad-69bae39ecc76.html",
+    "title": "Il 15 e 16 settembre sciopero dei medici di base, manifestazioni in diverse città",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-09-15",
+    "time": "11",
+    "city": "Napoli",
+    "address": "Via Guglielmo Marconi 9"
+  },
+  {
+    "source": "ANSA - Sanità e Benessere",
+    "article_url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/09/14/il-15-e-16-settembre-sciopero-dei-medici-di-base-manifestazioni-in-diverse-citta_badb5f05-a763-4627-99ad-69bae39ecc76.html",
+    "title": "Il 15 e 16 settembre sciopero dei medici di base, manifestazioni in diverse città",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-09-15",
+    "time": "09",
+    "city": "Pescara",
+    "address": "Hotel Regent"
+  },
+  {
+    "source": "ANSA - Sanità e Benessere",
+    "article_url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/09/14/il-15-e-16-settembre-sciopero-dei-medici-di-base-manifestazioni-in-diverse-citta_badb5f05-a763-4627-99ad-69bae39ecc76.html",
+    "title": "Il 15 e 16 settembre sciopero dei medici di base, manifestazioni in diverse città",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-09-15",
+    "time": "10",
+    "city": "Palermo",
+    "address": null
+  },
+  {
+    "source": "ANSA - Sanità e Benessere",
+    "article_url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/09/14/il-15-e-16-settembre-sciopero-dei-medici-di-base-manifestazioni-in-diverse-citta_badb5f05-a763-4627-99ad-69bae39ecc76.html",
+    "title": "Il 15 e 16 settembre sciopero dei medici di base, manifestazioni in diverse città",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-09-15",
+    "time": "10",
+    "city": "Milano",
+    "address": "Piazza Duca d'Aosta"
+  },
+  {
+    "source": "AbitaRoma",
+    "article_url": "https://abitarearoma.it/studenti-in-presidio-davanti-al-ministero-caro-libri-insostenibile-il-19-settembre-in-piazza-per-spin-time/",
+    "title": "Studenti in presidio davanti al Ministero: «Caro-libri insostenibile, il 19 settembre in piazza per Spin Time»",
+    "published_at": "2026-09-15T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-09-19",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  },
+  {
+    "source": "RomaToday",
+    "article_url": "https://www.romatoday.it/politica/manifestazione-spin-time-19-settembre-2026.html",
+    "title": "Spin Time, il 19 settembre manifestazione nazionale: \"La casa è un diritto, non cediamo alla speculazione\"",
+    "published_at": "2026-09-15T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-09-19",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  }
+]

@@ -1,0 +1,86 @@
+[
+{
+"source": "Studenti.it",
+"article_url": "https://www.studenti.it/scioperi-scuola-studenti-date-calde-ottobre-novembre-2026.html",
+"title": "Scioperi scuola, studenti di nuovo in piazza: le prossime date calde di ottobre e novembre 2026",
+"published_at": "2026-10-20T00:00:00Z",
+"is_relevant": true,
+"event_types": ["assemblea", "corteo"],
+"date": "2026-10-23",
+"time": null,
+"city": "Roma",
+"address": null
+},
+{
+"source": "Studenti.it",
+"article_url": "https://www.studenti.it/scioperi-scuola-studenti-date-caldi-ottobre-novembre-2026.html",
+"title": "Scioperi scuola, studenti di nuovo in piazza: le prossime date calde di ottobre e novembre 2026",
+"published_at": "2026-10-20T00:00:00Z",
+"is_relevant": true,
+"event_types": ["corteo"],
+"date": "2026-10-24",
+"time": "10",
+"city": "Roma",
+"address": "piazza della Libertà - piazza Risorgimento"
+},
+{
+"source": "Il Post",
+"article_url": "https://www.ilpost.it/2026/10/20/gruppi-proteste-ottobre-milano-disordini/",
+"title": "Gruppi proteste ottobre Milano disordini",
+"published_at": "2026-10-20T00:00:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-10-24",
+"time": "15",
+"city": "Milano",
+"address": "piazza Duomo"
+},
+{
+"source": "News Istruzione",
+"article_url": "https://www.newsistruzione.it/2026/10/20/mappa-rivolta-scioperi-proteste-campania/amp",
+"title": "Mappa rivolta scioperi proteste Campania",
+"published_at": "2026-10-20T22:30:00Z",
+"is_relevant": true,
+"event_types": ["presidio"],
+"date": "2026-10-21",
+"time": "10",
+"city": "Torre del Greco",
+"address": "Palazzo Baronale"
+},
+{
+"source": "News Istruzione",
+"article_url": "https://www.newsistruzione.it/2026/10/20/mappa-rivolta-scioperi-proteste-campania/amp",
+"title": "Mappa rivolta scioperi proteste Campania",
+"published_at": "2026-10-20T22:30:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-10-22",
+"time": "09",
+"city": "Napoli",
+"address": "Piazza del Plebiscito"
+},
+{
+"source": "News Istruzione",
+"article_url": "https://www.newsistruzione.it/2026/10/20/mappa-rivolta-scioperi-proteste-campania/amp",
+"title": "Mappa rivolta scioperi proteste Campania",
+"published_at": "2026-10-20T22:30:00Z",
+"is_relevant": true,
+"event_types": ["manifestazione"],
+"date": "2026-10-24",
+"time": "13",
+"city": "Castel Volturno",
+"address": "Centro Fernandes"
+},
+{
+"source": "News Istruzione",
+"article_url": "https://www.newsistruzione.it/2026/10/20/mappa-rivolta-scioperi-proteste-campania/amp",
+"title": "Mappa rivolta scioperi proteste Campania",
+"published_at": "2026-10-20T22:30:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-10-30",
+"time": null,
+"city": "Campania",
+"address": null
+}
+]

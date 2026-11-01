@@ -1,0 +1,122 @@
+[
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-08",
+    "time": "06",
+    "city": "Sicilia",
+    "address": null
+  },
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-09",
+    "time": null,
+    "city": "Milano",
+    "address": null
+  },
+  {
+    "source": "CGIL Toscana",
+    "article_url": "https://cgiltoscana.it/2026/09/25/la-protesta-non-e-reato-il-14-ottobre-sciopero-generale-regionale-e-manifestazione-a-massa/",
+    "title": "La protesta non è reato: il 14 ottobre sciopero regionale e corteo a Massa",
+    "published_at": "2026-09-25T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo", "manifestazione"],
+    "date": "2026-10-14",
+    "time": "09",
+    "city": "Massa",
+    "address": "Piazza Garibaldi"
+  },
+  {
+    "source": "PeaceLink",
+    "article_url": "https://www.peacelink.it/calendario/event.php?id=13397",
+    "title": "Giornata mondiale di mobilitazione per la Palestina - 10 ottobre 2026",
+    "published_at": "2026-10-10T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-10",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "CGIL Siena",
+    "article_url": "https://www.cgilsiena.org/2026/09/14/via-maestra-il-17-ottobre-manifestazione-nazionale-a-roma/",
+    "title": "Via Maestra, il 17 ottobre manifestazione nazionale a Roma",
+    "published_at": "2026-09-14T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione"],
+    "date": "2026-10-17",
+    "time": null,
+    "city": "Roma",
+    "address": null
+  },
+  {
+    "source": "GreenReport",
+    "article_url": "https://www.greenreport.it/news/eventi/63569-il-16-ottobre-torna-nelle-piazze-italiane-lo-sciopero-per-il-clima",
+    "title": "Il 16 ottobre torna nelle piazze italiane lo sciopero per il clima",
+    "published_at": "2026-09-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "sciopero"],
+    "date": "2026-10-16",
+    "time": null,
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "Open Online",
+    "article_url": "https://www.open.online/2026/10/05/studenti-italiani-protesta-come-francia-sistema-scolastico-collettivo-osa/",
+    "title": "Studenti italiani in protesta contro il sistema scolastico",
+    "published_at": "2026-10-05T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "sit-in"],
+    "date": "2026-10-06",
+    "time": "10",
+    "city": "Roma",
+    "address": "Piazza dell'Immacolata"
+  },
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-10",
+    "time": null,
+    "city": "Firenze",
+    "address": null
+  },
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-16",
+    "time": "10",
+    "city": null,
+    "address": null
+  },
+  {
+    "source": "Sky TG24",
+    "article_url": "https://tg24.sky.it/cronaca/2026/10/01/scioperi-ottobre-2026",
+    "title": "Scioperi a ottobre 2026: calendario manifestazioni, date e orari",
+    "published_at": "2026-10-01T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

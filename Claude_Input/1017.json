@@ -1,0 +1,50 @@
+[
+{
+"source": "Minervino Live",
+"article_url": "https://minervinolive.it/2026/10/17/minervino-protesta-pacifica-dalle-prime-luci-dellalba-agricoltori-autotrasportatori-e-cittadini-in-sit-in-nei-pressi-dellex-ospedale-civile/",
+"title": "Minervino, protesta pacifica dalle prime luci dell'alba: agricoltori, autotrasportatori e cittadini in sit-in nei pressi dell'ex ospedale civile",
+"published_at": "2026-10-17T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sit-in", "protesta"],
+"date": "2026-10-17",
+"time": null,
+"city": "Minervino",
+"address": "nei pressi dell'ex ospedale civile"
+},
+{
+"source": "Quotidiano.net",
+"article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-ottobre-2026/1017441/",
+"title": "Scioperi ottobre 2026, 2 generali e 12 dei trasporti: date e orari",
+"published_at": "2026-10-17T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-10-30",
+"time": null,
+"city": null,
+"address": null
+},
+{
+"source": "Sky TG24",
+"article_url": "https://tg24.sky.it/cronaca/2026/10/16/protesta-tir-caro-carburante-news",
+"title": "Proteste per il caro carburanti, sciopero dei tir nel Sud Italia",
+"published_at": "2026-10-16T14:41:00Z",
+"is_relevant": true,
+"event_types": ["presidio", "protesta"],
+"date": "2026-10-16",
+"time": "00:00",
+"city": "Calabria, Campania, Puglia, Sicilia, Basilicata",
+"address": "Aeroporto Lamezia Terme, Porto Gioia Tauro, Statale 18 Santa Maria del Cedro, A30 Caserta-Salerno uscita Nola, Statale 379 Brindisi-Bari, Molo Santa Lucia Palermo, Statale Jonica"
+},
+{
+"source": "QuiFinanza",
+"article_url": "https://quifinanza.it/info-utili/scioperi/scioperi-ottobre-2026/1017441/",
+"title": "Gli scioperi di ottobre 2026, due mobilitazioni generali e 12 dei trasporti: fermi anche i camion",
+"published_at": "2026-10-17T00:00:00Z",
+"is_relevant": true,
+"event_types": ["sciopero"],
+"date": "2026-10-19",
+"time": "07:00",
+"city": "Volla",
+"address": "Vincenzo Miele Trasporti"
+}
+]
