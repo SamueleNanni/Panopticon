@@ -7,7 +7,7 @@ event_date  'YYYY-MM-DD': the date mentioned most often within [published - 1, p
 date_from   'mention' or 'published' (the fallback was used).
 event_hour  'HH': the first "ore / alle / dalle / a partire dalle / h / le HH:MM" start time from 07,
             title first. Missing (NaN in the DataFrame) when there is none.
-Chosen in protest classifier/date extractor (D3 and H1): date accuracy 0.84, hour F1 0.63 on real
+Chosen in protest classifier/date extractor: date accuracy 0.84, hour F1 0.63 on real
 seed articles, under 1 ms per article. Trained rankers and ensembles were at most 2 points better.
 """
 import re

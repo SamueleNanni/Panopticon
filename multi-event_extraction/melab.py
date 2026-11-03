@@ -36,30 +36,8 @@ RESULTS = HERE / "results" / "results.json"
 GAZ = load_gazetteer()
 
 # ------------------------------------------------------------------ places in text
-# comuni + seats + big localities (Mestre, Ostia...) -> comune code (a3)
-_PLACE = defaultdict(set)
-for _p in GAZ.places:
-    if not _p["a3"] or _p["a3"] not in GAZ.comuni:
-        continue
-    if _p["fcode"] in ("ADM3", "PPLC", "PPLA", "PPLA2", "PPLA3") or (_p["fclass"] == "P" and _p["pop"] >= 20000):
-        for _n in {_p["name"], _p["ascii"]} | set(_p["name"].split("/")):
-            if len(norm(_n)) >= 4:
-                _PLACE[norm(_n)].add(_p["a3"])
-for _alias, _official in {"reggio emilia": "reggio nell emilia", "reggio calabria": "reggio di calabria",
-                          "pesaro urbino": "pesaro", "massa carrara": "massa", "bolzano": "bolzano"}.items():
-    if _official in _PLACE:
-        _PLACE[_alias] |= _PLACE[_official]
-_MAXN = 5
-STREET_BEFORE = re.compile(r"(?:via|viale|piazza|piazzale|corso|largo|lungomare|stazione|ospedale|liceo|istituto|"
-                           r"teatro|stadio|porta|ponte|vicolo|strada|galleria|parco|hotel|banca|cassa|universit[aà]|"
-                           r"di\s+via|ss|statale|(?:via|viale|piazza|piazzale|corso|largo)\s+(?:di|del|della|dei|de))\s*$", re.I)
-NOT_PLACES = {"italia", "nazionale", "regione", "provincia", "centro", "campo", "comune", "ponte", "porto",
-              "marina", "monte", "santa", "san", "valle", "lago", "piano", "mare", "paese"}
-STREET_WORDS = {"via", "viale", "piazza", "piazzale", "corso", "largo", "vicolo", "strada", "lungomare", "porta",
-                "ponte", "parco", "stazione", "palazzo", "teatro", "liceo", "istituto"}
-LOCATIVE = re.compile(r"(?:\b(?:a|ad|in|di|da|presso|tra|fra|verso|per|su|sul|nel|nella)|^|[–—|:(])\s*$", re.I)
-PREV_CAP = False
-SMALL = 20000        # smaller comuni count only after a locative word ("a Airola", "di Pisogne") or at the start
+# the finder lives in pipeline/s4_gazetteer.py (also the alternative s4 method of the pipeline)
+from pipeline import s4_gazetteer                                                     # noqa: E402
 
 
 def comune_name(code):
@@ -67,38 +45,8 @@ def comune_name(code):
 
 
 def find_places(text):
-    """Comuni mentioned in text: list of (char position, code). Needs a capital letter, skips street names
-    ('via Roma', 'Piazza Mercato'); a comune under SMALL people needs a locative word before it ('a Pisogne');
-    an ambiguous name goes to its biggest comune."""
-    out = []
-    toks = [(m.start(), m.group()) for m in re.finditer(r"[\wÀ-ÿ']+", text)]
-    i = 0
-    while i < len(toks):
-        hit = None
-        for n in range(min(_MAXN, len(toks) - i), 0, -1):
-            words = [w for _, w in toks[i:i + n]]
-            key = norm(" ".join(words))
-            if (key in _PLACE and key not in NOT_PLACES and words[0][:1].isupper()
-                    and words[0].lower() not in STREET_WORDS):
-                hit = (n, key)
-                break
-        if hit:
-            pos = toks[i][0]
-            before = text[max(0, pos - 25):pos]
-            code = max(_PLACE[hit[1]], key=lambda c: GAZ.comuni[c]["pop"])
-            # "Massimiliano Bevilacqua", "Fonte Nuova"-like: a capitalised word right before (not a sentence
-            # start) means a person or a longer name, not the comune
-            # (tested: it removed more right places, "Presidio Palermo", than wrong ones, so it is off; PREV_CAP)
-            prev_cap = PREV_CAP and i > 0 and toks[i - 1][1][:1].isupper() and toks[i - 1][1].lower() not in ("a", "ad", "in", "di") \
-                and not re.search(r"[.!?:;|–—\-\"«“(]\s*$", text[toks[i - 1][0] + len(toks[i - 1][1]):pos]) \
-                and not (toks[i - 1][1].isupper() and words[0].isupper())
-            if (not STREET_BEFORE.search(before) and not prev_cap
-                    and (GAZ.comuni[code]["pop"] >= SMALL or LOCATIVE.search(before))):
-                out.append((pos, code))
-            i += hit[0]
-        else:
-            i += 1
-    return out
+    """Comuni mentioned in text: list of (char position, code). See pipeline/s4_gazetteer.py."""
+    return s4_gazetteer.find_places(text, GAZ)
 
 
 def gold_code(name):

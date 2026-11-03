@@ -1,9 +1,10 @@
-"""The daily run: RSS -> new items only -> protest titles -> type -> text -> cities -> date/hour -> coordinates
--> events in SQLite (data/osint.db).
+"""The daily run: RSS -> new items only -> protest titles -> type -> text -> cities -> event city -> date/hour
+-> coordinates -> events in SQLite (data/osint.db).
 
     python -m pipeline.daily                      # from the Osint V3 folder
     python -m pipeline.daily --feeds 20 --per-feed 20 --db data/test.db     # small test run
     python -m pipeline.daily --offline            # no Nominatim (city-level pins only)
+    python -m pipeline.daily --city-method gazetteer   # city candidates from GeoNames instead of GLiNER
 
 Items already handled (same URL or same normalized title, last SEEN_DAYS days) are skipped before any scoring,
 so no article is downloaded twice. Rejected headlines are only remembered as fingerprints in `seen`.
@@ -18,7 +19,7 @@ import traceback
 from pathlib import Path
 
 from . import db
-from .config import PER_FEED, TITLE_THRESH, MAX_WORDS, MIN_WORDS
+from .config import PER_FEED, TITLE_THRESH, MAX_WORDS, MIN_WORDS, CITY_METHOD
 
 # download errors worth retrying next run (the others, e.g. 403 / paywall / no text, are permanent)
 RETRY_ERRORS = ("Timeout", "ConnectionError", "ConnectTimeout", "ReadTimeout", "ChunkedEncodingError")
@@ -28,12 +29,13 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def run(db_path=db.DB_PATH, n_feeds=None, per_feed=PER_FEED, online=True):
+def run(db_path=db.DB_PATH, n_feeds=None, per_feed=PER_FEED, online=True, city_method=CITY_METHOD):
     conn = db.connect(Path(db_path))
     counts = {}
-    run_id = db.start_run(conn, models=dict(title_thresh=TITLE_THRESH, type_model="G1b", date="D3/H1",
-                                           city="first candidate (S5 pending)", geocode="G6 + Nominatim A4"
-                                           if online else "G6 offline"))
+    run_id = db.start_run(conn, models=dict(title_thresh=TITLE_THRESH, type_model="TF-IDF + event-shape rules",
+                                           date="regex rules", city=f"candidates: {city_method}; event city: title "
+                                           "comune, else mention classifier", geocode="GeoNames offline + checked "
+                                           "Nominatim addresses" if online else "GeoNames offline"))
     try:
         from .s1_feeds import load_feed_list, fetch_all_feeds, dedupe_titles
         feeds = load_feed_list()
@@ -59,7 +61,7 @@ def run(db_path=db.DB_PATH, n_feeds=None, per_feed=PER_FEED, online=True):
                 counts["typed_protests"] = len(kept)
                 log(f"{len(kept)} with a protest type: {kept['event_type'].value_counts().to_dict()}")
                 if len(kept):
-                    _process(conn, kept, run_id, counts, online)
+                    _process(conn, kept, run_id, counts, online, city_method)
 
         counts["seen_pruned"] = db.prune_seen(conn)
         counts["map_events"] = _build_map(db_path)
@@ -92,9 +94,8 @@ def _build_map(db_path):
         return -1
 
 
-def _process(conn, kept, run_id, counts, online):
+def _process(conn, kept, run_id, counts, online, city_method=CITY_METHOD):
     from .s3_fetch_articles import fetch_articles
-    from .s4_city_extractor import load_gliner, add_cities
     from .s6_date_time import add_date_time
     from .s7_geocode import load_gazetteer, add_coordinates
 
@@ -108,9 +109,19 @@ def _process(conn, kept, run_id, counts, online):
         f"{counts['fetch_dropped']} blocked / paywalled / too short")
     if not len(ok):
         return
-    ok = add_cities(ok, load_gliner())
+    gaz = load_gazetteer()
+    if city_method == "gazetteer":
+        from .s4_gazetteer import add_cities_gazetteer
+        ok = add_cities_gazetteer(ok, gaz)
+    else:
+        from .s4_city_extractor import load_gliner, add_cities
+        ok = add_cities(ok, load_gliner())
+    log(f"city candidates: {city_method}")
+    from .s5_event_city import load_city_model, add_event_city
+    ok = add_event_city(ok, load_city_model(gaz=gaz), gaz)
+    log(f"event city chosen by: {ok['city_rule'].fillna('none found, s4 candidates').value_counts().to_dict()}")
     ok = add_date_time(ok)
-    ok = add_coordinates(ok, load_gazetteer(), online=online)
+    ok = add_coordinates(ok, gaz, online=online)
     new_ev = merged = 0
     for row in ok.to_dict("records"):
         event_id, was_merged = db.save_article(conn, row, run_id)
@@ -129,8 +140,10 @@ def main(argv=None):
     ap.add_argument("--feeds", type=int, default=None, help="only the first N feeds (testing)")
     ap.add_argument("--per-feed", type=int, default=PER_FEED, help="items read per feed")
     ap.add_argument("--offline", action="store_true", help="no Nominatim: city-level pins only")
+    ap.add_argument("--city-method", choices=("gliner", "gazetteer"), default=CITY_METHOD,
+                    help=f"how city candidates are found (default {CITY_METHOD})")
     a = ap.parse_args(argv)
-    run(db_path=a.db, n_feeds=a.feeds, per_feed=a.per_feed, online=not a.offline)
+    run(db_path=a.db, n_feeds=a.feeds, per_feed=a.per_feed, online=not a.offline, city_method=a.city_method)
 
 
 if __name__ == "__main__":

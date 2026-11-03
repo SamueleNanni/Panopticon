@@ -1,21 +1,50 @@
 OSINT V3 - TODO
 ===============
-Last updated: 2026-10-29
+Last updated: 2026-11-03
 Rule: OSINT V2 is read-only. All work happens in Osint V3.
 
 Pipeline order now: s1 feeds -> skip seen items -> s2 BERT title filter -> s2b protest type (drop "none")
--> s3 fetch text -> s4 city candidates (GLiNER) -> [s5 event city: to choose] -> s6 date/hour
+-> s3 fetch text -> s4 city candidates (GLiNER) -> s5 event city (E1) -> s6 date/hour
 -> s7 coordinates -> events in SQLite.   Run: python -m pipeline.daily  (from Osint V3)
 
 
-1. EVENT CITY (S5)
-------------------
-[ ] Review Event_City_Ranker.ipynb together and evaluate the results
-[ ] Choose S5: the first-city rule (no training, 91.5% right) or the trained stack (94.7%)
-[ ] Decide whether to bring labeled_articles/1.jsonl into V3 (the ranker needs it; still only in V2;
-    geocoding/build_testset.py also reads it, read only)
-[ ] Label more real articles: the comparison rests on only 41 articles with 2+ cities
-[ ] Turn the chosen method into pipeline/s5_... (DataFrame in, event_city column out)
+1. EVENT CITY (S5)  (done 2026-11-03)
+-------------------------------------
+Workspace: Osint V3/event city/  (README.txt, evaluate_event_city.py, gold_fresh.txt)
+[x] Chose E1: title comune, else a mention classifier (Tanev & De Longueville CASE 2023 window + features,
+    logistic regression, trained on multi-event_extraction/data/gold.txt). Articles with 2+ comuni:
+    5-fold CV 0.856 vs 0.728 for the old first-city rule; 34 fresh daily-run articles 0.912 vs 0.765
+[x] Pipeline stage: pipeline/s5_event_city.py (model in model finetuning/runs/event_city_model.pkl), ~6 ms/article
+[x] V2's Event_City_Ranker / labeled_articles/1.jsonl no longer needed for S5 (geocoding/build_testset.py
+    still reads 1.jsonl from V2, read only)
+[ ] Accepted risk: gazetteer false hits ("Pablo Iglesias" -> Iglesias, "America Latina" -> Latina) and foreign
+    articles pinned on a comune named in passing. Watch the map; a GLiNER agreement guard is the fix if needed
+[ ] Re-check E1 on newly labelled multi-city articles (only 34 fresh so far); add a km-error column to
+    geocoding/evaluate_geocoding.ipynb (Gritta et al.: wrong comune 5 km away != wrong region)
+[ ] ~2026-11-08: compare s4 GLiNER (default) vs s4 gazetteer (pipeline/s4_gazetteer.py) on the week's
+    articles in osint.db: label their event city, then score recall / first candidate / ms per article.
+    The gazetteer can be re-run on the stored text, so the daily run keeps GLiNER meanwhile.
+    Since S5 (which finds comuni itself) s4's candidates only matter when S5 finds no Italian comune.
+    Seed-set result (2026-11-01, 212 articles): recall 0.858 vs 0.835, first = gold 0.708 vs 0.712,
+    8.6 vs 1,189 ms/article (gazetteer rules were tuned on these articles: re-check on fresh ones)
+
+
+2a. HEADLINE FILTER S2 (BERT)  - checked on real titles 2026-11-02
+------------------------------------------------------------------
+[x] 1,773 titles seen by the runs of 29 Oct - 2 Nov (248 stored articles + rejected titles recovered from the
+    feeds via the `seen` fingerprints), labelled by title only by Claude (generous: any protest topic = 1).
+    Deployed BERT at 0.7: P 0.82 R 0.82 F1 0.82 (57 false alarms, 57 misses); with G1b as in the pipeline F1 0.80
+[x] Cheaper replacements, 2-fold CV on those titles: SetFit (MiniLM, k-means subset) F1 0.78, TF-IDF 0.75,
+    Model2Vec classifier 0.74, Model2Vec + LR 0.67 (0.05-0.1 ms/title). None beats BERT. Model2Vec as a third
+    score in G1b: 0.909 vs 0.901 (noise). Not adopted
+[x] Continued fine-tuning of the deployed BERT on real titles (dates up to 30 Oct) + equal synthetic replay
+    ("R1", 13 min on 2 CPU threads): later-date test (890 titles, 140 protest) F1 0.869 vs 0.821
+    (+0.047, 95% CI +0.013..+0.086), AP 0.940 vs 0.893. NOT deployed yet: the model was not saved
+[ ] Decide: deploy R1 (retrain on all dates, save under model finetuning/runs/, keep the 1,773 labels in the
+    project). The labels are still only in the session scratchpad
+[ ] Store every scored title (also rejected ones) with its BERT score in osint.db, so S2 can be evaluated
+    on future runs without re-reading the feeds
+[ ] Training on 6 CPU threads crashed the PC: keep heavy jobs at 2-4 threads, low priority
 
 
 2. PROTEST TYPE CLASSIFIER  (done)
@@ -86,17 +115,15 @@ Workspace: Osint V3/multi-event_extraction/  (README.txt, splitter.py, data/gold
     articles (6 into one event). db.rebuild_events() regroups stored articles after rule changes.
 [x] Scheduled: Task Scheduler "OSINT V3 daily", 08:00, runs late if the PC was off (run_daily.bat,
     log in data/daily.log). First full run: 1,726 items -> 128 articles -> 123 events, 7 minutes
-[ ] Schedule it: Windows Task Scheduler, program = full python.exe path
-    (C:\Users\86153\AppData\Local\Python\pythoncore-3.14-64\python.exe), arguments "-m pipeline.daily",
-    start in = the Osint V3 folder. Consider twice a day (busy feeds keep only their latest items)
+[ ] Consider running twice a day (busy feeds keep only their latest items)
 [ ] Event matching only tested on one small run: check merges on a week of real data
-[ ] Run sample_pipeline.ipynb end to end with the new stages (s2b, s6, s7 not yet run there)
+[ ] Run sample_pipeline.ipynb end to end with the new stages (s2b, s5, s6, s7 not yet run there)
 
 
 6. QUALITY FIXES
 ----------------
 [ ] Cut false city hits in S4 (e.g. "Zadra", "Meta", "Celere", "Vinted", "TrentoToday")
-[ ] Candidates come from the article body only; consider using title cities too
+[x] Title cities are used: S5 takes the title comune first
 [ ] Blocked (403) and paywalled pages are dropped; consider falling back to the title
 [ ] Aggregator: records with no date and no city are grouped together as one "event"
 [ ] Aggregator: remove exact duplicate articles (same URL) before grouping

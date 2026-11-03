@@ -1,0 +1,49 @@
+# Event comune of daily-run articles (osint.db, runs of 2026-10-30 .. 11-02) that are not in multi-event_extraction
+# and whose body names 2+ comuni. Labelled by Claude on 2026-11-03 from the article text, before scoring any method.
+# url | gold comuni ('A/B' = several event places, any of them counts) | title
+# Lines starting with '#-' were read and left out (reason given).
+https://www.veneziatoday.it/cronaca/manifestazioni-mestre-venezia-sciopero-30-ottobre.html | Venezia | A Mestre e Venezia le manifestazioni studentesche contro il caro vita
+https://www.dirittiglobali.it/2026/10/i-portuali-di-tutto-il-mondo-scioperano-contro-leconomia-di-guerra/ | Ancona/Bari/Carrara/Civitavecchia/Genova/Gioia Tauro/Livorno/Ravenna/Trieste | I portuali di tutto il mondo scioperano contro l’economia di guerra
+https://www.pressenza.com/it/2026/10/trieste-diecimila-persone-allo-sciopero-generale-contro-le-guerre-e-il-carovita/ | Trieste | Trieste: diecimila persone allo sciopero generale contro le guerre e il carovita
+https://www.byoblu.com/sciopero-milano-corteo-occupa-tangenziale-studenti-lavoratori-31100815/ | Milano | Sciopero: a Milano corteo occupa la tangenziale, studenti e lavoratori in piazza
+https://www.trentotoday.it/cronaca/sciopero-30-ottobre-corteo-studenti-lavoratori-trento.html | Trento | Fiume di gente al corteo pacifico contro la guerra, il carovita e il governo Meloni
+https://www.pressenza.com/it/2026/10/le-immagini-dello-sciopero-del-30-ottobre-2026/ | Bologna/Casale Monferrato/Cesena/Firenze/Genova/Livorno/Milano/Palermo/Ravenna | Decine di migliaia di persone allo sciopero e ai blocchi dei porti del 30 ottobre: le immagini
+https://www.lantidiplomatico.it/dettnews-sciopero_internazionale_contro_il_carovita_di_guerra_il_racconto_romano/68713_69775/ | Roma | Sciopero internazionale contro il carovita di guerra, il racconto romano
+https://www.dirittiglobali.it/2026/10/movimenti-di-lotta-due-milioni-in-piazza-in-un-corteo-lungo-quanto-tutta-litalia/ | Roma | Movimenti di lotta: «Due milioni in piazza» in un corteo lungo quanto tutta l’Italia
+https://www.radiopopolare.it/studenti-e-lavoratori-in-piazza-a-milano-decine-di-migliaia-per-chiedere-un-futuro | Milano | Studenti e lavoratori in piazza, a Milano decine di migliaia per chiedere un futuro
+https://www.articolo21.org/2026/10/sciopero-usb-piazze-in-tutta-italia-studenti-e-famiglie-insieme-per-il-diritto-di-manifestare/ | Roma/Milano/Torino/Bologna/Napoli/Palermo | Sciopero USB, piazze in tutta Italia. Studenti e famiglie insieme per il diritto di manifestare
+https://www.pressenza.com/it/2026/10/grande-corteo-a-cagliari-per-lo-sciopero-generale/ | Cagliari/Sassari/Nuoro | Grande corteo a Cagliari per lo sciopero generale
+https://www.pressenza.com/it/2026/10/sciopero-usb-in-romagna-i-cortei-cittadini-confluiscono-a-ravenna-nel-pomeriggio/ | Ravenna/Rimini/Cesena | Sciopero USB in Romagna: i cortei cittadini confluiscono a Ravenna nel pomeriggio
+https://www.pisatoday.it/politica/sciopero-generale-guerra-carovita-pisa-commenti-30-ottobre-2026.html | Pisa | Sciopero generale contro guerra e carovita: "In 10mila in piazza, giornata storica"
+https://www.firenzetoday.it/cronaca/sciopero-manifestazione-usb-firenze-30-ottobre-2026.html | Firenze | Il corteo di Firenze, in piazza contro armi e carovita: "Siamo 15mila, ridateci il futuro" / FOTO - VIDEO
+https://www.pressenza.com/it/2026/10/a-firenze-10-000-in-corteo-per-lo-sciopero-generale/ | Firenze | A Firenze 10.000 in corteo per lo sciopero generale
+https://www.secoloditalia.it/2026/10/sciopero-generale-la-sinistra-del-blocchiamo-tutto-passa-ai-fatti-scuole-sbarrate-e-cortei/ | Bologna/Torino | Sciopero generale, la sinistra del “blocchiamo tutto” passa ai fatti: scuole sbarrate e cortei
+https://www.genovatoday.it/cronaca/scioperi-novembre-2026.html | Genova | Novembre mese di scioperi: verso un'altra protesta generale, le date da segnare in rosso a Genova
+#- https://infoaut.org/editoriali/sciopero-generale-litalia-si-blocca/ | national, no single place | Sciopero generale: l’Italia si blocca
+https://www.cataniatoday.it/cronaca/porto-catania-autotrasportatori-code-attese-cna-fita-sicilia.html | Catania | Porto di Catania, protestano gli autotrasportatori: "Code interminabili e nessuna certezza sulle consegne"
+https://www.veneziatoday.it/cronaca/83-addetti-spostati-da-valdagno-a-novara-protesta-valentino.html | Venezia | 83 addetti spostati da Valdagno a Novara, protesta alla boutique di Valentino a Venezia
+https://www.articolo21.org/2026/10/a-bologna-50-mila-in-corteo-ancora-una-volta-i-giovani-fanno-la-differenza/ | Bologna | A Bologna 50 mila in corteo. Ancora una volta i giovani fanno la differenza
+#- https://cub.it/sciopero-generale-del-30-ottobre-2026/ | national, no single place | Sciopero generale del 30 ottobre 2026
+https://ecoinformazioni.com/2026/10/30/30-ottobre-milano-sciopero-generale/ | Milano | Moltitudine a Milano per lo Sciopero generale
+https://www.bolognatoday.it/cronaca/corteo-sciopero-oggi-traffico-tangenziale-autostrada.html | Bologna | Corteo finito: aggiornamenti sulla viabilità
+#- https://www.trentotoday.it/cronaca/principio-incendio-segheria-samone.html | not a protest (fire) | Fiamme nel piazzale della segheria: corsa contro il tempo per evitare il peggio
+#- https://www.cagliaritoday.it/politica/consulta-degli-anziani-paralizzata-dal-presidente-consigliere-scoppia-la-bufera-a-sestu.html | not a protest | Consulta anziani paralizzata, è scontro a Sestu: "Il presidente Ziulu blocca tutto e frena la partecipazione"
+#- https://www.palermotoday.it/cronaca/asp-indennita-negata-radiologi-laboratori-ospedali-denuncia-siaps.html | union statement, no protest event | Asp Palermo, il Sialps contro l'esclusione di tecnici di radiologia e laboratori dalle indennità
+#- https://www.valsusaoggi.it/giaveno-la-camminata-in-rosa-contro-il-tumore-al-seno/ | charity walk, not a protest | GIAVENO, LA CAMMINATA IN ROSA CONTRO IL TUMORE AL SENO
+https://www.secoloditalia.it/2026/10/avanti-salis-alla-riscossa-mezza-sinistra-diserta-la-piazza-ma-la-pasionaria-guida-la-marcia-su-milano/ | Milano | Avanti Salis alla riscossa, mezza sinistra diserta la piazza ma la pasionaria guida la marcia su Milano
+#- https://www.byoblu.com/scontri-ai-cortei-60-perquisizioni-23-citta-31100949/ | national (police searches) | Scontri ai cortei, 60 perquisizioni in 23 città: nel mirino chat violente
+https://www.cagliaritoday.it/economia/manifestazione-farmacisti-2-novembre-cagliari.html | Cagliari/Sassari/Nuoro/Oristano/Carbonia/Iglesias/Olbia | Farmacisti in piazza in tutta la Sardegna: "Subito il rinnovo del contratto". Sit-in a Cagliari il 2 novembre
+https://www.palermotoday.it/cronaca/forza-nuova-corteo-centri-sociali-scontri-oggi.html | Palermo | Il corteo dei centri sociali prova a deviare verso il presidio di Forza Nuova, alta tensione in centro
+https://www.pressenza.com/it/2026/10/i-giorno-in-piazza-per-gaza/ | San Donà di Piave | Ogni giorno in piazza per Gaza
+https://proletaricomunisti.blogspot.com/2026/10/pc-31-ottobre-breve-report-video-e.html | Pescara | pc 31 ottobre - Breve report, video e immagini del corteo a Pescara nella grande giornata di lotta del 30 ottobre.
+https://www.genovatoday.it/cronaca/sampdoria-tifosi-manifestazione-corteo.html | Genova | Sampdoria, contestazione e corteo dei tifosi: traffico in tilt
+https://www.pressenza.com/it/2026/11/sei-presidi-per-la-palestina-in-provincia-di-cremona/ | Casalmaggiore/Castelleone/Crema/Cremona/Romanengo/Soncino | Sei presidi per la Palestina in provincia di Cremona
+https://www.pressenza.com/it/2026/11/hub-for-defendersdenuncia-le-pratiche-di-polizia-durante-le-mobilitazioni-del-30-ottobre/ | Roma/Torino/Bologna | Hub for Defenders denuncia: le pratiche di polizia durante le mobilitazioni del 30 ottobre
+https://proletaricomunisti.blogspot.com/2026/11/1-novembre-ps-proposito-della-presenza.html | Palermo | pc 1 novembre - Ritornando sulla presenza dei fascisti contro cui ieri a Palermo vi è stata una manifestazione antifascista... Cgil e Anpi posizione a dir poco oscena
+#- https://www.osservatoriorepressione.info/il-mito-dei-poliziotti-che-si-uniscono-alle-proteste/ | commentary, several cities | Il mito dei poliziotti che si uniscono alle proteste
+#- https://www.perugiatoday.it/sport/volley/sir-anche-loser-schiera-riforma-calendari-non-siamo-robot.html | not a protest (sport) | Sir Susa Scai, anche Loser si schiera contro la riforma dei calendari: "Non siamo robot"
+https://www.pressenza.com/it/2026/11/forli-nasce-il-comitato-no-eris-cittadini-in-campo-contro-il-polo-aerospaziale-al-ronco/ | Forlì | Forlì, nasce il Comitato No Eris: cittadini in campo contro il polo aerospaziale al Ronco
+https://www.napolitoday.it/cronaca/petronio-anidride-carbonica-protesta.html | Napoli/Pozzuoli | Scuola chiusa da sette mesi per anidride carbonica: gli studenti protestano
+https://www.palermotoday.it/cronaca/call-center-4u-italia-sciopero-lavoratori-commessa-mooney.html | Palermo | Call center 4U Italia, scioperano i 96 lavoratori della commessa Mooney: "Si apre un altro dramma sociale a Palermo"
+#- https://www.cataniatoday.it/cronaca/sospesa-protesta-ragusa-catania-cmc.html | strike suspended, place unclear | Ragusa-Catania, sospeso lo sciopero dei lavoratori Cmc
+#- https://www.pressenza.com/it/2026/11/30-ottobre-a-ravenna-insieme-contro-la-violenza-di-genere/ | awareness event, not a protest | 30 ottobre a Ravenna: insieme contro la violenza di genere

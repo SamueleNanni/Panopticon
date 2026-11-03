@@ -5,7 +5,7 @@
 
 City   offline, GeoNames (geocoding/geonames/IT.txt): comune > seat > district > hamlet; a district or hamlet
        only if big or its province is mentioned in the article; regions give no point; in an article about
-       another country a small comune needs its province/region mentioned. (G6 in geocoding/: 0.980
+       another country a small comune needs its province/region mentioned. (Chosen in geocoding/: 0.980
        accuracy, 0.7% wrong pins, <1 ms per name.)
 Address  regex candidates (street type + Capitalised name, public buildings), scored: location cue before
        it, title, clock time / event word nearby, repeats. None when the best score is weak.
@@ -13,7 +13,7 @@ Pin    the address geocoded online with Nominatim ("address, city"), kept only i
        same comune; otherwise the city point. precision = "address" | "city" | None (no point).
        online=False skips Nominatim (city pins only). Nominatim answers are cached on disk; uncached
        lookups wait 1.1 s (Nominatim usage policy: max 1 request per second).
-City input: city_col if present (S5 event city); otherwise the first of s4's `candidates` that is a real
+City input: city_col if present (the event city from stage 5); otherwise the first of s4's `candidates` that is a real
        Italian place. An address in the text is used only if the city's name is within 400 chars of it.
 """
 import csv

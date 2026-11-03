@@ -25,6 +25,10 @@ ARTICLE_WORKERS = 8
 MIN_WORDS = 60        # shorter texts are stubs or paywalls
 MAX_WORDS = 600       # default length of returned text; None = full text
 
+# s4 city candidates: "gliner" (default, s4_city_extractor.py) or "gazetteer" (s4_gazetteer.py, ~100x faster).
+# Both kept until they are compared on a week of daily-run articles.
+CITY_METHOD = "gliner"
+
 # s4_city_extractor
 GLINER_MODEL  = "urchade/gliner_multi-v2.1"
 GLINER_LABELS = ("città", "persona")   # persone are kept to remove surnames that look like cities

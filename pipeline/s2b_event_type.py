@@ -5,7 +5,7 @@
     pos = drop_non_protests(pos)                    # keeps event_type != "none"
 
 Classes: none | manifestazione_corteo (incl. protesta, flash mob) | sciopero | sitin_presidio_occupazione.
-Model = G1b from protest classifier/: TF-IDF logistic regression + LightGBM on 14 event-shape detectors,
+Model (chosen in protest classifier/): TF-IDF logistic regression + LightGBM on 14 event-shape detectors,
 log-probabilities added, per-class biases tuned on the synthetic DEV split.
 Real test titles: macro-F1 0.901, about 0.3 ms per title. Trained on synthetic titles only.
 """
@@ -22,7 +22,7 @@ TRAIN_CSV = ROOT / "protest classifier" / "train.csv"
 MODEL_PATH = RUNS_DIR / "event_type_g1b.pkl"
 SEED = 0
 
-# event-shape detectors (C3 in protest classifier/): how the event is described, not just its keyword
+# event-shape detectors: how the event is described (duration, route, fixed place...), not just its keyword
 SHAPE_DETECT = {k: re.compile(v, re.I) for k, v in {
     "span":       r"\b\d+\s?ore\b|intera giornata|mezza giornata|dalle (ore )?\d+[.:]?\d* alle|\bturno\b|fino a (mezzanotte|sera)",
     "route":      r"\bda piazza\b.*\ba\b|\bfino a\b|\bsfil\w+ per\b|\bpercorso\b|\bpartenza da\b|\bcorteo da\b",
@@ -91,7 +91,7 @@ class TypeModel:
 
 
 def train_type_model(path=MODEL_PATH):
-    """Fit G1b on the synthetic titles (85% fit, 15% to tune the biases) and save it."""
+    """Fit the type model on the synthetic titles (85% fit, 15% to tune the biases) and save it."""
     import lightgbm as lgb
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression

@@ -20,7 +20,8 @@ Files
   evaluate_multi_event.ipynb benchmark, one idea per cell, with saved outputs
   build_data.py              builds data/data.csv (sources read only)
   data/data.csv              410 protest articles (268 seed + 142 from the daily run)
-  data/gold.txt              gold events per article (format in its header)
+  data/gold.txt              gold events per article (format in its header); also the training data of
+                             the S5 event-city classifier (pipeline/s5_event_city.py, see event city/README.txt)
   results/results.json       scores of every method; results/setfit_router.txt = SetFit run
   slides/multi_event.pptx    technical note (14 slides)
 
@@ -79,7 +80,7 @@ Score  event F1: predicted vs gold events matched one to one on comune + exact d
 Shared steps (all methods)
   places   GeoNames comuni in each sentence (capitalised, not after via/piazza, small comuni only after
            "a / di / in ...", aliases like Reggio Emilia)
-  dates    the D3 parser of pipeline/s6_date_time.py, kept within [published-10, published+60]
+  dates    the date parser of pipeline/s6_date_time.py, kept within [published-10, published+60]
   candidates  every (comune, date) a protest sentence points to; a sentence without a place/date takes the
            last one seen before it (title counts), else the article date
 
