@@ -1,0 +1,98 @@
+[
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/domani-a-torino-un-nuovo-corteo-contro-carovita-e-riarmo_8b9afb17-2a80-4e08-b368-c17215f653c2.html",
+    "title": "Domani a Torino un nuovo corteo contro carovita e riarmo",
+    "published_at": "2026-11-06T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Torino",
+    "address": "Piazza Castello"
+  },
+  {
+    "source": "Quotidiano Piemontese",
+    "article_url": "https://www.quotidianopiemontese.it/2026/11/06/corteo-torino-7-novembre-carovita-guerra-riarmo",
+    "title": "Torino si prepara al nuovo corteo contro carovita, guerra e riarmo: sabato 7 si parte da piazza Castello",
+    "published_at": "2026-11-06T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Torino",
+    "address": "Piazza Castello"
+  },
+  {
+    "source": "CSA Vittoria",
+    "article_url": "https://www.csavittoria.org/2026/11/04/sabato-7-novembre-corteo-a-milano-dopo-il-30-non-ci-fermiamo-prossime-scadenze/",
+    "title": "Sabato 7 novembre: CORTEO A MILANO, dopo il 30 non ci fermiamo",
+    "published_at": "2026-11-04T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "14",
+    "city": "Milano",
+    "address": "Affori Centro - Stazione M3"
+  },
+  {
+    "source": "Il Resto del Carlino",
+    "article_url": "https://www.ilrestodelcarlino.it/bologna/cronaca/manifestazione-sabato-7-novembre-2026-uqcgh1ou",
+    "title": "Nuova manifestazione contro il carovita a Bologna: quando e dove. L'appello di Zuppi: 'Speriamo non ci siano violenze'",
+    "published_at": "2026-11-07T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "14",
+    "city": "Bologna",
+    "address": "Piazza Nettuno"
+  },
+  {
+    "source": "La Voce di Genova",
+    "article_url": "https://www.lavocedigenova.it/2026/11/03/leggi-notizia/argomenti/attualita-4/articolo/piazza-de-ferrari-sabato-7-novembre-nuova-manifestazione-corteo-contro-il-riarmo-e-i-tagli-ai-serv.html",
+    "title": "Piazza De Ferrari, sabato 7 novembre nuova manifestazione: corteo contro il riarmo e i tagli ai servizi pubblici",
+    "published_at": "2026-11-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Genova",
+    "address": "Piazza De Ferrari"
+  },
+  {
+    "source": "Tele Nord",
+    "article_url": "https://telenord.it/genova-piazza-contro-riarmo-manifestazione-sabato-7-novembre-110802",
+    "title": "Genova: \"In piazza contro il riarmo\", nuova manifestazione sabato 7 novembre",
+    "published_at": "2026-11-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "protesta", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Genova",
+    "address": "Piazza De Ferrari"
+  },
+  {
+    "source": "Il Saronno",
+    "article_url": "https://ilsaronno.it/2026/11/07/saronno-questa-mattina-corteo-in-centro-a-sostegno-delle-forze-dellordine-ecco-il-programma",
+    "title": "Saronno, questa mattina corteo in centro a sostegno delle forze dell'ordine: ecco il programma",
+    "published_at": "2026-11-07T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo"],
+    "date": "2026-11-07",
+    "time": "11",
+    "city": "Saronno",
+    "address": "Piazza Libertà"
+  },
+  {
+    "source": "ANSA Sicilia",
+    "article_url": "https://www.ansa.it/sicilia/notizie/2026/11/06/dirigente-chiede-stop-a-occupazione-flash-mob-studenti-davanti-al-plesso-pareto_2b080647-72db-4dcb-8acb-f108613a052b.html",
+    "title": "Dirigente chiede stop a occupazione, flash mob studenti davanti al plesso Pareto",
+    "published_at": "2026-11-06T15:23:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob", "protesta"],
+    "date": "2026-11-06",
+    "time": null,
+    "city": "Palermo",
+    "address": "Via Brigata Verona - Sede Dirigenza Scolastica Plesso Pareto"
+  }
+]

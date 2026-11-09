@@ -1,0 +1,62 @@
+[
+  {
+    "source": "Il Resto del Carlino",
+    "article_url": "https://www.ilrestodelcarlino.it/bologna/cronaca/manifestazione-sabato-7-novembre-2026-uqcgh1ou",
+    "title": "Nuova manifestazione contro il carovita a Bologna: quando e dove. L'appello di Zuppi: \"Speriamo non ci siano violenze\"",
+    "published_at": "2026-11-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-11-07",
+    "time": "14",
+    "city": "Bologna",
+    "address": "Piazza del Nettuno"
+  },
+  {
+    "source": "La Voce di Genova",
+    "article_url": "https://www.lavocedigenova.it/2026/11/03/leggi-notizia/argomenti/attualita-4/articolo/piazza-de-ferrari-sabato-7-novembre-nuova-manifestazione-corteo-contro-il-riarmo-e-i-tagli-ai-serv.html",
+    "title": "Piazza De Ferrari, sabato 7 novembre nuova manifestazione: corteo contro il riarmo e i tagli ai servizi pubblici",
+    "published_at": "2026-11-03T14:38:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Genova",
+    "address": "Piazza De Ferrari"
+  },
+  {
+    "source": "Genova Quotidiana",
+    "article_url": "https://genovaquotidiana.com/2026/11/03/carovita-genova-torna-in-piazza-sabato-il-corteo-da-de-ferrari-a-principe/",
+    "title": "Carovita, Genova torna in piazza: sabato il corteo da De Ferrari a Principe",
+    "published_at": "2026-11-03T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "15",
+    "city": "Genova",
+    "address": "Piazza De Ferrari (percorso: via San Lorenzo, piazza Caricamento, via Gramsci, stazione metropolitana Principe)"
+  },
+  {
+    "source": "CSA Vittoria",
+    "article_url": "https://www.csavittoria.org/2026/11/04/sabato-7-novembre-corteo-a-milano-dopo-il-30-non-ci-fermiamo-prossime-scadenze/",
+    "title": "Sabato 7 novembre: CORTEO A MILANO, dopo il 30 non ci fermiamo",
+    "published_at": "2026-11-04T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["corteo", "manifestazione"],
+    "date": "2026-11-07",
+    "time": "14",
+    "city": "Milano",
+    "address": "Affori Centro (M3)"
+  },
+  {
+    "source": "Calabria Inchieste",
+    "article_url": "https://www.calabriainchieste.it/2026/11/04/sciopero-generale-la-cgil-di-paola-chiama-alla-mobilitazione-pullman-gratis-per-cosenza/",
+    "title": "Sciopero generale, la CGIL di Paola chiama alla mobilitazione: pullman gratis per Cosenza",
+    "published_at": "2026-11-04T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": "Cosenza",
+    "address": null
+  }
+]

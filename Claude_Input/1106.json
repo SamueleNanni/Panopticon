@@ -1,0 +1,38 @@
+[
+  {
+    "source": "Europe for Peace Coalition / Multiple Italian News Sources",
+    "article_url": "https://www.acli.it/manifestazione-di-pace-del-5-novembre-a-roma-si-parte-da-piazza-della-repubblica-alle-13/",
+    "title": "Manifestazione nazionale per la pace a Roma il 5 novembre",
+    "published_at": "2026-11-04T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["manifestazione", "corteo"],
+    "date": "2026-11-05",
+    "time": "13",
+    "city": "Roma",
+    "address": "Piazza della Repubblica → Piazza San Giovanni in Laterano"
+  },
+  {
+    "source": "SafeAbroad / Italian Transport News",
+    "article_url": "https://safeabroad.com/?p=2205",
+    "title": "Nationwide Taxi Driver Strike in Italy on November 6",
+    "published_at": "2026-11-05T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "presidio"],
+    "date": "2026-11-06",
+    "time": "10",
+    "city": "Roma",
+    "address": "Ministero dell'Economia e delle Finanze; Piazza Porta Pia"
+  },
+  {
+    "source": "Virgilio News / Commissione di Garanzia Sciopero",
+    "article_url": "https://www.virgilio.it/notizie/scioperi-settimana-dal-2-all-8-novembre-2026-si-fermano-aerei-e-poste-le-citt-coinvolte-1792894",
+    "title": "Scioperi settimana 2-8 novembre: aeroporti e poste fermi",
+    "published_at": "2026-11-04T00:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-06",
+    "time": "13",
+    "city": "Bari",
+    "address": "Aeroporto di Bari (ENAV air traffic control)"
+  }
+]

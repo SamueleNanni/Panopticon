@@ -42,8 +42,8 @@ Workspace: Osint V3/event city/  (README.txt, evaluate_event_city.py, gold_fresh
     (+0.047, 95% CI +0.013..+0.086), AP 0.940 vs 0.893. NOT deployed yet: the model was not saved
 [ ] Decide: deploy R1 (retrain on all dates, save under model finetuning/runs/, keep the 1,773 labels in the
     project). The labels are still only in the session scratchpad
-[ ] Store every scored title (also rejected ones) with its BERT score in osint.db, so S2 can be evaluated
-    on future runs without re-reading the feeds
+[x] Every scored title (also rejected ones) is stored with its BERT score in osint.db, table `titles`
+    (s2b type where it ran), since 2026-11-09: S2 can be evaluated on future runs without re-reading feeds
 [ ] Training on 6 CPU threads crashed the PC: keep heavy jobs at 2-4 threads, low priority
 
 
@@ -101,6 +101,8 @@ Workspace: Osint V3/multi-event_extraction/  (README.txt, splitter.py, data/gold
 [ ] Make it a stage (candidates -> router -> filter), then s6/s7 per event
 [ ] db: article_events link table (one article -> several events)
 [ ] Calendars (71 of 410): route apart or skip for the map
+[x] splitter.py list-line regex knew only Sep-Nov; now every month (from s6_date_time.MONTHS). TEST scores
+    unchanged (gold is Sep-Nov), but dated lines from December on count again
 [ ] Review gold.txt (one annotator, labelled from protest sentences only) and add daily-run articles
 
 

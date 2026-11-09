@@ -24,7 +24,7 @@ from sklearn.preprocessing import StandardScaler
 
 import melab
 from melab import DEV, GAZ, Row, candidates, comune_name, doc_date, units
-from pipeline.s6_date_time import extract_hour, parse_published
+from pipeline.s6_date_time import MONTHS, extract_hour, parse_published
 
 STRONG = re.compile(r"\bcorte[oi]\b|presidi[oa]?\b|presìdi|sit-?in|flash.?mob|fiaccolat|manifestazion|sciopero|"
                     r"concentramento|ritrovo|\bmarcia\b", re.I)
@@ -32,7 +32,9 @@ HOUR = re.compile(r"\b(?:ore|alle|dalle)\s*\d{1,2}(?:[.:]\d\d)?", re.I)
 PAST_BG = re.compile(r"\b(?:anno scorso|l'anno|nel 20[0-2]\d|anni fa|mesi fa|lo scorso anno)\b", re.I)
 CAL = re.compile(r"scioperi\b|calendario|tutte le date|le date|settimana dal|città coinvolte|mese|elenco|"
                  r"in diverse città|in tutta italia|piazze|mappa|cortei in|proteste in italia|dove e quando", re.I)
-LISTLINE = re.compile(r"^\s*(?:[-•–]\s|\d{1,2}\s+(?:settembre|ottobre|novembre)\b|"
+# every month and abbreviation the date parser knows (the list once had only Sep-Nov, the months of the gold data)
+_MONTH = "|".join(sorted(MONTHS, key=len, reverse=True))
+LISTLINE = re.compile(r"^\s*(?:[-•–]\s|\d{1,2}\s+(?:" + _MONTH + r")\b|"
                       r"(?:luned|marted|mercoled|gioved|venerd|sabato|domenica))", re.I | re.M)
 
 

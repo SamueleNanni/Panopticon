@@ -1,0 +1,86 @@
+[
+  {
+    "source": "Bergamo Tomorrow",
+    "article_url": "https://www.bergamotomorrow.it/2026/10/31/bergamo-novembre-tra-scioperi-e-cortei-tutte-le-date-delle-proteste/",
+    "title": "Bergamo, novembre tra scioperi e cortei: tutte le date delle proteste",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["corteo", "sciopero"],
+    "date": "2026-11-20",
+    "time": "09",
+    "city": "Bergamo",
+    "address": "Stazione ferroviaria, corteo verso piazza Vittorio Veneto"
+  },
+  {
+    "source": "Fanpage",
+    "article_url": "https://www.fanpage.it/attualita/scioperi-novembre-2026-si-fermano-treni-scuola-e-aerei-il-calendario-con-date-e-orari/",
+    "title": "Scioperi novembre 2026, si fermano treni, scuola e aerei: il calendario con date e orari",
+    "published_at": "2026-10-31T06:01:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": null,
+    "address": "Sciopero generale nazionale CGIL - tutti i settori"
+  },
+  {
+    "source": "Voce di Popolo",
+    "article_url": "https://www.vocedipopolo.it/2026/10/31/verso-lo-sciopero-generale-del-20-novembre-parte-la-mobilitazione-nel-territorio/",
+    "title": "Verso lo sciopero generale del 20 novembre, parte la mobilitazione nel territorio",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo", "manifestazione"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": "Messina",
+    "address": null
+  },
+  {
+    "source": "Ecodibergamo",
+    "article_url": "https://www.ecodibergamo.it/stories/premium/bergamo-citta/novembre-prepariamoci-sara-un-mese-caldo-tra-scioperi-e-cortei-o_3984673_11/",
+    "title": "Novembre, prepariamoci: sarà un mese «caldo» tra scioperi e cortei",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["corteo", "sciopero"],
+    "date": "2026-11-20",
+    "time": "09",
+    "city": "Bergamo",
+    "address": "Stazione ferroviaria"
+  },
+  {
+    "source": "Ecodibergamo",
+    "article_url": "https://www.ecodibergamo.it/stories/premium/bergamo-citta/novembre-prepariamoci-sara-un-mese-caldo-tra-scioperi-e-cortei-o_3984673_11/",
+    "title": "Novembre, prepariamoci: sarà un mese «caldo» tra scioperi e cortei",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-11-21",
+    "time": null,
+    "city": "Bergamo",
+    "address": null
+  },
+  {
+    "source": "Adnkronos",
+    "article_url": "https://www.adnkronos.com/economia/scioperi-novembre-calendario-date_5woOoWREizgG7m0j0qlibD",
+    "title": "Scioperi a novembre, il calendario: tutte le date 'nere' del mese",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-06",
+    "time": "13",
+    "city": "Bari",
+    "address": "Aeroporto - ENAV"
+  },
+  {
+    "source": "Missionline",
+    "article_url": "https://www.missionline.it/scioperi-novembre-2026-il-calendario-completo-aerei-treni-e-mezzi-pubblici-a-rischio/",
+    "title": "Scioperi novembre 2026: il calendario completo",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["sciopero"],
+    "date": "2026-11-13",
+    "time": null,
+    "city": "Milano",
+    "address": "ATM - Trasporto pubblico locale"
+  }
+]

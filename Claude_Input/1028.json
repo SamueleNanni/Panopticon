@@ -1,0 +1,86 @@
+[
+  {
+    "source": "fanpage.it",
+    "article_url": "https://www.fanpage.it/napoli/a-napoli-nuove-proteste-contro-caro-prezzi-e-affitti-manifestazione-in-centro-con-le-tende-domani-26-ottobre",
+    "title": "A Napoli nuove proteste contro caro prezzi e affitti, manifestazione in centro con le tende domani 26 ottobre",
+    "published_at": "2026-10-25T14:11:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob", "sit-in", "manifestazione"],
+    "date": "2026-10-26",
+    "time": "11",
+    "city": "Napoli",
+    "address": "Piazza Municipio"
+  },
+  {
+    "source": "cgil.it",
+    "article_url": "https://www.cgil.it/strumenti/scioperi-e-vertenze/calendario-scioperi-26-ottobre-1-novembre-2026-vertenze-mobilitazioni-e-iniziative-cgil-ta9k14sn",
+    "title": "Calendario scioperi 26 ottobre - 1 novembre 2026: vertenze, mobilitazioni e iniziative Cgil",
+    "published_at": "2026-10-25T13:00:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-26",
+    "time": "10",
+    "city": "Salerno",
+    "address": "Piazza Amendola"
+  },
+  {
+    "source": "collettiva.it",
+    "article_url": "https://www.collettiva.it/copertine/lavoro/enel-presidio-napoli-oai2rau4",
+    "title": "Enel, presidio a Napoli: i sindacati chiedono un confronto",
+    "published_at": "2026-10-26T11:21:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-26",
+    "time": null,
+    "city": "Napoli",
+    "address": "Via Galileo Ferraris"
+  },
+  {
+    "source": "collettiva.it",
+    "article_url": "https://www.collettiva.it/territori/lombardia/continua-la-vertenza-beko-presidio-e-summit-a-villa-recalcati-xd56du8n",
+    "title": "Continua la vertenza Beko: presidio e summit a Villa Recalcati",
+    "published_at": "2026-10-26T17:37:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-26",
+    "time": null,
+    "city": "Varese",
+    "address": "Villa Recalcati"
+  },
+  {
+    "source": "cronachedellacampania.it",
+    "article_url": "https://www.cronachedellacampania.it/2026/10/sciopero-dei-lavoratori-dello-spettacolo-a-napoli-domani-presidio-al-mercadante/",
+    "title": "Sciopero dei lavoratori dello spettacolo a Napoli: domani presidio al Mercadante",
+    "published_at": "2026-10-26T01:13:00Z",
+    "is_relevant": true,
+    "event_types": ["presidio"],
+    "date": "2026-10-27",
+    "time": "09",
+    "city": "Napoli",
+    "address": "Teatro Mercadante"
+  },
+  {
+    "source": "ilgraffio.net",
+    "article_url": "https://www.ilgraffio.net/2026/10/27/confimprenditori-feder-casa-e-uppi-caro-energia-flash-mob-a-montecitorio/",
+    "title": "Confimprenditori, Feder.casa, Uppi: FLASH MOB",
+    "published_at": "2026-10-27T07:30:00Z",
+    "is_relevant": true,
+    "event_types": ["flash_mob"],
+    "date": "2026-10-28",
+    "time": "14",
+    "city": "Roma",
+    "address": "Piazza Monte Citorio"
+  },
+  {
+    "source": "ilfattoquotidiano.it",
+    "article_url": "https://www.ilfattoquotidiano.it/2026/10/27/mappa-sciopero-generale-usb-carovita-carburanti-riarmo-30-ottobre-notizie/8550541/",
+    "title": "Sciopero generale il 30 ottobre: manifestazioni in 41 città. Trasporti e sanità a rischio",
+    "published_at": "2026-10-27T08:00:00Z",
+    "is_relevant": true,
+    "event_types": ["sciopero", "corteo", "manifestazione"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "source": "Il Tirreno",
+    "article_url": "https://www.iltirreno.it/pisa/cronaca/2026/11/01/news/pisa-studenti-occupano-la-sapienza-protesta-contro-guerra-carovita-e-tagli-all-universita-1.100937055",
+    "title": "Pisa, studenti occupano La Sapienza: protesta contro guerra, carovita e tagli all'università",
+    "published_at": "2026-11-01",
+    "is_relevant": true,
+    "event_types": ["occupazione"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": "Pisa",
+    "address": "Palazzo La Sapienza"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/piemonte/notizie/2026/11/01/unito-preoccupati-per-campus-ancora-occupato-al-via-lezioni-a-distanza_d627b291-980f-40f7-a6fc-0b05b796b610.html",
+    "title": "UniTo, preoccupati per il Campus ancora occupato, al via lezioni a distanza",
+    "published_at": "2026-11-01",
+    "is_relevant": true,
+    "event_types": ["occupazione"],
+    "date": "2026-10-26",
+    "time": null,
+    "city": "Torino",
+    "address": "Campus Luigi Einaudi"
+  },
+  {
+    "source": "Il Post",
+    "article_url": "https://www.ilpost.it/2026/10/31/manifestanti-roma-tende-fori-imperiali-colosseo-cortei",
+    "title": "Le tende montate in via dei Fori Imperiali sono ancora lì",
+    "published_at": "2026-10-31",
+    "is_relevant": true,
+    "event_types": ["sit-in", "occupazione"],
+    "date": "2026-10-30",
+    "time": null,
+    "city": "Roma",
+    "address": "via dei Fori Imperiali"
+  },
+  {
+    "source": "ANSA",
+    "article_url": "https://www.ansa.it/sito/notizie/politica/2026/10/17/cgil-in-piazza-siamo-100mila-il-20-novembre-sciopero-generale_c4547ea9-f018-4e78-adda-67ad7af8e7d0.html",
+    "title": "Cgil in piazza: 'Siamo 100mila, il 20 novembre sciopero generale'",
+    "published_at": "2026-10-17",
+    "is_relevant": true,
+    "event_types": ["sciopero", "manifestazione"],
+    "date": "2026-11-20",
+    "time": null,
+    "city": null,
+    "address": null
+  }
+]

@@ -3,7 +3,9 @@
 Tables
   seen      short fingerprints of every RSS item already handled (URL and normalized title), with the day
             first seen. Rows older than SEEN_DAYS are deleted each run: items leave the feeds within days,
-            so this stays a few thousand rows. Nothing else is kept for rejected headlines.
+            so this stays a few thousand rows.
+  titles    every new headline the run scored, kept or not: link, title, source, BERT score, and the protest
+            type where the type step ran (score >= threshold). Lets the headline filter be checked later.
   articles  protest articles only: title, source, text, extracted fields, and the event they belong to.
   events    one row per protest. Articles from several outlets about the same protest share one event.
   runs      one row per run: counts per step, errors, models used.
@@ -77,6 +79,16 @@ CREATE TABLE IF NOT EXISTS articles (
     region       TEXT,
     event_id     INTEGER REFERENCES events (event_id)
 );
+CREATE TABLE IF NOT EXISTS titles (
+    link        TEXT PRIMARY KEY,
+    title       TEXT,
+    source      TEXT,
+    published   TEXT,
+    run_id      INTEGER,
+    first_seen  TEXT NOT NULL,            -- YYYY-MM-DD
+    bert_score  REAL,                     -- s2: P(protest) from the headline
+    event_type  TEXT                      -- s2b prediction; NULL when s2b did not run (score below threshold)
+);
 CREATE TABLE IF NOT EXISTS runs (
     run_id    INTEGER PRIMARY KEY AUTOINCREMENT,
     started   TEXT NOT NULL,
@@ -128,6 +140,24 @@ def mark_seen(conn, df):
     day = today()
     rows = [(k, day) for l, t in zip(df["link"], df["title"]) for k in item_keys(l, t)]
     conn.executemany("INSERT OR IGNORE INTO seen (key, first_seen) VALUES (?, ?)", rows)
+    conn.commit()
+
+
+# ---------------------------------------------------------------- scored headlines
+def save_titles(conn, df, run_id):
+    """Store every scored headline (link, title, source, published, score). Existing links are left alone."""
+    day = today()
+    rows = [(l, t, s, p if isinstance(p, str) else None, run_id, day, float(sc))
+            for l, t, s, p, sc in zip(df["link"], df["title"], df["source"], df["published"], df["score"]) if l]
+    conn.executemany("INSERT OR IGNORE INTO titles (link, title, source, published, run_id, first_seen, bert_score)"
+                     " VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+    conn.commit()
+    return len(rows)
+
+
+def set_title_types(conn, df):
+    """Add the s2b protest type to headlines already in `titles`."""
+    conn.executemany("UPDATE titles SET event_type = ? WHERE link = ?", list(zip(df["event_type"], df["link"])))
     conn.commit()
 
 

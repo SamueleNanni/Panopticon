@@ -7,7 +7,7 @@
     python -m pipeline.daily --city-method gazetteer   # city candidates from GeoNames instead of GLiNER
 
 Items already handled (same URL or same normalized title, last SEEN_DAYS days) are skipped before any scoring,
-so no article is downloaded twice. Rejected headlines are only remembered as fingerprints in `seen`.
+so no article is downloaded twice. Every scored headline, kept or not, is stored with its score in `titles`.
 Articles whose download failed for a network reason are not marked seen, so the next run retries them.
 Models are loaded only when there is something new for them. Every run is logged in the `runs` table.
 At the end the map is rebuilt: visualization/map.html (open it in a browser).
@@ -47,8 +47,10 @@ def run(db_path=db.DB_PATH, n_feeds=None, per_feed=PER_FEED, online=True, city_m
         log(f"{len(items)} items from {len(feeds)} feeds, {len(new)} not seen before")
 
         if len(new):
-            from .s2_title_analysis import load_title_model, filter_relevant
-            pos = filter_relevant(new, load_title_model())
+            from .s2_title_analysis import load_title_model, score_titles, keep_relevant
+            scored = score_titles(new, load_title_model())
+            counts["titles_saved"] = db.save_titles(conn, scored, run_id)     # all of them, with their score
+            pos = keep_relevant(scored)
             counts["protest_titles"] = len(pos)
             db.mark_seen(conn, new[~new["link"].isin(pos["link"])])          # rejected: fingerprint only
             log(f"{len(pos)} protest titles (BERT >= {TITLE_THRESH})")
@@ -56,6 +58,7 @@ def run(db_path=db.DB_PATH, n_feeds=None, per_feed=PER_FEED, online=True, city_m
             if len(pos):
                 from .s2b_event_type import load_type_model, add_event_type, drop_non_protests
                 typed = add_event_type(pos, load_type_model())
+                db.set_title_types(conn, typed)
                 kept = drop_non_protests(typed)
                 db.mark_seen(conn, typed[~typed["link"].isin(kept["link"])])
                 counts["typed_protests"] = len(kept)

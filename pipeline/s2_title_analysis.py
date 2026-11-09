@@ -72,10 +72,19 @@ def load_title_model(run_dir=None):
     return TitleModel(run_dir)
 
 
+def score_titles(df, model):
+    """Titles DataFrame -> same rows with 'score' (P(protest)) added. Nothing is dropped."""
+    return df.assign(score=model.score(df["title"].tolist()))
+
+
+def keep_relevant(df, thresh=TITLE_THRESH):
+    """Scored titles -> rows with score >= thresh, highest first."""
+    return df[df["score"] >= thresh].sort_values("score", ascending=False).reset_index(drop=True)
+
+
 def filter_relevant(df, model, thresh=TITLE_THRESH):
     """Titles DataFrame -> rows with score >= thresh, 'score' column added, highest first."""
-    df = df.assign(score=model.score(df["title"].tolist()))
-    return df[df["score"] >= thresh].sort_values("score", ascending=False).reset_index(drop=True)
+    return keep_relevant(score_titles(df, model), thresh)
 
 
 def cap_per_source(df, n):
