@@ -1,142 +1,143 @@
 OSINT V3 - TODO
 ===============
-Last updated: 2026-11-03
-Rule: OSINT V2 is read-only. All work happens in Osint V3.
+Last updated: 2026-11-10
+OSINT V2 was deleted on 2026-11-09; everything lives in Osint V3.
 
-Pipeline order now: s1 feeds -> skip seen items -> s2 BERT title filter -> s2b protest type (drop "none")
--> s3 fetch text -> s4 city candidates (GLiNER) -> s5 event city (E1) -> s6 date/hour
--> s7 coordinates -> events in SQLite.   Run: python -m pipeline.daily  (from Osint V3)
+Pipeline order: s1 feeds (257) -> skip seen items -> s2 BERT title filter -> s2b protest type (drop "none")
+-> s3 fetch text -> s4 city candidates + place mentions (GLiNER) -> s5 event city -> s6 date/hour
+-> s7 meeting place (BERTino) + coordinates -> events in SQLite -> map.
+Run: python -m pipeline.daily  (from Osint V3; scheduled daily at 08:00, log in data/daily.log)
+Main deck: slides/pipeline_v3.pptx (rebuild: python slides/build_pipeline_deck.py; numbers typed in the script)
+Heavy jobs: 2-3 CPU threads, low priority (6 threads crashed the PC).
 
 
 1. EVENT CITY (S5)  (done 2026-11-03)
 -------------------------------------
-Workspace: Osint V3/event city/  (README.txt, evaluate_event_city.py, gold_fresh.txt)
-[x] Chose E1: title comune, else a mention classifier (Tanev & De Longueville CASE 2023 window + features,
-    logistic regression, trained on multi-event_extraction/data/gold.txt). Articles with 2+ comuni:
-    5-fold CV 0.856 vs 0.728 for the old first-city rule; 34 fresh daily-run articles 0.912 vs 0.765
+Workspace: event city/  (README.txt, evaluate_event_city.py, gold_fresh.txt)
+[x] Title comune, else a mention classifier (Tanev & De Longueville CASE 2023 window + features, logistic
+    regression, trained on multi-event_extraction/data/gold.txt). Articles with 2+ comuni: 5-fold CV 0.856 vs
+    0.728 for the old first-city rule; 34 fresh daily-run articles 0.912 vs 0.765
 [x] Pipeline stage: pipeline/s5_event_city.py (model in model finetuning/runs/event_city_model.pkl), ~6 ms/article
-[x] V2's Event_City_Ranker / labeled_articles/1.jsonl no longer needed for S5 (geocoding/build_testset.py
-    still reads 1.jsonl from V2, read only)
+[x] Neural nets instead of the regression (2026-11-10, event city/Tests_on_Neural_Nets/README.txt): best GRU 0.864
+    vs 0.848 in tuning, MLPs no better. Not adopted
 [ ] Accepted risk: gazetteer false hits ("Pablo Iglesias" -> Iglesias, "America Latina" -> Latina) and foreign
     articles pinned on a comune named in passing. Watch the map; a GLiNER agreement guard is the fix if needed
-[ ] Re-check E1 on newly labelled multi-city articles (only 34 fresh so far); add a km-error column to
+[ ] Re-check on newly labelled multi-city articles (only 34 fresh so far); add a km-error column to
     geocoding/evaluate_geocoding.ipynb (Gritta et al.: wrong comune 5 km away != wrong region)
-[ ] ~2026-11-08: compare s4 GLiNER (default) vs s4 gazetteer (pipeline/s4_gazetteer.py) on the week's
-    articles in osint.db: label their event city, then score recall / first candidate / ms per article.
-    The gazetteer can be re-run on the stored text, so the daily run keeps GLiNER meanwhile.
-    Since S5 (which finds comuni itself) s4's candidates only matter when S5 finds no Italian comune.
-    Seed-set result (2026-11-01, 212 articles): recall 0.858 vs 0.835, first = gold 0.708 vs 0.712,
-    8.6 vs 1,189 ms/article (gazetteer rules were tuned on these articles: re-check on fresh ones)
+[ ] Compare s4 GLiNER (default) vs s4 gazetteer (pipeline/s4_gazetteer.py) on a week of articles in osint.db:
+    label their event city, then score recall / first candidate / ms per article. The gazetteer can be re-run on
+    the stored text. Seed-set result (2026-11-01, 212 articles): recall 0.858 vs 0.835, first = gold 0.708 vs
+    0.712, 8.6 vs 1,189 ms/article (gazetteer rules were tuned on these articles)
 
 
-2a. HEADLINE FILTER S2 (BERT)  - checked on real titles 2026-11-02
-------------------------------------------------------------------
-[x] 1,773 titles seen by the runs of 29 Oct - 2 Nov (248 stored articles + rejected titles recovered from the
-    feeds via the `seen` fingerprints), labelled by title only by Claude (generous: any protest topic = 1).
-    Deployed BERT at 0.7: P 0.82 R 0.82 F1 0.82 (57 false alarms, 57 misses); with G1b as in the pipeline F1 0.80
-[x] Cheaper replacements, 2-fold CV on those titles: SetFit (MiniLM, k-means subset) F1 0.78, TF-IDF 0.75,
-    Model2Vec classifier 0.74, Model2Vec + LR 0.67 (0.05-0.1 ms/title). None beats BERT. Model2Vec as a third
-    score in G1b: 0.909 vs 0.901 (noise). Not adopted
-[x] Continued fine-tuning of the deployed BERT on real titles (dates up to 30 Oct) + equal synthetic replay
-    ("R1", 13 min on 2 CPU threads): later-date test (890 titles, 140 protest) F1 0.869 vs 0.821
-    (+0.047, 95% CI +0.013..+0.086), AP 0.940 vs 0.893. NOT deployed yet: the model was not saved
+2. HEADLINE FILTER S2 (BERT)
+----------------------------
+Model: model finetuning/runs/20261021_112129_bert_protest (trained by model finetuning/bert_finetune.ipynb)
+[x] Checked on 1,773 real titles of 29 Oct - 2 Nov (labelled by title only, generous): at 0.7 P 0.82 R 0.82 F1 0.82
+[x] Cheaper replacements (SetFit 0.78, TF-IDF 0.75, Model2Vec 0.74): none beats BERT. Not adopted
+[x] Continued fine-tuning on real titles + synthetic replay ("R1"): later-date test F1 0.869 vs 0.821
+    (+0.047, 95% CI +0.013..+0.086). NOT deployed: the model was not saved
 [ ] Decide: deploy R1 (retrain on all dates, save under model finetuning/runs/, keep the 1,773 labels in the
-    project). The labels are still only in the session scratchpad
-[x] Every scored title (also rejected ones) is stored with its BERT score in osint.db, table `titles`
-    (s2b type where it ran), since 2026-11-09: S2 can be evaluated on future runs without re-reading feeds
-[ ] Training on 6 CPU threads crashed the PC: keep heavy jobs at 2-4 threads, low priority
+    project; they are only in an old session scratchpad)
+[x] Every scored title (kept or not) is stored with its BERT score in osint.db, table `titles` (since 2026-11-09)
 
 
-2. PROTEST TYPE CLASSIFIER  (done)
-----------------------------------
-Workspace: Osint V3/protest classifier/  (README.txt, evaluate_ideas.ipynb, protest_classifier.pptx)
-[x] Dataset: train.csv 6,082 synthetic titles, test.csv 992 real titles; single label per title
-    (multi-type articles dropped; protesta + flash_mob -> manifestazione_corteo)
-[x] Compared keyword rules, TF-IDF, embeddings, ensembles, small NNs, fine-tuned BERT (dropped: 40 ms/title)
-[x] Winner G1b (TF-IDF + event-shape detectors): macro-F1 0.901, 0.3 ms/title
-[x] Pipeline stage: pipeline/s2b_event_type.py, runs after the BERT filter and drops "none"
-    before articles are downloaded (model saved in model finetuning/runs/event_type_g1b.pkl)
+3. PROTEST TYPE S2b  (done)
+---------------------------
+Workspace: protest classifier/  (README.txt, evaluate_ideas.ipynb, protest_classifier.pptx)
+[x] Winner G1b (TF-IDF + event-shape detectors): macro-F1 0.901 on 992 real titles, 0.3 ms/title
+    (model finetuning/runs/event_type_g1b.pkl)
 [ ] Title only so far: compare with article text once more real labelled articles exist
 [ ] More real labelled titles: test has only 47-139 per protest class
 
 
-3. DATE AND HOUR  (done)
-------------------------
-Workspace: Osint V3/protest classifier/date extractor/  (README.txt, evaluate_dates.ipynb)
-[x] Benchmark on 286 seed articles: regex rules beat dateparser and GLiNER (dropped: 1 s/article);
-    rankers/ensembles at most +2 points
-[x] Pipeline stage: pipeline/s6_date_time.py (D3 date 0.84, H1 hour F1 0.63, <1 ms/article),
-    publication time converted to Rome time
+4. DATE AND HOUR S6  (done)
+---------------------------
+Workspace: protest classifier/date extractor/  (README.txt, evaluate_dates.ipynb)
+[x] Regex rules (date 0.84, hour F1 0.63, <1 ms/article); dateparser, GLiNER and rankers no better
 [ ] Calendar articles (strike lists with many dates): emit one event per date instead of one date
-[ ] Gold hours are incomplete: label start times Claude left empty, then re-score
+[ ] Gold hours are incomplete: label start times left empty, then re-score
 [ ] "il corteo di sabato" in a Tuesday article = last Saturday, the rule picks the next one
 
 
-4. GEOCODING  (in progress)
----------------------------
-Workspace: Osint V3/geocoding/  (geolab.py, evaluate_geocoding.ipynb, gold.json, geonames/)
-[x] Offline gazetteer: GeoNames IT.txt (71k places, 7,896 comuni) + ISTAT comuni list
-[x] Test set: 1,095 names in context (GLiNER candidates, seed cities, synthetic), gold by comune
-[x] City level, offline: G6 (comune > seat > district > hamlet, hamlet/foreign guards from article
-    context) 0.980 accuracy, 0.7% wrong pins, <1 ms/name. V2-style naive lookup: 0.57
-[ ] Score Nominatim (V2 method) and GeoNames + Nominatim fallback for cities (cache filled; run was cut)
-[x] Address extraction: regex candidates (streets, squares, public buildings) + scoring, abstains when
-    weak (evaluate_addresses.ipynb). Pin within 1 km of the true spot (TEST, n=86): city pin only 0.34,
-    A3 scored 0.72 (12.8% wrong address pins), pipeline rule A6 0.63 (4.7% wrong address pins)
-[x] Pipeline stage: pipeline/s7_geocode.py (city offline G6, address via Nominatim kept only inside the
-    comune and near the city's name, else city pin; precision address / city / none)
-[x] Map MVP: visualization/map.html (ASCII satellite map from ascii_map + event markers + dashed popups,
-    filters by date/type, event list), rebuilt by every daily run; python visualization/build_map.py
-[ ] Map: events without a pin (39 of 128 on the first run) are not shown; foreign events have no map
+5. GEOCODING S7
+---------------
+Workspace: geocoding/  (geolab.py, evaluate_geocoding.ipynb, gold.json, geonames/)
+[x] City level, offline: GeoNames + ISTAT, rules comune > seat > district > hamlet with context guards:
+    0.980 on 1,095 names, 0.7% wrong pins, <1 ms/name (V2-style Nominatim lookup: 0.57)
+[x] Address: candidate looked up on Nominatim, kept only inside the comune and near the city's name,
+    else city pin; precision address / city / none
+[x] Map: visualization/map.html, rebuilt by every daily run (python visualization/build_map.py)
+[x] Test runs on another --db write <db>_map.html next to that db instead of overwriting map.html (2026-11-10)
+[ ] Score Nominatim and GeoNames + Nominatim fallback for cities (cache filled; run was cut)
+[ ] Map: events without a pin are not shown (147 of 555); foreign events have no map
 
 
-4b. MULTI-EVENT ARTICLES  (studied, not in the pipeline yet)
+5a. MEETING PLACE (ADDRESS) CLASSIFIER  (BERTino is the pipeline default since 2026-11-10)
+------------------------------------------------------------------------------------------
+Workspace: event city/Bert_For_address_extraction_playground/  (README.txt, labeled_locations/)
+[x] Candidates: street patterns + GLiNER places (indirizzo / piazza / edificio): the true place is among them in
+    0.81 of articles
+[x] Labels: 1,092 real articles read by hand + 11,000 synthetic
+[x] Test on 331 newer articles: regression 0.858, BERTino real only 0.894, BERTino + 2,000 synthetic 0.921
+    (vs regression +0.063, CI +0.03..+0.10). Model in model finetuning/runs/address_bertino (261 MB, not in git);
+    threshold 0.5, 2 threads, ~0.4 s/article. Options: --address-method classifier | rules
+[x] First 257-feed run: 74 of 252 articles got a street pin (rules before: 38 of 338)
+[x] MLP / GRU / LSTM from scratch vs the regression: no clear gain (Tests_on_Neural_Nets/README.txt)
+[ ] Retrain BERTino on all 1,092 real articles + synthetic (now trained on the 321 older ones)
+[ ] Optional: CUDA PyTorch in a V3 .venv (RTX 3060 present, current torch is CPU-only): training ~10x faster
+[ ] Check a week of street pins: Nominatim check passed, right spot
+[ ] Labels are one reader's (Claude); a second reader on a sample would measure agreement
+
+
+5b. MULTI-EVENT ARTICLES  (studied, not in the pipeline yet)
 ------------------------------------------------------------
-Workspace: Osint V3/multi-event_extraction/  (README.txt, splitter.py, data/gold.txt, slides/multi_event.pptx)
-[x] Read the 3 suggested documents: DEEIA needs given triggers + GPU + English roles; GRIT ("Cornell") merges
-    multi-event articles into one template; Dukic et al. extract the main event only. None fits as is.
-[x] Gold: 410 articles (none 51, single 185, multi 103, calendar 71), events = comune + day
-[x] TEST event F1: today 0.54, rules 0.64, trained candidate filter + router 0.67 (precision 0.79),
-    ~10 ms + parsing per article; MiniLM sentence clustering 0.50 and 20-40x slower
+Workspace: multi-event_extraction/  (README.txt, splitter.py, data/gold.txt, slides/multi_event.pptx)
+[x] Gold: 410 articles; TEST event F1: today 0.54, rules 0.64, trained candidate filter + router 0.67
 [ ] Make it a stage (candidates -> router -> filter), then s6/s7 per event
 [ ] db: article_events link table (one article -> several events)
 [ ] Calendars (71 of 410): route apart or skip for the map
-[x] splitter.py list-line regex knew only Sep-Nov; now every month (from s6_date_time.MONTHS). TEST scores
-    unchanged (gold is Sep-Nov), but dated lines from December on count again
-[ ] Review gold.txt (one annotator, labelled from protest sentences only) and add daily-run articles
+[ ] Review gold.txt (one annotator) and add daily-run articles
 
 
-5. PIPELINE
------------
-[x] Daily run: pipeline/daily.py + pipeline/db.py (SQLite data/osint.db). Seen items (URL / title
-    fingerprints, kept 14 days) are skipped before scoring, so nothing is downloaded twice; network
-    failures are retried next run; models load only when needed; each run logged in `runs`
-[x] Same event from several outlets: same comune + date +-1 day, both dates written in the articles
-    (not the publication-date fallback), titles sharing words (>= 0.15, >= 0.30 across types) -> one event.
-    Tightened after the first full run (2026-10-29): the loose rule had merged unrelated Milano/Roma
-    articles (6 into one event). db.rebuild_events() regroups stored articles after rule changes.
-[x] Scheduled: Task Scheduler "OSINT V3 daily", 08:00, runs late if the PC was off (run_daily.bat,
-    log in data/daily.log). First full run: 1,726 items -> 128 articles -> 123 events, 7 minutes
+6. PIPELINE AND FEEDS
+---------------------
+[x] Daily run (pipeline/daily.py + db.py, data/osint.db): seen fingerprints (14 days), retries on network
+    failures, models load only when needed, every run logged in `runs` with per-stage seconds
+[x] Same event from several outlets: same comune, dates +-1 day, titles sharing words -> one event
+    (db.rebuild_events() regroups stored articles after rule changes)
+[x] Scheduled task "OSINT V3 daily", 08:00, runs late if the PC was off (run_daily.bat)
+[x] Feeds 77 -> 257 (2026-11-10): RSS/discover_feeds.py (site list) and RSS/discover_gnews.py (Google News
+    search), ratings in RSS/candidate_feeds*.csv. Old list in git history. First run: 747 s, 252 articles,
+    226 new events; slowest: GLiNER 285 s, title scoring 124 s, geocoding 116 s, BERTino 102 s
+[ ] ~2026-11-17: drop new feeds with no protest titles (titles table has source + score)
+[ ] No feed / refused: FAI, NO TAV Torino, Spinta dal Bass, Rifondazione, Ultima Generazione, Resistenze;
+    CARC and VicenzaToday (403); USB (feed stopped 2026-10-09)
+[ ] PER_FEED is 200 (titles read per feed): the "40 per feed" request would lower it; decide
 [ ] Consider running twice a day (busy feeds keep only their latest items)
-[ ] Event matching only tested on one small run: check merges on a week of real data
-[ ] Run sample_pipeline.ipynb end to end with the new stages (s2b, s5, s6, s7 not yet run there)
+[ ] Check event merges on a week of real data
+[ ] Run pipeline/sample_pipeline.ipynb end to end with the new stages (s2b, s5, s6, s7 not yet run there)
 
 
-6. QUALITY FIXES
+7. QUALITY FIXES
 ----------------
 [ ] Cut false city hits in S4 (e.g. "Zadra", "Meta", "Celere", "Vinted", "TrentoToday")
-[x] Title cities are used: S5 takes the title comune first
 [ ] Blocked (403) and paywalled pages are dropped; consider falling back to the title
 [ ] Aggregator: records with no date and no city are grouped together as one "event"
 [ ] Aggregator: remove exact duplicate articles (same URL) before grouping
-[ ] Aggregator: 1005.txt, 1010.txt, 1012.txt are skipped (only *.json is read)
+[x] Claude_Input 1005.txt, 1010.txt, 1012.txt and 1103.js renamed to .json (valid JSON, were skipped): scripts
+    that rebuild data from Claude_Input/*.json now include them (published results used the older set)
 
 
-7. CLEANUP
-----------
-[ ] Remove duplicated helpers from the notebooks (norm_key, mask_dates, prep, feed and
-    article fetching) and import them from pipeline/
-[ ] Decide what to keep of protest_locations_synth_v1.jsonl (26 MB; used by the ranker and the
-    geocoding test set)
-[ ] Re-run the copied notebooks in V3 so their saved outputs no longer show V2 paths
-[ ] Notebooks are run with a script, so evaluate_*.ipynb have no saved outputs (nbconvert not installed)
+8. HOUSEKEEPING
+---------------
+[x] 2026-11-10 tidy: deleted the old title BERT (20261001_152910), the playground BERTino copies (scores kept),
+    old and test databases, logs, superseded aggregated snapshots (newest contains them all), mapping_v3.pptx
+    (superseded by slides/pipeline_v3.pptx; in git history), the old bert_finetune notebook; the notebook that
+    trained the deployed model is now model finetuning/bert_finetune.ipynb
+[ ] Commit: nothing since 2026-11-03 is committed
+[ ] Remove duplicated helpers from the notebooks (norm_key, mask_dates, prep, feed and article fetching) and
+    import them from pipeline/
+[ ] Decide what to keep of synthetic data/protest_locations_synth_v1.jsonl (26 MB, not in git; used by
+    geocoding/build_testset.py and the playground's convert_synthetic.py)
+[ ] Re-run the copied notebooks so their saved outputs no longer show V2 paths (nbconvert not installed)

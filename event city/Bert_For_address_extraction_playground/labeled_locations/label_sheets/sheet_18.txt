@@ -1,0 +1,24 @@
+# sheet 18 · search:1069-1091 · read 2026-11-09
+search:1069 | 2=1
+search:1070 | none
+search:1071 | none
+search:1072 | 2=1 | note=piazza del Popolo is an earlier rally
+search:1073 | none
+search:1074 | 2=1
+search:1075 | none
+search:1076 | none | note=book tour venues
+search:1077 | 2=1
+search:1078 | none
+search:1079 | none
+search:1080 | none
+search:1081 | none
+search:1082 | 2=1,2 | 1=3
+search:1083 | none
+search:1084 | none
+search:1085 | none
+search:1086 | 2=1,2
+search:1087 | none
+search:1088 | none
+search:1089 | none
+search:1090 | 2=3 | 1=1,4
+search:1091 | 2=5,6 | 1=3

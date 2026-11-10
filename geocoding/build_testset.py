@@ -3,7 +3,7 @@
     python build_testset.py
 
 Sources (column src):
-  cand   every city candidate GLiNER found in 209 real articles (V2 labeled_articles/1.jsonl, read only)
+  cand   every city candidate GLiNER found in 209 real articles (data/v2_labeled_articles.jsonl, copied from V2 labeled_articles/1.jsonl)
   seed   event cities of the Claude seed records (multi-city strings split), text from date extractor/data.csv
   synth  one row per synthetic (city, region, in Italy) of protest_locations_synth_v1.jsonl; gold region known
 Columns: id, src, name, title, text, synth_region, synth_in_italy
@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-V2_LABELED = ROOT.parent / "OSINT V2" / "NER and Event Extraction" / "articles" / "labeled_articles" / "1.jsonl"
+V2_LABELED = HERE / "data" / "v2_labeled_articles.jsonl"   # copied from OSINT V2 labeled_articles/1.jsonl
 
 rows = []
 # 1. GLiNER candidates in real articles

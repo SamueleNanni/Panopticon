@@ -1,0 +1,105 @@
+source,domain,category,rss_feed_url,status,n_items,newest,per_day,protest,protest_share,example,protest_per_week,stale
+PerugiaToday,perugiatoday.it,local,https://www.perugiatoday.it/rss,already in the pipeline,25.0,2026-11-10,25.0,0.0,0.0,Occupazione abusiva all'ex patronato: residenti riprendono tutto. Oggi lo sgombero,0.0,False
+USB,usb.it,movement,https://www.usb.it/rss.feed,found,30.0,2026-10-09,0.0,21.0,0.7,Manifestazioni in tutta Italia per lo sciopero generale contro la finanziaria di guerra: sabato 29 tutte e tutti a Roma ,0.0,True
+Contropiano,contropiano.org,movement,https://contropiano.org/feed,found,10.0,2026-11-10,10.0,6.0,0.6,"Il 12 dicembre manifestazione nazionale, per le dimissioni del governo, contro il carovita e la guerra",42.0,False
+Extinction Rebellion Italia,extinctionrebellion.it,movement,https://extinctionrebellion.it/feed.xml,found,10.0,2026-10-22,0.1,6.0,0.6,"Centinaia di attivisti per la giustizia climatica e sociale bloccano Cheminova, azienda danese di pesticidi",0.4,False
+Rivoluzione (Tendenza Marxista),rivoluzione.red,movement,https://www.rivoluzione.red/feed/,found,10.0,2026-11-09,0.9,6.0,0.6,"Lottiamo contro i miliardari, non contro i migranti!",3.8,False
+TriestePrima,triesteprima.it,local,https://www.triesteprima.it/rss,found,25.0,2026-11-09,19.8,6.0,0.24,"""Basta morti in strada"", la protesta per l'accoglienza arriva in piazza Unità",33.3,False
+VareseNews,varesenews.it,local,https://www.varesenews.it/feed/,found,100.0,2026-11-10,96.8,5.0,0.05,Sanità - I Consultori familiari di Asst Sette Laghi chiudono per un giorno per formazione del personale -  - Varese News,33.9,False
+Rete dei Comunisti,retedeicomunisti.net,movement,https://www.retedeicomunisti.net/feed/,found,10.0,2026-11-07,0.4,4.0,0.4,Continua l’accanimento contro i palestinesi in Italia,1.1,False
+Potere al Popolo,poterealpopolo.org,movement,https://poterealpopolo.org/feed/,found,10.0,2026-11-09,0.2,4.0,0.4,Dalle piazze del 24 ottobre allo sciopero generale del 30 ottobre,0.6,False
+Radio Blackout,radioblackout.org,movement,https://radioblackout.org/feed/,found,22.0,2026-11-09,6.7,4.0,0.182,Stop Dirty Datacenters 2026: contributi locali e internazionali dalle lotte@1,8.5,False
+ParmaToday,parmatoday.it,local,https://www.parmatoday.it/rss,found,25.0,2026-11-10,25.0,4.0,0.16,"I Giovani Democratici alla manifestazione antifascista: ""Nelle strade di Parma per difendere i nostri valori""",28.0,False
+FoggiaToday,foggiatoday.it,local,https://www.foggiatoday.it/rss,found,25.0,2026-11-10,25.0,4.0,0.16,"Dal carcere ai supermercati, Foggia si mobilita per la Colletta Alimentare: attesi 2mila volontari",28.0,False
+MessinaToday,messinatoday.it,local,https://www.messinatoday.it/rss,found,25.0,2026-11-10,25.0,4.0,0.16,"Tutti in strada tra bandiere e cori, a Taormina scioperano i dipendenti comunali",28.0,False
+Cosenza Channel,cosenzachannel.it,local,https://www.cosenzachannel.it/sitemaps/cosenza/rss,found,100.0,2026-11-10,38.1,4.0,0.04,"Emergenza-urgenza in Calabria, il 12 novembre protesta alla Cittadella: «Ambulanze insufficienti e soccorsi fino a 50 mi",10.7,False
+Global Project,globalproject.info,movement,https://globalproject.info/feed,found,15.0,2026-11-10,1.2,3.0,0.2,Il 30 ottobre docenti e corpo studentesco insieme nelle piazze di tutta Italia,1.7,False
+TorinoToday,torinotoday.it,local,https://www.torinotoday.it/rss,found,25.0,2026-11-10,25.0,3.0,0.12,"Palazzo Nuovo occupato, la rettrice Prandi: ""Disponibilità al dialogo, occupazioni non condizionino la vita democratica ",21.0,False
+RiminiToday,riminitoday.it,local,https://www.riminitoday.it/rss,found,25.0,2026-11-10,24.9,3.0,0.12,"Assistenza domiciliare, protesta davanti al Comune. ""Non possiamo pagare di tasca nostra per lavorare""",20.9,False
+BrindisiReport,brindisireport.it,local,https://www.brindisireport.it/rss,found,25.0,2026-11-10,25.0,3.0,0.12,"Agricoltura in crisi, il Movimento 5 stelle aderisce alla mobilitazione di Carovigno",21.0,False
+IlPescara,ilpescara.it,local,https://www.ilpescara.it/rss,found,25.0,2026-11-10,25.0,3.0,0.12,"Crisi economica e proteste, assemblea dei Giovani Democratici a Pescara: ""Trasformare il dissenso in proposte""",21.0,False
+Il Dolomiti,ildolomiti.it,local,https://www.ildolomiti.it/rss.xml,found,50.0,2026-11-10,50.0,3.0,0.06,"""Un 'No' per difendere ciò che non ha prezzo"", il Parco contro l'apertura di Kfc: ""L'omologazione economica ferisce l'id",21.0,False
+ADL Cobas,adlcobas.it,movement,https://www.adlcobas.it/feed/,found,6.0,2026-11-09,0.5,2.0,0.333,Domani venerdì 30 ottobre anche la scuola scende in piazza,1.2,False
+Anarres (Torino),anarresinfo.org,movement,https://www.anarresinfo.org/feed/,found,10.0,2026-05-31,0.2,2.0,0.2,Antimilitaristi a Porta Susa contro i treni di guerra,0.3,True
+Milano in Movimento,milanoinmovimento.com,movement,https://milanoinmovimento.com/feed/,found,10.0,2026-11-10,1.8,2.0,0.2,Operazione repressiva per il corteo del 31 gennaio in difesa di Askatasuna,2.5,False
+Ex OPG Je so' pazzo,jesopazzo.org,movement,https://jesopazzo.org/feed/,found,10.0,2026-06-02,0.0,2.0,0.2,"Osiamo inventare l’avvenire! Verso la manifestazione del 20 giugno, firma l’appello!",0.0,True
+No Grandi Navi,nograndinavi.it,movement,https://www.nograndinavi.it/feed/,found,10.0,2021-06-02,0.0,2.0,0.2,AIUTACI A DIFENDERE VENEZIA! SOSTIENI IL COMITATO!,0.0,True
+Sinistra Anticapitalista,anticapitalista.org,movement,https://anticapitalista.org/feed/,found,10.0,2026-11-09,1.2,2.0,0.2,Studenti e classe lavoratrice uniti per un movimento di massa contro il Governo,1.7,False
+La Città Futura,lacittafutura.it,movement,https://www.lacittafutura.it/feed/,found,10.0,2026-11-09,1.0,2.0,0.2,Generalizziamo anche la giornata di sciopero nazionale indetto dalla burocrazia della Cgil per il 20 di novembre,1.4,False
+ANPI,anpi.it,movement,https://www.anpi.it/rss.xml,found,10.0,2026-11-07,0.3,2.0,0.2,"""La vicenda di 𝗡𝗮𝗷𝗺𝗲𝗵 𝗔𝗺𝗶𝗻𝗶 si inserisce nel contesto della dura repressione delle proteste nazionali che stanno attrave",0.4,False
+Weapon Watch,weaponwatch.net,movement,https://www.weaponwatch.net/feed/,found,10.0,2026-11-07,0.1,2.0,0.2,"Livorno: transito di mezzi militari, reazione del sindaco e mobilitazione dei portuali",0.1,False
+La Pressa (Modena),lapressa.it,local,https://www.lapressa.it/rss.xml,found,20.0,2026-11-10,14.3,2.0,0.1,Il ‘campo largo’ del Pd in ritardo su tutto? Ci pensa Landini con la sua Cgil e lo sciopero generale,10.0,False
+CesenaToday,cesenatoday.it,local,https://www.cesenatoday.it/rss,found,25.0,2026-11-09,25.0,2.0,0.08,"Hera, sciopero nelle telecomunicazioni: possibili disagi ai call center",14.0,False
+SalernoToday,salernotoday.it,local,https://www.salernotoday.it/rss,found,25.0,2026-11-10,25.0,2.0,0.08,Scontro sui nuovi turni a Salerno Mobilità: i sindacati attivano la Prefettura e minacciano lo sciopero,14.0,False
+L'Unione Sarda,unionesarda.it,local,https://www.unionesarda.it/sitemaps/rss,found,100.0,2026-11-10,100.0,2.0,0.02,"Sanità negata, la città scende in piazza",14.0,False
+Sardegna Live,sardegnalive.net,local,https://www.sardegnalive.net/sitemaps/rss,found,100.0,2026-11-10,37.9,2.0,0.02,Allarme roditori a Cagliari: chiusa temporaneamente una scuola dell’infanzia per derattizzazione,5.3,False
+Radio Onda Rossa,ondarossa.info,movement,https://www.ondarossa.info/feed/,found,10.0,2026-11-09,0.7,1.0,0.1,[Impatto - voci contro le nocività] No al ritorno al nucleare,0.5,False
+Radio Città Fujiko,radiocittafujiko.it,movement,https://www.radiocittafujiko.it/feed/,found,10.0,2026-11-10,9.8,1.0,0.1,"Vicolo Bolognetti, la lettera dei genitori per riaprire la portineria sociale",6.9,False
+DINAMOpress,dinamopress.it,movement,https://www.dinamopress.it/feed/,found,10.0,2026-11-09,1.4,1.0,0.1,"Marsiglia, dal caos alla vita: un popolo contro le proprie istituzioni",1.0,False
+Senza Tregua (FGC),senzatregua.it,movement,https://www.senzatregua.it/feed/,found,10.0,2026-05-09,0.0,1.0,0.1,La lotta dei metalmeccanici per il rinnovo del CCNL: un’occasione di riscossa per tutta la classe operaia,0.0,True
+Partito Comunista Italiano,ilpartitocomunistaitaliano.it,movement,https://www.ilpartitocomunistaitaliano.it/feed/,found,10.0,2026-11-08,1.0,1.0,0.1,"L’oltraggiosa risposta del governo alle manifestazioni degli studenti: nuovi tagli al personale della scuola, altri sold",0.7,False
+Reggio Sera,reggiosera.it,local,https://www.reggiosera.it/feed/,found,10.0,2026-11-10,10.0,1.0,0.1,"Contratto fermo, lavoratori e ballerini protestano sul palco del Valli",7.0,False
+Corriere della Calabria,corrieredellacalabria.it,local,https://www.corrieredellacalabria.it/feed/,found,10.0,2026-11-10,10.0,1.0,0.1,"Manovra, sanità pubblica in piazza contro il definanziamento",7.0,False
+Genova24,genova24.it,local,https://www.genova24.it/feed/,found,15.0,2026-11-10,15.0,1.0,0.067,"Fumi, miasmi e una scuola “troppo vicina”: a Casella si accende lo scontro sull’impianto bitumi Comac",7.0,False
+Cuneo24,cuneo24.it,local,https://www.cuneo24.it/feed/,found,15.0,2026-11-10,15.0,1.0,0.067,Cuneo rafforza il contrasto all’abbandono dei mozziconi,7.0,False
+Torino Oggi,torinoggi.it,local,https://www.torinoggi.it/rss.xml,found,20.0,2026-11-10,20.0,1.0,0.05,"Buio pesto in periferia, scatta la protesta dei residenti di Barriera di Milano",7.0,False
+BlogSicilia,blogsicilia.it,local,https://www.blogsicilia.it/feed/,found,20.0,2026-11-10,20.0,1.0,0.05,"Borse di studio, i Giovani Autonomisti chiedono un piano regionale per tutti gli studenti idonei",7.0,False
+RomaToday,romatoday.it,local,https://www.romatoday.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,"Blocco del traffico a Roma, il 15 novembre sarà domenica ecologica",7.0,False
+ModenaToday,modenatoday.it,local,https://www.modenatoday.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,Hera: mercoledì 11 novembre possibili disservizi al call center causa sciopero di settore,7.0,False
+IlPiacenza,ilpiacenza.it,local,https://www.ilpiacenza.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,"Spi Cgil: «Il potere d’acquisto delle pensioni va difeso. In piazza per servizi, diritti e dignità»",7.0,False
+LivornoToday,livornotoday.it,local,https://www.livornotoday.it/rss,found,25.0,2026-11-10,14.5,1.0,0.04,"Lavoratori dei servizi museali e bibliotecari, chiuso lo stato di agitazione. Usb: ""Risultati sugli stipendi. Ora avanti",4.1,False
+ArezzoNotizie,arezzonotizie.it,local,https://www.arezzonotizie.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,"Tiemme, sciopero nazionale del 20 novembre: ecco le corse garantite",7.0,False
+TrevisoToday,trevisotoday.it,local,https://www.trevisotoday.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,Roncade rilancia la lettura: scambio di libri e prestito a domicilio,7.0,False
+NovaraToday,novaratoday.it,local,https://www.novaratoday.it/rss,found,25.0,2026-11-10,13.0,1.0,0.04,"Emergenza abitativa, 325 sfratti a Novara: protesta davanti alla Prefettura",3.6,False
+MonzaToday,monzatoday.it,local,https://www.monzatoday.it/rss,found,25.0,2026-11-10,15.8,1.0,0.04,"Monza, nuovo sciopero del trasporto pubblico: autobus a rischio",4.4,False
+FrosinoneToday,frosinonetoday.it,local,https://www.frosinonetoday.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,"Frosinone, domenica ecologica il 22 novembre: stop alle auto dalle 8 alle 18",7.0,False
+ReggioToday,reggiotoday.it,local,https://www.reggiotoday.it/rss,found,25.0,2026-11-10,24.5,1.0,0.04,Da Polistena un sit in di solidarietà e due proposte per le imprese colpite da intimidazioni criminali,6.9,False
+AgrigentoNotizie,agrigentonotizie.it,local,https://www.agrigentonotizie.it/rss,found,25.0,2026-11-10,25.0,1.0,0.04,"Manifestarono contro la tendopoli a Lampedusa: assolti ""perché non è reato"" vicesindaco, ex sindaco e attivista",7.0,False
+Cronache Ancona,cronacheancona.it,local,https://www.cronacheancona.it/feed/,found,25.0,2026-11-10,25.0,1.0,0.04,Ubriachi al volante  finiscono contro le auto in sosta:  patenti ritirate,7.0,False
+Città della Spezia,cittadellaspezia.com,local,https://www.cittadellaspezia.com/feed/,found,30.0,2026-11-10,30.0,1.0,0.033,Carenza di personale e rischio accentramento: protesta sotto Palazzo civico per la sanità spezzina,6.9,False
+Cronache Maceratesi,cronachemaceratesi.it,local,https://www.cronachemaceratesi.it/feed/,found,60.0,2026-11-10,22.6,1.0,0.017,Protesta di otto operai su una gru:  scendono dopo quattro ore,2.7,False
+Abitare nella crisi,abitarenellacrisi.org,movement,https://www.abitarenellacrisi.org/feed/,found,10.0,2026-09-27,0.1,0.0,0.0,Voidling Bound Guide to Evolving Powerful Space Beasts,0.0,True
+BresciaToday,bresciatoday.it,local,https://www.bresciatoday.it/rss,found,25.0,2026-11-10,12.4,0.0,0.0,"Padenghe sul Garda: Mercatino ""Filari Creativi""",0.0,False
+ForlìToday,forlitoday.it,local,https://www.forlitoday.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,Nuova segnaletica orizzontale: chiusura notturna per il casello di Forlì,0.0,False
+RavennaToday,ravennatoday.it,local,https://www.ravennatoday.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,"Bagnacavallo, è ricco il calendario di iniziative contro la violenza sulle donne",0.0,False
+VeronaSera,veronasera.it,local,https://www.veronasera.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,"""Voci in ricerca""",0.0,False
+UdineToday,udinetoday.it,local,https://www.udinetoday.it/rss,found,25.0,2026-11-10,13.5,0.0,0.0,"Auto fuori strada sulla tangenziale, invade la carreggiata opposta",0.0,False
+LeccoToday,leccotoday.it,local,https://www.leccotoday.it/rss,found,25.0,2026-11-10,15.3,0.0,0.0,"""Sì al ponte di Paderno, ma con investimenti infrastrutturali per reggere l'impatto""",0.0,False
+LatinaToday,latinatoday.it,local,https://www.latinatoday.it/rss,found,25.0,2026-11-10,16.3,0.0,0.0,"Crisi in Comune, FdI difende la sindaca: ""Pieno sostegno. Ora realizziamo il programma""",0.0,False
+CasertaNews,casertanews.it,local,https://www.casertanews.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,Nuovo asfalto sulla Nazionale Appia a costo zero per il Comune,0.0,False
+LeccePrima,lecceprima.it,local,https://www.lecceprima.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,Ricetta contro lo spopolamento: “Zero tasse per gli under 40 con l’avanzo di bilancio”,0.0,False
+ChietiToday,chietitoday.it,local,https://www.chietitoday.it/rss,found,25.0,2026-11-10,25.0,0.0,0.0,Ispezioni nelle gallerie: chiusure lungo il tratto autostradale tra Chieti e Francavilla al Mare,0.0,False
+TerniToday,ternitoday.it,local,https://www.ternitoday.it/rss,found,25.0,2026-11-10,13.5,0.0,0.0,"Il mazzo di fiori, il minuto di silenzio e la curva della Ternana senza striscioni: “Scioccati per la scomparsa di Diego",0.0,False
+Bergamonews,bergamonews.it,local,https://www.bergamonews.it/feed/,found,10.0,2026-11-10,10.0,0.0,0.0,"Tra via Mai e via Casalino chiude il porticato dell’ex bancomat, usato come rifugio dai senzatetto",0.0,False
+Riviera24,riviera24.it,local,https://www.riviera24.it/feed/,found,10.0,2026-11-10,10.0,0.0,0.0,"Bordighera, la Croce Rossa porta a domicilio ricette e farmaci: servizio dal 16 novembre",0.0,False
+Estense (Ferrara),estense.com,local,https://www.estense.com/feed/,found,22.0,2026-11-09,22.0,0.0,0.0,Strappa la bimba di 4 anni dalle braccia della madre. Lo blocca la nonna,0.0,False
+Bologna2000,bologna2000.com,local,https://www.bologna2000.com/feed/,found,10.0,2026-11-10,10.0,0.0,0.0,"Inquinamento luminoso, quando la luce disturba la salute",0.0,False
+Salto.bz,salto.bz,local,https://salto.bz/it/rss.xml,found,10.0,2026-11-10,10.0,0.0,0.0,Allein zu acht,0.0,False
+Umbria24,umbria24.it,local,https://www.umbria24.it/feed/,found,10.0,2026-11-10,10.0,0.0,0.0,"Castiglione del Lago, sesso a pagamento in un magazzino vicino alla stazione",0.0,False
+Tuscia Web,tusciaweb.eu,local,https://www.tusciaweb.eu/feed/,found,25.0,2026-11-10,25.0,0.0,0.0,"“Non siamo contrari ai lavori pubblici, ma lo sviluppo non può essere contrapposto alla tutela ambientale”",0.0,False
+Firenze Post,firenzepost.it,local,https://www.firenzepost.it/feed/,found,9.0,2026-11-10,9.0,0.0,0.0,"Arezzo: scontro fra auto e pullman, 6 feriti",0.0,False
+Il Lametino,illametino.it,local,https://www.illametino.it/index.php?format=feed&type=rss,found,30.0,2026-11-10,30.0,0.0,0.0,"Lamezia, danneggiata panchina rossa in via Torre in memoria del femminicidio di Rosetta Fazzari",0.0,False
+NapoliClick,napoliclick.it,local,https://www.napoliclick.it/feed/,found,10.0,2026-11-10,4.9,0.0,0.0,Case gratis per dieci anni: la Regione Calabria regala cinquanta abitazioni per chi vuole cambiare vita,0.0,False
+Internapoli,internapoli.it,local,https://www.internapoli.it/feed/,found,30.0,2026-11-10,30.0,0.0,0.0,"Fuga contromano da Scampia fino alla Circumvallazione, arrestato 48enne",0.0,False
+IrpiniaNews,irpinianews.it,local,https://www.irpinianews.it/feed/,found,15.0,2026-11-10,15.0,0.0,0.0,"Irpinia, i Carabinieri denunciano due imprenditori per reati ambientali",0.0,False
+Radio Sherwood,radiosherwood.it,movement,,no feed found,,,,,,,,False
+Round Robin,roundrobin.info,movement,,no feed found,,,,,,,,False
+Il Rovescio,ilrovescio.info,movement,,no feed found,,,,,,,,False
+Federazione Anarchica Italiana,federazioneanarchica.org,movement,,no feed found,,,,,,,,False
+Askatasuna,askatasuna.org,movement,,no feed found,,,,,,,,False
+Clash City Workers,clashcityworkers.org,movement,,no feed found,,,,,,,,False
+NO TAV Torino,notavtorino.org,movement,,no feed found,,,,,,,,False
+Spinta dal Bass,spintadalbass.org,movement,,no feed found,,,,,,,,False
+A Foras (Sardegna),aforas.noblogs.org,movement,,no feed found,,,,,,,,False
+Ultima Generazione,ultima-generazione.com,movement,,no feed found,,,,,,,,False
+Partito dei CARC,carc.it,movement,,no feed found,,,,,,,,False
+Rifondazione Comunista,rifondazione.it,movement,,no feed found,,,,,,,,False
+Partito Comunista dei Lavoratori,pclavoratori.it,movement,,no feed found,,,,,,,,False
+Il Pane e le Rose,pane-rose.it,movement,,no feed found,,,,,,,,False
+Resistenze.org,resistenze.org,movement,,no feed found,,,,,,,,False
+UIKI Onlus (Kurdistan),uikionlus.org,movement,,no feed found,,,,,,,,False
+VicenzaToday,vicenzatoday.it,local,,no feed found,,,,,,,,False
+SassariToday,sassaritoday.it,local,,no feed found,,,,,,,,False
+SienaToday,sienatoday.it,local,,no feed found,,,,,,,,False
+LivornoPress,livornopress.it,local,,no feed found,,,,,,,,False
+LiveSicilia,livesicilia.it,local,,no feed found,,,,,,,,False

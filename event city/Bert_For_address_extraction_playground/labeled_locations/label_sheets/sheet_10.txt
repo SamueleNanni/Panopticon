@@ -1,0 +1,50 @@
+# sheet 10 · daily:600-648 · read 2026-11-09
+daily:600 | none | note=general piece on school occupations
+daily:601 | 2=4 | 1=5 | note=station and port are past actions
+daily:602 | none
+daily:603 | 1=1,2 | note=Paris march route, no start named
+daily:604 | 2=1,2,3
+daily:605 | 2=2,9 | 1=3,5,10,11,12 | note=Porto Vecchio is the fire site
+daily:606 | 1=6,7,8,9 | note=no start named
+daily:607 | none
+daily:608 | 2=1,2,3
+daily:609 | 2=1 | 1=2
+daily:610 | none
+daily:611 | none
+daily:612 | 2=3,6 | note=Casa del popolo is the name of the sit-in
+daily:613 | 2=2 | 1=1
+daily:614 | none
+daily:615 | none
+daily:616 | none
+daily:617 | none | note=strike at the plant, plant not a candidate
+daily:618 | none
+daily:619 | none | note=occupied school named only in title
+daily:620 | 2=1,2,3,4 | 1=5
+daily:621 | none
+daily:622 | none
+daily:623 | none
+daily:624 | 2=1,2,3
+daily:625 | none
+daily:626 | 2=2,6 | 1=1,3,4,5,7 | note=assembly venue on 13th, march 20th
+daily:627 | none
+daily:628 | none | note=book presentation, not a protest
+daily:629 | none
+daily:630 | none
+daily:631 | none
+daily:632 | none
+daily:633 | none
+daily:634 | 2=1,2
+daily:635 | none
+daily:636 | none
+daily:637 | 2=1
+daily:638 | none
+daily:639 | 2=3,4,7
+daily:640 | none
+daily:641 | none
+daily:642 | none
+daily:643 | 2=1,2,3,5 | 1=4
+daily:644 | none
+daily:645 | none
+daily:646 | none
+daily:647 | none | note=party conference, not a protest
+daily:648 | none

@@ -1,6 +1,6 @@
 EVENT CITY (S5) - which comune is the protest's place
 =====================================================
-Last updated: 2026-11-03
+Last updated: 2026-11-10
 
 The problem
 -----------
@@ -50,6 +50,14 @@ Fresh check: 34 daily-run articles (30 Oct - 2 Nov) not in the training set, lab
   title comune, else first                                         0.824   0.824      45
   classifier                                                       0.882   0.882      21
   E1                                                               0.912   0.912      13   +0.146 [+0.03, +0.27]
+
+Neural nets instead of the logistic regression (2026-11-10, Tests_on_Neural_Nets/README.txt): best GRU 0.864
+vs 0.848 in tuning (2 articles of 125), MLPs no better. Not adopted.
+
+Sub-folders
+  Bert_For_address_extraction_playground/  the address (meeting place) classifier, now pipeline s7 default
+  GLiNER_Playground/                        GLiNER labels and thresholds for s4
+  Tests_on_Neural_Nets/                     MLP / GRU / LSTM vs logistic regression (summary only)
 
 Ideas tried and dropped (scratch runs, 2026-11-03)
   Window text only (Tanev's exact setup)    0.69 in CV: the window words alone are weak on Italian news; the

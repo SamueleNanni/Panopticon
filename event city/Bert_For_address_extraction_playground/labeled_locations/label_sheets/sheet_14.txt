@@ -1,0 +1,61 @@
+# sheet 14 · search:829-888 · read 2026-11-09
+search:829 | none
+search:830 | none
+search:831 | 2=1,4 | 1=3
+search:832 | none
+search:833 | 2=1 | 1=2
+search:834 | none
+search:835 | 2=5 | 1=6,7,8 | note=2 and 3 were the refused route
+search:836 | 2=1
+search:837 | 2=3,4
+search:838 | 2=2,5 | 1=3 | note=the No TAV presidio hut
+search:839 | 2=1,2
+search:840 | none
+search:841 | 2=1,2
+search:842 | none
+search:843 | 2=4 | 1=1,3,5
+search:844 | 2=2,3,5,6 | 1=7,8,9
+search:845 | 1=1
+search:846 | none
+search:847 | 2=1,2
+search:848 | 2=1,2
+search:849 | none
+search:850 | none
+search:851 | none
+search:852 | none
+search:853 | 2=2,4 | 1=6
+search:854 | 2=1
+search:855 | none
+search:856 | 2=1,2
+search:857 | 2=1
+search:858 | 2=1 | 1=2
+search:859 | 2=4,5,6 | 1=7
+search:860 | 2=2 | 1=5
+search:861 | 2=1
+search:862 | 2=1,5 | 1=2,6
+search:863 | 1=3
+search:864 | 2=1 | 1=2
+search:865 | 2=1
+search:866 | 1=4
+search:867 | 1=1,2
+search:868 | none
+search:869 | 2=1
+search:870 | 2=1,2,3,4
+search:871 | 2=2,5 | 1=3,4,6,7,8,9,10,11
+search:872 | 2=1,2,4,5
+search:873 | none
+search:874 | none
+search:875 | none
+search:876 | none
+search:877 | none
+search:878 | none
+search:879 | 1=1
+search:880 | 2=1
+search:881 | 2=2,4,5
+search:882 | 2=1
+search:883 | none
+search:884 | 1=1
+search:885 | 2=1 | 1=2
+search:886 | none
+search:887 | 2=1,2 | 1=3
+search:888 | 2=1 | 1=2,3,4,5,6,7

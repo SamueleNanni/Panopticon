@@ -17,7 +17,8 @@ ROOT = HERE.parent.parent                       # Osint V3
 sys.path.insert(0, str(ROOT))
 from pipeline.s3_fetch_articles import ArticleCache, fetch_articles   # noqa: E402
 
-# one record per URL (the first one seen); .txt files in Claude_Input are not JSON and are skipped
+# one record per URL (the first one seen). 1005, 1010, 1012 and 1103 were renamed to .json on 2026-11-10, so a
+# rebuild now includes them (the reported results used the 286 articles without them)
 recs = {}
 for f in sorted(glob.glob(str(ROOT / "Claude_Input" / "*.json"))):
     for r in json.load(open(f, encoding="utf-8")):

@@ -1,0 +1,61 @@
+# sheet 06 · daily:360-419 · read 2026-11-09
+daily:360 | 1=1 | note=supporters in a courtroom
+daily:361 | none
+daily:362 | 2=2,7,8,9 | note=the kiosk and bar are the topic; the Municipio majority acts as institution
+daily:363 | 2=1
+daily:364 | none
+daily:365 | 2=3
+daily:366 | none | note=candidate 2 is the union's office address
+daily:367 | none
+daily:368 | 2=1
+daily:369 | none
+daily:370 | none
+daily:371 | 1=1,2
+daily:372 | 1=2
+daily:373 | none
+daily:374 | 2=1,8 | 1=2,3,4,5,6,7,9,10,11
+daily:375 | none
+daily:376 | none | note=Palazzo Chigi stands for the government
+daily:377 | none
+daily:378 | 2=1 | 1=2,3,10,13 | note=the rest are bus diversions
+daily:379 | none
+daily:380 | none
+daily:381 | 1=1,3,4,5,6,7,8,9,10,11,12,13,14,18,19 | note=account of where police contained the march
+daily:382 | none
+daily:383 | 1=3
+daily:384 | none
+daily:385 | none
+daily:386 | 2=2,3
+daily:387 | 2=1,2,3 | note=permanent No Tav protest camp
+daily:388 | 2=1,2,3,10
+daily:389 | none | note=protest in the city council over Ca' Roman (the topic)
+daily:390 | 1=1
+daily:391 | none
+daily:392 | 2=2,3
+daily:393 | 2=2 | note=San Siro and Meazza are the topic
+daily:394 | none
+daily:395 | 2=1,2 | 1=3,4
+daily:396 | 2=2 | note=candidate 1 is a phone number
+daily:397 | none
+daily:398 | 2=6 | 1=1,7
+daily:399 | none
+daily:400 | none
+daily:401 | none
+daily:402 | none
+daily:403 | 2=2 | 1=1
+daily:404 | none
+daily:405 | none
+daily:406 | none
+daily:407 | none
+daily:408 | none
+daily:409 | none
+daily:410 | none
+daily:411 | none
+daily:412 | none
+daily:413 | none
+daily:414 | 2=1
+daily:415 | 2=4,6
+daily:416 | none
+daily:417 | none
+daily:418 | 2=4
+daily:419 | none

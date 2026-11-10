@@ -30,3 +30,11 @@ agent playground/**/_scratch/
 Thumbs.db
 desktop.ini
 ~$*
+
+# --- address playground: article texts (newspaper copyright); labels stay in git ---
+event city/Bert_For_address_extraction_playground/labeled_locations/real_articles.jsonl
+event city/Bert_For_address_extraction_playground/labeled_locations/synthetic_llm.jsonl
+event city/Bert_For_address_extraction_playground/cache/
+
+# --- V2 labelled articles with full text (newspaper copyright) ---
+geocoding/data/v2_labeled_articles.jsonl

@@ -271,7 +271,12 @@ def add_coordinates(df, gaz, city_col="event_city", online=True, nominatim=None)
                 name = n
                 break
         com = gaz.comune_of(place)
-        addr = extract_address(title, text, city=com["name"] if com else None) if place else None
+        if not place:
+            addr = None
+        elif "address_choice" in row.index:      # address model ran before (ADDRESS_METHOD "bertino" / "classifier")
+            addr = row["address_choice"] if isinstance(row["address_choice"], str) else None
+        else:
+            addr = extract_address(title, text, city=com["name"] if com else None)
         pin, precision = None, None
         if place:
             pin, precision = (place["lat"], place["lon"]), "city"

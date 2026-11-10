@@ -1,0 +1,61 @@
+# sheet 07 · daily:420-479 · read 2026-11-09
+daily:420 | 2=1
+daily:421 | 2=2,5 | 1=3,6
+daily:422 | none
+daily:423 | none
+daily:424 | none
+daily:425 | none
+daily:426 | none
+daily:427 | none
+daily:428 | none
+daily:429 | 2=1 | 1=2,3,4
+daily:430 | 2=11 | note=the Colosseum is first the workplace, then the vigil
+daily:431 | none
+daily:432 | none
+daily:433 | none
+daily:434 | none
+daily:435 | 1=2,3
+daily:436 | none
+daily:437 | none | note=a 1973 march
+daily:438 | none
+daily:439 | none
+daily:440 | none
+daily:441 | 2=4
+daily:442 | none
+daily:443 | none
+daily:444 | 2=1,2,3,4,7,8 | 1=5,6
+daily:445 | none
+daily:446 | 2=2
+daily:447 | none
+daily:448 | none
+daily:449 | 2=1 | 1=2
+daily:450 | 2=1,2,4,9 | 1=3,5,6,7,8,10,11,12,13,14,15,16,24,29 | note=the rest are traffic restrictions and bus diversions
+daily:451 | none
+daily:452 | none
+daily:453 | 2=1,8,9 | 1=2,3,4,5,6,7,10,11,12,13,14,16
+daily:454 | 2=1,2,3,4
+daily:455 | none
+daily:456 | 2=1,2,5,6 | 1=3,4
+daily:457 | 2=1
+daily:458 | 2=1,2,3,4
+daily:459 | 2=1
+daily:460 | 2=1,2,3,4
+daily:461 | none | note=a press meeting at the customs agency
+daily:462 | none
+daily:463 | 2=1 | 1=2,3
+daily:464 | 2=1,10 | 1=2,3,4,5,8,9,11,12,13,14,15,16,17,18
+daily:465 | none
+daily:466 | none
+daily:467 | 2=3,4
+daily:468 | 1=1
+daily:469 | 2=1 | 1=2,3,4,5,6,7,8,9
+daily:470 | 2=1,2
+daily:471 | 2=1 | 1=2,3,4,5,6,7,8,9
+daily:472 | none
+daily:473 | 2=1
+daily:474 | 2=2,4,5,6,7,8,9 | 1=3
+daily:475 | 2=1,2,3
+daily:476 | 2=3,5 | 1=2,4
+daily:477 | none
+daily:478 | 2=1,2 | 1=3
+daily:479 | none

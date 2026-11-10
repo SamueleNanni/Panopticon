@@ -1,0 +1,61 @@
+# sheet 09 · daily:540-599 · read 2026-11-09
+daily:540 | none
+daily:541 | none
+daily:542 | none
+daily:543 | 1=2,3
+daily:544 | none
+daily:545 | none
+daily:546 | none
+daily:547 | none
+daily:548 | 2=4,5,7 | 1=6,8,9,10,11,12 | note=banners around town are not the gathering
+daily:549 | none
+daily:550 | none
+daily:551 | 2=1,2,3 | note=Piazza Duomo is the Milan example
+daily:552 | none
+daily:553 | 1=1,2,3,4,8 | note=where police kettled marchers
+daily:554 | none
+daily:555 | 2=1
+daily:556 | none
+daily:557 | none
+daily:558 | none | note=signatures, no gathering
+daily:559 | none
+daily:560 | 2=2
+daily:561 | none
+daily:562 | none
+daily:563 | 2=5
+daily:564 | none
+daily:565 | none
+daily:566 | none
+daily:567 | none
+daily:568 | 2=3,9 | 1=4
+daily:569 | 2=1
+daily:570 | 1=2
+daily:571 | 1=2,4 | note=past actions of the committee
+daily:572 | none
+daily:573 | none
+daily:574 | 1=2
+daily:575 | none
+daily:576 | 2=2,3 | 1=5,6 | note=the closed school building is the topic
+daily:577 | 2=1 | note=via Majorana is the workplace
+daily:578 | none
+daily:579 | 2=2,3
+daily:580 | 1=1,2
+daily:581 | none
+daily:582 | none
+daily:583 | none
+daily:584 | none
+daily:585 | 2=2 | 1=3,4
+daily:586 | none
+daily:587 | 2=1,2,3
+daily:588 | 2=1,2,3
+daily:589 | none
+daily:590 | 2=2,3,4,5
+daily:591 | 2=1 | 1=2,4
+daily:592 | none
+daily:593 | 2=1,2,6
+daily:594 | none
+daily:595 | none
+daily:596 | 2=2,5,6
+daily:597 | none
+daily:598 | none
+daily:599 | none

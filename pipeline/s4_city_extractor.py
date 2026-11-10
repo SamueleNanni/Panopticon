@@ -91,10 +91,20 @@ def candidate_cities(mentions):
     return list(dict.fromkeys(m["canonical"] for m in mentions if m["type"] == "NER_LOC"))
 
 
-def add_cities(df, model):
-    """DataFrame with title and text -> same DataFrame with mentions, title_mentions, candidates added."""
-    mentions = [clean_city_spans(t, find_entities(t, model)) for t in df["text"]]
+def add_cities(df, model, place_labels=()):
+    """DataFrame with title and text -> same DataFrame with mentions, title_mentions, candidates added.
+    place_labels (e.g. indirizzo / piazza / edificio): also tagged in the same GLiNER call and kept in a
+    place_spans column ({'title': [...], 'text': [...]}) for the address classifier."""
+    labels = tuple(GLINER_LABELS) + tuple(place_labels)
+    body = [find_entities(t, model, labels=labels) for t in df["text"]]
+    head = [find_entities(t, model, labels=labels) for t in df["title"]]
+    mentions = [clean_city_spans(t, s) for t, s in zip(df["text"], body)]
     # title mentions are kept apart: candidates come from the body only
-    title_mentions = [clean_city_spans(t, find_entities(t, model)) for t in df["title"]]
-    return df.assign(mentions=mentions, title_mentions=title_mentions,
-                     candidates=[candidate_cities(m) for m in mentions])
+    title_mentions = [clean_city_spans(t, s) for t, s in zip(df["title"], head)]
+    out = df.assign(mentions=mentions, title_mentions=title_mentions,
+                    candidates=[candidate_cities(m) for m in mentions])
+    if place_labels:
+        keep = set(place_labels)
+        out["place_spans"] = [dict(title=[e for e in h if e["label"] in keep], text=[e for e in b if e["label"] in keep])
+                              for h, b in zip(head, body)]
+    return out

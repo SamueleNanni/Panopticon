@@ -1,0 +1,61 @@
+# sheet 11 · daily:649-658, search:659-708 · read 2026-11-09
+daily:649 | none
+daily:650 | none
+daily:651 | 2=2 | 1=3 | note=piazza XXV Aprile was the earlier event
+daily:652 | 2=2,4 | note=3 and 6 are the commission, not the sit-in
+daily:653 | none
+daily:654 | none
+daily:655 | 2=2 | note=the Fiera in the slogan is a topic
+daily:656 | none
+daily:657 | 2=1,2
+daily:658 | none
+search:659 | 2=8
+search:660 | 1=1
+search:661 | miss=P. Esquilino
+search:662 | 2=1,2,9,10
+search:663 | 1=1,2,3,4
+search:664 | 2=3,6,7
+search:665 | 2=1 | 1=2,3
+search:666 | none | note=Questura and Prefettura are addressees
+search:667 | 2=1,3
+search:668 | 2=2,3
+search:669 | 2=1
+search:670 | 2=1 | 1=2
+search:671 | 2=3 | 1=4
+search:672 | 2=1
+search:673 | 2=1
+search:674 | none
+search:675 | 2=1,2 | 1=3,4 | note=Jarntorget is another city
+search:676 | 2=1
+search:677 | 2=2 | 1=3,4,5
+search:678 | 2=1 | 1=2,3 | note=the crane protest is past
+search:679 | 2=1 | 1=2
+search:680 | none
+search:681 | none
+search:682 | none
+search:683 | none
+search:684 | 2=3
+search:685 | 2=1,2,3
+search:686 | none | note=historical piece
+search:687 | 1=9,11
+search:688 | 1=2 | note=past protest, topic is the bans
+search:689 | 2=2
+search:690 | 2=1
+search:691 | 2=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 | note=list of city squares
+search:692 | 2=2
+search:693 | 2=2 | 1=3
+search:694 | 1=1
+search:695 | 2=1 | 1=2,3,4
+search:696 | 2=1,2
+search:697 | none
+search:698 | none
+search:699 | none
+search:700 | 2=1,3
+search:701 | none | note=via Corelli is the CPR, the topic
+search:702 | none
+search:703 | none
+search:704 | 2=4 | 1=2
+search:705 | 2=1
+search:706 | 2=4 | 1=5
+search:707 | none
+search:708 | none

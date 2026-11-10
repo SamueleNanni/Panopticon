@@ -1,0 +1,61 @@
+# sheet 15 · search:889-948 · read 2026-11-09
+search:889 | none
+search:890 | none
+search:891 | 2=1
+search:892 | 2=4 | 1=3,9
+search:893 | 1=5,10,11
+search:894 | none
+search:895 | 2=4,6 | 1=7,9
+search:896 | 1=5,9 | note=month chronicle
+search:897 | 2=2,16 | 1=4,5,6,7,8,9,10,11,12,13,14
+search:898 | 2=1
+search:899 | none | note=gathering point left blank in the call
+search:900 | 2=7,15 | 1=8,9,10,12,13,14,16
+search:901 | 2=2,3
+search:902 | none
+search:903 | 2=1
+search:904 | none
+search:905 | none | note=cultural event
+search:906 | none
+search:907 | 2=2,4,6,7 | 1=3,5,8,9,10,11,12,13,14,15
+search:908 | 2=6 | 1=1,2,3,4,7
+search:909 | 2=10,11
+search:910 | 2=2,11 | 1=3,4,5,6,7,8,9,10
+search:911 | 2=5 | 1=2
+search:912 | none | note=historical piece
+search:913 | none
+search:914 | 2=1
+search:915 | 2=2,3,4
+search:916 | none
+search:917 | 2=1
+search:918 | 1=6,7
+search:919 | none
+search:920 | 2=2,5,6,8,9 | note=piazza Galvani is the far-right rally
+search:921 | none
+search:922 | none
+search:923 | none
+search:924 | 1=2
+search:925 | none
+search:926 | none
+search:927 | 2=1,3 | 1=2
+search:928 | 2=1,2 | 1=3
+search:929 | 1=1
+search:930 | 2=1 | 1=4
+search:931 | 2=3 | 1=1,2,4
+search:932 | none
+search:933 | 2=3,4
+search:934 | none
+search:935 | 2=1,2,3
+search:936 | 2=1
+search:937 | none
+search:938 | 2=2,3 | 1=1
+search:939 | none
+search:940 | none
+search:941 | none
+search:942 | miss=Ufficio Scolastico Regionale Sicilia
+search:943 | 2=1,3 | 1=2
+search:944 | 2=1,2,3,4,5
+search:945 | 2=1,2
+search:946 | none
+search:947 | none
+search:948 | none | note=month chronicle

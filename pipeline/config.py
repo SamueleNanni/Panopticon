@@ -5,8 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 RSS_DIR      = ROOT / "RSS"
 RUNS_DIR     = ROOT / "model finetuning" / "runs"
-ARTICLES_DIR = ROOT / "NER and Event Extraction" / "articles"
-ARTICLE_CACHE = ARTICLES_DIR / "articles_cache.jsonl"
+ARTICLE_CACHE = ROOT / "data" / "articles_cache.jsonl"   # optional cache (sample_pipeline.ipynb); the daily run uses none
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; osint-research)"}
 TIMEOUT = 20
@@ -33,3 +32,13 @@ CITY_METHOD = "gliner"
 GLINER_MODEL  = "urchade/gliner_multi-v2.1"
 GLINER_LABELS = ("città", "persona")   # persone are kept to remove surnames that look like cities
 GLINER_THRESH = 0.3
+
+# s7 address: "bertino" (default since 2026-11-10: fine-tuned BERTino), "classifier" (logistic regression), both in
+# s7_address_classifier.py, or "rules" (s7_geocode.extract_address, the old default). The models pick the meeting
+# place among street / square / building candidates; with the GLiNER city method, s4 also tags places in the same call.
+ADDRESS_METHOD = "bertino"
+ADDRESS_METHODS = ("rules", "classifier", "bertino")
+ADDRESS_LABELS = ("indirizzo", "piazza", "edificio")   # extra GLiNER labels for address candidates
+ADDRESS_THRESH = 0.55                                  # regression score needed to give an address
+ADDRESS_BERT_THRESH = 0.5                              # BERTino score needed to give an address
+ADDRESS_BERT_THREADS = 2                               # CPU threads for BERTino

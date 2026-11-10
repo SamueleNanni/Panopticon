@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS runs (
     started   TEXT NOT NULL,
     finished  TEXT,
     status    TEXT,                       -- running | ok | failed
-    counts    TEXT,                       -- JSON: items per step
+    counts    TEXT,                       -- JSON: items per step, "seconds" per stage
     error     TEXT,
     models    TEXT                        -- JSON: which models / settings were used
 );

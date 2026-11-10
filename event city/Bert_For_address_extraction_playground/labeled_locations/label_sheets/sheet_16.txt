@@ -1,0 +1,61 @@
+# sheet 16 · search:949-1008 · read 2026-11-09
+search:949 | 2=1,2,4,6 | 1=8
+search:950 | none
+search:951 | none
+search:952 | none
+search:953 | 2=2 | 1=4
+search:954 | 2=4 | 1=1
+search:955 | 2=3 | 1=2
+search:956 | 2=1
+search:957 | 2=1,2
+search:958 | 2=1,2
+search:959 | 2=3,4,5 | 1=12
+search:960 | none | note=fire at a No TAV hut, no protest
+search:961 | 2=2
+search:962 | none
+search:963 | 2=1,2
+search:964 | 1=1,3
+search:965 | 2=1 | note=other places are the 1972 story
+search:966 | 1=1,2
+search:967 | 2=1
+search:968 | none
+search:969 | 2=3,4
+search:970 | 2=4,7,8 | note=film screenings are not the gatherings
+search:971 | 2=2,4,5
+search:972 | none
+search:973 | 2=1
+search:974 | 1=3
+search:975 | none
+search:976 | none
+search:977 | 2=5,6 | 1=7,8,9,10,11,12,13,14,15
+search:978 | 1=4 | note=place the police allowed, not the planned march
+search:979 | none
+search:980 | none
+search:981 | 2=2
+search:982 | none
+search:983 | 2=3,6 | 1=2
+search:984 | none
+search:985 | none
+search:986 | none
+search:987 | none
+search:988 | none
+search:989 | none
+search:990 | 2=2,3
+search:991 | none
+search:992 | 2=1 | 1=2
+search:993 | none
+search:994 | none
+search:995 | none
+search:996 | none
+search:997 | none | note=health post for migrants, not a protest
+search:998 | none
+search:999 | none
+search:1000 | none
+search:1001 | 2=1,3
+search:1002 | 2=1,2
+search:1003 | none
+search:1004 | none
+search:1005 | none
+search:1006 | none
+search:1007 | none
+search:1008 | none
