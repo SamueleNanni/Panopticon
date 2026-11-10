@@ -135,7 +135,7 @@ Workspace: multi-event_extraction/  (README.txt, splitter.py, data/gold.txt, sli
     old and test databases, logs, superseded aggregated snapshots (newest contains them all), mapping_v3.pptx
     (superseded by slides/pipeline_v3.pptx; in git history), the old bert_finetune notebook; the notebook that
     trained the deployed model is now model finetuning/bert_finetune.ipynb
-[ ] Commit: nothing since 2026-11-03 is committed
+[x] Committed 2026-11-10 (73489f4); model weights, databases and article texts stay out of git
 [ ] Remove duplicated helpers from the notebooks (norm_key, mask_dates, prep, feed and article fetching) and
     import them from pipeline/
 [ ] Decide what to keep of synthetic data/protest_locations_synth_v1.jsonl (26 MB, not in git; used by
