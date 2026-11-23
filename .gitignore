@@ -1,5 +1,6 @@
 # --- models (too big for GitHub; re-train or share separately) ---
 model finetuning/runs/*/model/
+model finetuning/candidates/
 model finetuning/runs/*/model.safetensors
 *.safetensors
 *.bin

@@ -1,0 +1,8 @@
+[
+  "\\b\\d{1,2}(?:\\s*[-–/]\\s*\\d{1,2})?\\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\\s+202\\d)?\\b",
+  "\\b(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|lunedi|martedi|mercoledi|giovedi|venerdi)\\b(?:\\s+\\d{1,2})?",
+  "\\b(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\b(?:\\s+202\\d)?",
+  "\\b(?:dalle|alle|ore)\\s+\\d{1,2}(?:[:.]\\d{2})?(?:\\s+alle\\s+\\d{1,2}(?:[:.]\\d{2})?)?",
+  "\\b\\d{1,2}[/.-]\\d{1,2}(?:[/.-]\\d{2,4})?\\b",
+  "\\b202\\d\\b"
+]

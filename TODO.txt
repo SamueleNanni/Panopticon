@@ -1,6 +1,6 @@
 OSINT V3 - TODO
 ===============
-Last updated: 2026-11-10
+Last updated: 2026-11-23
 OSINT V2 was deleted on 2026-11-09; everything lives in Osint V3.
 
 Pipeline order: s1 feeds (257) -> skip seen items -> s2 BERT title filter -> s2b protest type (drop "none")
@@ -32,13 +32,29 @@ Workspace: event city/  (README.txt, evaluate_event_city.py, gold_fresh.txt)
 
 2. HEADLINE FILTER S2 (BERT)
 ----------------------------
-Model: model finetuning/runs/20261021_112129_bert_protest (trained by model finetuning/bert_finetune.ipynb)
+Model: model finetuning/runs/20261123_152040_bert_protest_real (since 2026-11-23, trained on 50,680 real + 7,090 synthetic
+headlines; before it 20261111_215933_bert_protest_real), continued from
+20261021_112129_bert_protest (trained by model finetuning/bert_finetune.ipynb) by model finetuning/retrain_real_titles.py
 [x] Checked on 1,773 real titles of 29 Oct - 2 Nov (labelled by title only, generous): at 0.7 P 0.82 R 0.82 F1 0.82
 [x] Cheaper replacements (SetFit 0.78, TF-IDF 0.75, Model2Vec 0.74): none beats BERT. Not adopted
 [x] Continued fine-tuning on real titles + synthetic replay ("R1"): later-date test F1 0.869 vs 0.821
     (+0.047, 95% CI +0.013..+0.086). NOT deployed: the model was not saved
-[ ] Decide: deploy R1 (retrain on all dates, save under model finetuning/runs/, keep the 1,773 labels in the
-    project; they are only in an old session scratchpad)
+[x] The 1,773 labels of R1 were lost (only in an old scratchpad). Relabelled instead: all 8,939 stored headlines of
+    9-11 Nov (model finetuning/real_titles/, 359 protest, rules in LABELLING_RULES.txt, labeller Claude)
+[x] Retrained on them + synthetic replay: test on 11 Nov (trained on 9-10 Nov) F1 0.77 vs 0.52, false alarms 24 vs
+    112, misses 15 vs 12 (95% interval of the gain +0.19..+0.31). Final model trained on all 3 days, deployed
+    2026-11-11 (83 min on 2 threads). Details: model finetuning/real_titles/README.txt
+[x] Two fresh test sets (4,393 headlines of 11 Nov evening, 2,758 of 12 Nov, never seen by the models): deployed model
+    F1 0.81 on both vs 0.65 and 0.56 for the October model; false alarms 34 vs 157 and 18 vs 94 (real_titles/README.txt)
+[x] 2026-11-23: LABELLING_GUIDE.md written; Haiku (AI labeller) labelled the 34,629 headlines stored 12-23 Nov
+    (agreement with the first labels 99%, kappa 0.96 on 1,488). Scores of deployed / 15% candidate / XGBoost on all of them:
+    F1 0.837 / 0.855 / 0.80 (real_titles/README.txt). XGBoost not adopted
+[x] Retrained on all labelled data (50,680 real + 7,090 synthetic, 13.5% protest, 223 min) and deployed 2026-11-23:
+    hold-out 22-23 Nov F1 0.811 vs 0.772 deployed before (95% interval +0.003..+0.080), 15% candidate 0.800
+[ ] Retrain monthly as labels grow; the daily runs keep storing every headline with its score: label the new ones with the
+    guide (Haiku, ~1 min per 500) and score the deployed model on a fresh day before each switch
+[ ] Spot-check Haiku labels on 100-200 headlines by hand (one labeller per set; union threats are stricter than the first labels)
+[ ] Caveat: its precision is measured with strict labels (statements and petitions = 0): watch recall on the map
 [x] Every scored title (kept or not) is stored with its BERT score in osint.db, table `titles` (since 2026-11-09)
 
 
@@ -114,6 +130,9 @@ Workspace: multi-event_extraction/  (README.txt, splitter.py, data/gold.txt, sli
 [ ] No feed / refused: FAI, NO TAV Torino, Spinta dal Bass, Rifondazione, Ultima Generazione, Resistenze;
     CARC and VicenzaToday (403); USB (feed stopped 2026-10-09)
 [ ] PER_FEED is 200 (titles read per feed): the "40 per feed" request would lower it; decide
+[x] Run 13 (2026-11-11) was cut off after downloading; its articles had been marked seen and were lost. Fixed:
+    articles are marked seen only after saving; a run left 'running' is set to 'interrupted' by the next one.
+    The 87 protest articles were re-processed (run 15): 79 saved, 72 new events, 2 to retry, 6 blocked/short
 [ ] Consider running twice a day (busy feeds keep only their latest items)
 [ ] Check event merges on a week of real data
 [ ] Run pipeline/sample_pipeline.ipynb end to end with the new stages (s2b, s5, s6, s7 not yet run there)

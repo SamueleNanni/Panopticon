@@ -1,0 +1,25 @@
+Labelling rules for real headlines (headline filter, pipeline step s2)
+=====================================================================
+Labelled from the headline only (plus the outlet name). One label per headline:
+
+  1 = the headline is about a specific collective protest action: it reports, announces, calls for, follows up on,
+      postpones or calls off one. Protest actions: march / corteo, demonstration / manifestazione, strike / sciopero
+      (also announced, revoked or postponed strikes, strike days in transport or schools), sit-in, presidio (picket),
+      occupation (of a school, university, building, factory), blockade, flash mob, protest rally, mobilitazione,
+      hunger strike as protest, torchlight procession or vigil held as protest, boycott action with a gathering.
+      Also: clashes, police charges, arrests, injuries or court cases arising from a protest; workers or residents
+      "in piazza" / "in protesta" as a group; unions proclaiming "stato di agitazione" with actions.
+      The place does not matter: protests abroad count too.
+  0 = everything else, including:
+      - "occupazione" meaning employment / jobs; "presidio" meaning a hospital, health post, police or army post;
+      - one person complaining or criticising ("il sindaco protesta", "protesta il consigliere"), political
+        statements, petitions, open letters, appeals and signature collections with no gathering;
+      - general articles on a cause (war, climate, contracts) with no protest action in the headline;
+      - sports, crime, weather, culture, ads, horoscopes, obituaries, events that are not protests
+        (festivals, commemorations, processions, sports marches, charity walks);
+      - ambiguous headlines where no protest action is stated or clearly implied.
+  When unsure between 0 and 1 because the headline is vague, choose 1 only if a protest action is clearly implied
+  (e.g. "Lavoratori ex Ilva davanti alla prefettura" = 1; "Ex Ilva, i sindacati: pronti a tutto" = 0).
+
+Labeller: Claude (AI), 2026-11-11, all 8,939 headlines stored in data/osint.db `titles` (runs of 9-11 Nov 2026).
+A random sample was labelled a second time, independently, to measure agreement (see README.txt).

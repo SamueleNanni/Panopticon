@@ -1,0 +1,69 @@
+{
+ "test_day": "2026-11-11",
+ "n_test": 3657,
+ "n_test_protest": 80,
+ "n_train_real": 5282,
+ "n_train_synthetic": 5282,
+ "train_minutes": 52.6,
+ "threshold": 0.7,
+ "deployed": {
+  "precision": 0.378,
+  "recall": 0.85,
+  "f1": 0.523,
+  "tp": 68,
+  "fp": 112,
+  "fn": 12,
+  "ap": 0.693
+ },
+ "retrained": {
+  "precision": 0.73,
+  "recall": 0.812,
+  "f1": 0.769,
+  "tp": 65,
+  "fp": 24,
+  "fn": 15,
+  "ap": 0.788
+ },
+ "f1_diff_ci95": [
+  0.185,
+  0.309
+ ],
+ "retrained_by_threshold": {
+  "0.3": {
+   "precision": 0.688,
+   "recall": 0.825,
+   "f1": 0.75,
+   "tp": 66,
+   "fp": 30,
+   "fn": 14,
+   "ap": 0.788
+  },
+  "0.5": {
+   "precision": 0.707,
+   "recall": 0.812,
+   "f1": 0.756,
+   "tp": 65,
+   "fp": 27,
+   "fn": 15,
+   "ap": 0.788
+  },
+  "0.7": {
+   "precision": 0.73,
+   "recall": 0.812,
+   "f1": 0.769,
+   "tp": 65,
+   "fp": 24,
+   "fn": 15,
+   "ap": 0.788
+  },
+  "0.9": {
+   "precision": 0.759,
+   "recall": 0.787,
+   "f1": 0.773,
+   "tp": 63,
+   "fp": 20,
+   "fn": 17,
+   "ap": 0.788
+  }
+ }
+}

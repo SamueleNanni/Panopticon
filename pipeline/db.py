@@ -171,6 +171,8 @@ def prune_seen(conn, days=SEEN_DAYS):
 
 # ---------------------------------------------------------------- runs
 def start_run(conn, models=None):
+    # a run still 'running' when the next one starts was cut off (PC off, killed): record it as interrupted
+    conn.execute("UPDATE runs SET status = 'interrupted' WHERE status = 'running'")
     cur = conn.execute("INSERT INTO runs (started, status, models) VALUES (?, 'running', ?)",
                        (datetime.now().isoformat(timespec="seconds"), json.dumps(models or {})))
     conn.commit()

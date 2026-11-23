@@ -1,0 +1,49 @@
+{
+  "run_name": "20261123_152040_bert_protest_real",
+  "saved_at": "2026-11-23T15:20:41",
+  "base_model": "dbmdz/bert-base-italian-xxl-cased",
+  "task": "binary headline classifier, label 1 = protest; continued training on real headlines",
+  "hyperparameters": {
+    "max_len": 64,
+    "epochs": 2,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "val_frac": 0.15,
+    "mask_dates": true,
+    "seed": 42,
+    "class_weights": [
+      2.3985,
+      0.6317
+    ]
+  },
+  "data": {
+    "real_labels": [
+      "model finetuning\\real_titles\\real_titles_labelled.csv",
+      "model finetuning\\real_titles\\real_titles_test_2026-11-11b.csv",
+      "model finetuning\\real_titles\\real_titles_test_2026-11-12.csv",
+      "model finetuning\\real_titles\\real_titles_haiku_2026-11-12_to_23.csv"
+    ],
+    "holdout_from": "2026-11-22",
+    "real_train": 45330,
+    "real_train_pos": 2066,
+    "synthetic_replay": 7090,
+    "protest_share_of_mix": 0.146,
+    "synthetic_file": "merged_2.json",
+    "labelling_rules": "model finetuning/real_titles/LABELLING_RULES.txt"
+  },
+  "metrics": {
+    "see": "model finetuning/real_titles/eval_*.json (trained on older days, tested on newest)"
+  },
+  "inference": {
+    "threshold_used": 0.5,
+    "note": "Apply prep(title) before scoring: it replaces dates and times with [DATA] when mask_dates is true."
+  },
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "transformers": "5.14.1",
+    "python": "3.14.4",
+    "device": "cpu"
+  },
+  "continued_from": "20261111_215933_bert_protest_real",
+  "train_minutes": 223.2
+}

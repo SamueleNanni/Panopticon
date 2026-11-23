@@ -12,7 +12,7 @@ from pptx.util import Emu, Pt
 
 OUT = Path(__file__).resolve().parent / "pipeline_v3.pptx"
 TOTAL = 21
-BUILD = "UPDATED 2026-11-10"
+BUILD = "UPDATED 2026-11-11"
 FONT = "Consolas"
 BG, PANEL, BORDER = "0B0F14", "121922", "2A3644"
 T, M, D, A, G, R = "E6EDF3", "8B98A5", "5C6B7A", "FFB020", "3FB950", "F85149"
@@ -246,26 +246,28 @@ story(s, [
 
 # ====================================================================== 6 REAL HEADLINES
 s = new_slide("STEP 2 · CHECKED ON REAL DAILY HEADLINES", "On real headlines the filter slips; retraining helps",
-              "1,773 headlines the daily runs actually saw, each checked by hand  ·  F1 score: 1.0 = perfect",
+              "Headlines the daily runs actually saw, labelled by an AI reader  ·  F1 score: 1.0 = perfect",
               notes=("Headlines were labelled by reading the title only: anything that may be about a protest counts. "
                      "F1 combines 'how many protest headlines were caught' and 'how many flagged headlines were really "
                      "protests'. Cheaper alternatives were trained on the old data plus half of the new headlines and "
-                     "tested on the other half. Retraining: the same BERT model trained further on real headlines from "
-                     "the first two days, tested on headlines from the following days. The gain (+0.047) is outside the "
-                     "noise range (+0.013 to +0.086)."))
+                     "tested on the other half. Lower block: 8,939 headlines of 9-11 November labelled with stricter rules "
+                     "(statements, petitions and threats of protest do not count). The same BERT model was trained "
+                     "further on 9-10 November plus synthetic headlines and tested on 11 November: false alarms fell from "
+                     "112 to 24, misses rose from 12 to 15 (of 80). The gain in F1 (+0.25) is far outside the noise "
+                     "range (+0.19 to +0.31). The final version, trained on all three days, is in use since 11 November."))
 tb(s, L, 1645920, W, 2926080, bars([
-    ("ALL 1,773 HEADLINES", None, None, None),
-    ("BERT model, as deployed", 0.824, "25 ms per headline  ◄ in use", True),
+    ("1,773 HEADLINES, 29 OCT - 2 NOV", None, None, None),
+    ("BERT model, October version", 0.824, "25 ms per headline", False),
     ("small sentence model, few-shot (SetFit)", 0.779, "7-13 ms", False),
     ("word statistics + logistic regression", 0.752, "under 1 ms", False),
     ("static word vectors (Model2Vec)", 0.742, "0.1 ms", False),
-    ("HEADLINES FROM LATER DAYS (890)", None, None, None),
-    ("BERT model, as deployed", 0.821, "", False),
-    ("BERT model retrained with real headlines", 0.869, "+0.05  ◄ next to deploy", True),
+    ("11 NOV HEADLINES, STRICTER LABELS (3,657)", None, None, None),
+    ("BERT model, October version", 0.523, "112 false alarms", False),
+    ("BERT retrained on 8,939 real headlines", 0.769, "24 false alarms  ◄ in use", True),
 ], width=28, label_w=42), 13, spacing=228600, wrap=False, name="Headline bars")
 facts(s, [("FOUND", "real feeds hold opinion pieces and slogans the synthetic examples never showed"),
           ("TRIED", "four faster models: none reaches BERT; the fastest lose 8-15 points"),
-          ("DECIDED", "keep BERT, retrain it on the hand-checked real headlines (not deployed yet)")])
+          ("DECIDED", "keep BERT, retrain it on labelled real headlines: in use since 11 November")])
 
 # ====================================================================== 7 TYPE
 s = new_slide("STEP 3 · WHAT KIND OF PROTEST?", "March, strike or sit-in: decided from the headline",
@@ -566,7 +568,7 @@ s = new_slide("WHAT COMES NEXT", "Open problems and next steps",
                      "multi-event_extraction/ and are not yet split by the daily run. All tests rest on a few hundred "
                      "hand-checked articles; more labels would tighten every number."))
 story(s, [
-    ("NEXT STEPS", ["· Deploy the headline filter retrained on real headlines", "· Retrain the meeting-place model "
+    ("NEXT STEPS", ["· Test the retrained headline filter on new days", "· Retrain the meeting-place model "
                     "on all 1,092 articles", "· Drop new feeds with no protest news after a week",
                     "· Split articles that report several protests", "· One event per date for strike calendars"]),
     ("KNOWN LIMITS", ["· Test sets are small: 34-331 articles per question", "· Answer keys were checked by one "

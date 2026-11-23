@@ -1,0 +1,27 @@
+{
+ "set": "feed items read 2026-11-11 evening, not in osint.db titles (unseen by both models)",
+ "n": 4393,
+ "n_protest": 222,
+ "october": {
+  "precision": 0.538,
+  "recall": 0.824,
+  "f1": 0.651,
+  "tp": 183,
+  "fp": 157,
+  "fn": 39,
+  "ap": 0.673
+ },
+ "retrained": {
+  "precision": 0.837,
+  "recall": 0.788,
+  "f1": 0.812,
+  "tp": 175,
+  "fp": 34,
+  "fn": 47,
+  "ap": 0.868
+ },
+ "f1_diff_ci95": [
+  0.124,
+  0.2
+ ]
+}

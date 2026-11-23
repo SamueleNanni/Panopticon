@@ -1,0 +1,98 @@
+start point: 20261021_112129_bert_protest; 8939 labelled headlines, 359 protest
+train: 5282 real (279 protest) + 5282 synthetic; test: 3657 real (80 protest)
+epoch 1 step 50/1322 loss 0.557 1.5 min, ~38 min left
+epoch 1 step 100/1322 loss 0.001 2.9 min, ~36 min left
+epoch 1 step 150/1322 loss 0.006 4.3 min, ~34 min left
+epoch 1 step 200/1322 loss 0.001 5.7 min, ~32 min left
+epoch 1 step 250/1322 loss 0.001 7.2 min, ~31 min left
+epoch 1 step 300/1322 loss 0.002 8.7 min, ~30 min left
+epoch 1 step 350/1322 loss 0.001 10.0 min, ~28 min left
+epoch 1 step 400/1322 loss 0.001 11.7 min, ~27 min left
+epoch 1 step 450/1322 loss 0.002 13.1 min, ~25 min left
+epoch 1 step 500/1322 loss 0.045 14.5 min, ~24 min left
+epoch 1 step 550/1322 loss 0.001 16.0 min, ~22 min left
+epoch 1 step 600/1322 loss 0.001 17.4 min, ~21 min left
+epoch 1 step 650/1322 loss 0.001 18.8 min, ~19 min left
+epoch 2 step 700/1322 loss 0.001 20.1 min, ~18 min left
+epoch 2 step 750/1322 loss 0.000 21.5 min, ~16 min left
+epoch 2 step 800/1322 loss 0.006 22.9 min, ~15 min left
+epoch 2 step 850/1322 loss 0.306 24.4 min, ~14 min left
+epoch 2 step 900/1322 loss 0.000 26.2 min, ~12 min left
+epoch 2 step 950/1322 loss 0.001 29.4 min, ~12 min left
+epoch 2 step 1000/1322 loss 0.016 32.5 min, ~10 min left
+epoch 2 step 1050/1322 loss 0.001 35.6 min, ~9 min left
+epoch 2 step 1100/1322 loss 0.000 38.9 min, ~8 min left
+epoch 2 step 1150/1322 loss 0.018 42.0 min, ~6 min left
+epoch 2 step 1200/1322 loss 0.329 45.0 min, ~5 min left
+epoch 2 step 1250/1322 loss 0.016 48.1 min, ~3 min left
+epoch 2 step 1300/1322 loss 0.000 51.2 min, ~1 min left
+epoch 2 step 1322/1322 loss 0.000 52.6 min, ~0 min left
+{
+ "test_day": "2026-11-11",
+ "n_test": 3657,
+ "n_test_protest": 80,
+ "n_train_real": 5282,
+ "n_train_synthetic": 5282,
+ "train_minutes": 52.6,
+ "threshold": 0.7,
+ "deployed": {
+  "precision": 0.378,
+  "recall": 0.85,
+  "f1": 0.523,
+  "tp": 68,
+  "fp": 112,
+  "fn": 12,
+  "ap": 0.693
+ },
+ "retrained": {
+  "precision": 0.73,
+  "recall": 0.812,
+  "f1": 0.769,
+  "tp": 65,
+  "fp": 24,
+  "fn": 15,
+  "ap": 0.788
+ },
+ "f1_diff_ci95": [
+  0.185,
+  0.309
+ ],
+ "retrained_by_threshold": {
+  "0.3": {
+   "precision": 0.688,
+   "recall": 0.825,
+   "f1": 0.75,
+   "tp": 66,
+   "fp": 30,
+   "fn": 14,
+   "ap": 0.788
+  },
+  "0.5": {
+   "precision": 0.707,
+   "recall": 0.812,
+   "f1": 0.756,
+   "tp": 65,
+   "fp": 27,
+   "fn": 15,
+   "ap": 0.788
+  },
+  "0.7": {
+   "precision": 0.73,
+   "recall": 0.812,
+   "f1": 0.769,
+   "tp": 65,
+   "fp": 24,
+   "fn": 15,
+   "ap": 0.788
+  },
+  "0.9": {
+   "precision": 0.759,
+   "recall": 0.787,
+   "f1": 0.773,
+   "tp": 63,
+   "fp": 20,
+   "fn": 17,
+   "ap": 0.788
+  }
+ }
+}

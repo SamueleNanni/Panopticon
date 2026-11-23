@@ -11,6 +11,7 @@
 Items already handled (same URL or same normalized title, last SEEN_DAYS days) are skipped before any scoring,
 so no article is downloaded twice. Every scored headline, kept or not, is stored with its score in `titles`.
 Articles whose download failed for a network reason are not marked seen, so the next run retries them.
+Downloaded articles are marked seen only once saved: a run cut off half way is redone by the next run.
 Models are loaded only when there is something new for them. Every run is logged in the `runs` table.
 At the end the map is rebuilt: visualization/map.html (open it in a browser).
 """
@@ -142,9 +143,12 @@ def _process(conn, kept, run_id, counts, online, city_method=CITY_METHOD, addres
         arts = fetch_articles(kept, cache=None, max_words=MAX_WORDS)    # no file cache: the db is the memory
     retry = arts["error"].str.startswith(RETRY_ERRORS)
     ok = arts[arts["full_words"] >= MIN_WORDS].reset_index(drop=True)
-    db.mark_seen(conn, arts[~retry])                                    # network failures are retried next run
-    counts.update(fetched=len(ok), fetch_retry_later=int(retry.sum()),
-                  fetch_dropped=int((~retry).sum() - len(ok)))
+    # Downloaded articles are marked seen only after they are saved (end of this function), so a run that stops
+    # half way (PC off, crash) leaves them unseen and the next run processes them again. Network failures are
+    # never marked: they are retried next run. Blocked / short pages are marked now: nothing more to do for them.
+    dropped = arts[~retry & (arts["full_words"] < MIN_WORDS)]
+    db.mark_seen(conn, dropped)
+    counts.update(fetched=len(ok), fetch_retry_later=int(retry.sum()), fetch_dropped=len(dropped))
     log(f"{len(ok)} articles downloaded, {int(retry.sum())} to retry next run, "
         f"{counts['fetch_dropped']} blocked / paywalled / too short")
     if not len(ok):
@@ -185,6 +189,7 @@ def _process(conn, kept, run_id, counts, online, city_method=CITY_METHOD, addres
             if event_id is not None:
                 merged += was_merged
                 new_ev += not was_merged
+        db.mark_seen(conn, ok)                                          # saved: never fetched again
     counts.update(saved_articles=new_ev + merged, new_events=new_ev, merged_into_events=merged,
                   pins_address=int((ok["precision"] == "address").sum()), pins_city=int((ok["precision"] == "city").sum()),
                   no_pin=int(ok["precision"].isna().sum()))

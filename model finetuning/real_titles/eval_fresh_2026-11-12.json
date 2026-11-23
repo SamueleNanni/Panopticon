@@ -1,0 +1,27 @@
+{
+ "set": "2,758 headlines of 2026-11-12 (today's run + feed items not yet stored), unseen by both models",
+ "n": 2758,
+ "n_protest": 74,
+ "october": {
+  "precision": 0.412,
+  "recall": 0.892,
+  "f1": 0.564,
+  "tp": 66,
+  "fp": 94,
+  "fn": 8,
+  "ap": 0.703
+ },
+ "retrained": {
+  "precision": 0.778,
+  "recall": 0.851,
+  "f1": 0.813,
+  "tp": 63,
+  "fp": 18,
+  "fn": 11,
+  "ap": 0.854
+ },
+ "f1_diff_ci95": [
+  0.183,
+  0.317
+ ]
+}
