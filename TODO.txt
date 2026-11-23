@@ -8,7 +8,7 @@ Pipeline order: s1 feeds (257) -> skip seen items -> s2 BERT title filter -> s2b
 -> s7 meeting place (BERTino) + coordinates -> events in SQLite -> map.
 Run: python -m pipeline.daily  (from Osint V3; scheduled daily at 08:00, log in data/daily.log)
 Main deck: slides/pipeline_v3_reviewed.pptx (Bodoni MT; rebuild: python slides/build_pipeline_deck_reviewed.py, reads data/osint.db;
-   check text fit: python slides/check_deck_layout.py <deck> [bodoni|segoe]). Older deck: slides/pipeline_v3.pptx
+   check text fit: python slides/check_deck_layout.py <deck> [bodoni|segoe]).
 Heavy jobs: 2-3 CPU threads, low priority (6 threads crashed the PC).
 
 
@@ -153,7 +153,7 @@ Workspace: multi-event_extraction/  (README.txt, splitter.py, data/gold.txt, sli
 ---------------
 [x] 2026-11-10 tidy: deleted the old title BERT (20261001_152910), the playground BERTino copies (scores kept),
     old and test databases, logs, superseded aggregated snapshots (newest contains them all), mapping_v3.pptx
-    (superseded by slides/pipeline_v3.pptx; in git history), the old bert_finetune notebook; the notebook that
+    (superseded by the project deck; in git history), the old bert_finetune notebook; the notebook that
     trained the deployed model is now model finetuning/bert_finetune.ipynb
 [x] Committed 2026-11-10 (73489f4); model weights, databases and article texts stay out of git
 [ ] Remove duplicated helpers from the notebooks (norm_key, mask_dates, prep, feed and article fetching) and

@@ -388,7 +388,7 @@ Word counts are targets. "Facts" refer to fact IDs in section D.
 
 ## D. FACT SHEET
 
-Paths are relative to `C:\Users\86153\Desktop\PROJECTS\Osint V3\`. "deck" = `slides/build_pipeline_deck.py`
+Paths are relative to `C:\Users\86153\Desktop\PROJECTS\Osint V3\`. "deck" = `slides/build_pipeline_deck_reviewed.py`
 (numbers typed by hand into the slide script; line numbers given). "db" = `data/osint.db`, queried read-only on
 2026-11-11.
 
