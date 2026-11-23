@@ -12,7 +12,7 @@ Start point: the deployed run (newest folder in model finetuning/runs/ with mode
 eval:  train = days before TEST_DAY, test = TEST_DAY. The deployed model's scores are the ones stored in `titles`
        (it scored them in the daily run). Prints precision / recall / F1 at the pipeline threshold, average
        precision, and a bootstrap 95% interval of the F1 difference. Results: real_titles/eval_<day>.json
-final: train on every labelled day; saves to model finetuning/candidates/<timestamp>_bert_protest_real/ (same
+final: train on every labelled day; saves to model finetuning/candidates/ (created on demand; not in git)<timestamp>_bert_protest_real/ (same
        layout as a run). It is NOT used by the pipeline until the folder is moved into model finetuning/runs/.
 CPU: THREADS threads; run it at low priority.
 """

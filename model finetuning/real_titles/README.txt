@@ -76,7 +76,7 @@ held out. Results on them, threshold 0.7:
   final model                 0.82     0.80  0.811       27        29       0.875
   Final minus deployed F1 +0.039 (95% interval +0.003..+0.080); final minus 15% candidate +0.011 (-0.020..+0.045: not
   separable). Only 149 protest headlines in the hold-out, so differences of a few points are within noise.
-The 15% candidate stays in model finetuning/candidates/ (not in git). The 11 Nov and October runs stay in runs/ as fallback:
+The 15% candidate was deleted on 2026-11-23 (superseded; retrain with `final 0.15` on the earlier labels if needed). The 11 Nov and October runs stay in runs/ as fallback:
 delete the 20261123 folder to go back (the pipeline loads the newest folder).
 Training command: python "model finetuning/retrain_real_titles.py" final 0.15   (reads the Haiku file, holds out HOLDOUT_FROM)
 

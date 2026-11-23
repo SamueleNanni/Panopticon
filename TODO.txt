@@ -7,7 +7,8 @@ Pipeline order: s1 feeds (257) -> skip seen items -> s2 BERT title filter -> s2b
 -> s3 fetch text -> s4 city candidates + place mentions (GLiNER) -> s5 event city -> s6 date/hour
 -> s7 meeting place (BERTino) + coordinates -> events in SQLite -> map.
 Run: python -m pipeline.daily  (from Osint V3; scheduled daily at 08:00, log in data/daily.log)
-Main deck: slides/pipeline_v3.pptx (rebuild: python slides/build_pipeline_deck.py; numbers typed in the script)
+Main deck: slides/pipeline_v3_reviewed.pptx (Bodoni MT; rebuild: python slides/build_pipeline_deck_reviewed.py, reads data/osint.db;
+   check text fit: python slides/check_deck_layout.py <deck> [bodoni|segoe]). Older deck: slides/pipeline_v3.pptx
 Heavy jobs: 2-3 CPU threads, low priority (6 threads crashed the PC).
 
 
